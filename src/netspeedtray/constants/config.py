@@ -301,6 +301,7 @@ class ConfigConstants:
     DEFAULT_CPU_LABEL_COLOR: Final[str] = "#3498DB"
     DEFAULT_GPU_LABEL_COLOR: Final[str] = "#E74C3C"
     DEFAULT_WIDGET_DISPLAY_MODE: Final[str] = "side_by_side" # Choices: network_only, cycle, side_by_side
+    DEFAULT_WIDGET_MIN_WIDTH: Final[int] = 0  # 0 = automatic; otherwise minimum width in logical pixels (horizontal taskbars only)
     DEFAULT_WIDGET_DISPLAY_ORDER: Final[List[str]] = ["network", "cpu", "gpu"]
     DEFAULT_WIDGET_CYCLE_INTERVAL: Final[int] = 3 # Seconds
     DEFAULT_CPU_LOAD_HIGH_THRESHOLD: Final[float] = 80.0
@@ -442,6 +443,7 @@ class ConfigConstants:
         "hover_list_all_gpus": DEFAULT_HOVER_LIST_ALL_GPUS,
         "widget_display_mode": DEFAULT_WIDGET_DISPLAY_MODE,
         "widget_display_order": DEFAULT_WIDGET_DISPLAY_ORDER,
+        "widget_min_width": DEFAULT_WIDGET_MIN_WIDTH,
         "widget_cycle_interval": DEFAULT_WIDGET_CYCLE_INTERVAL,
         # Network identity uses the connected-profile SSID API and location-free channel query.
         # The optional identity indicator remains disabled by default.
@@ -649,6 +651,7 @@ class ConfigConstants:
         "hover_list_all_gpus": {"type": bool, "default": DEFAULT_HOVER_LIST_ALL_GPUS},
         "widget_display_mode": {"type": str, "default": DEFAULT_WIDGET_DISPLAY_MODE, "choices": ["network_only", "cycle", "side_by_side"]},
         "widget_display_order": {"type": list, "default": DEFAULT_WIDGET_DISPLAY_ORDER, "item_type": str},
+        "widget_min_width": {"type": int, "default": DEFAULT_WIDGET_MIN_WIDTH, "min": 0, "max": 600},
         "widget_cycle_interval": {"type": int, "default": DEFAULT_WIDGET_CYCLE_INTERVAL, "min": 1, "max": 60},
         "show_network_identity": {"type": bool, "default": False},
         "identity_mode": {"type": str, "default": "band", "choices": ["band", "ssid", "both"]},
