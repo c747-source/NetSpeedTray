@@ -4,6 +4,7 @@ name: CI
 # dedicated widget-minimum-width development branch. A PR run tests the merge with main.
 # Mirrors the test step in release.yml; the release workflow runs the same tests serially.
 on:
+  workflow_dispatch:
   push:
     branches: [main, feature/widget-minimum-width]
   pull_request:
@@ -76,3 +77,44 @@ jobs:
         run: |
           .\.venv\Scripts\Activate.ps1
           python -m pytest -v -n 0 -m native_desktop --durations=10
+
+  # Build a separate, unsigned, single-file test executable after the unit suite passes.
+  # This is an artifact for local testing, not a public release or installer.
+  build-exe:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            dev-requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m venv .venv
+          .\\.venv\\Scripts\\Activate.ps1
+          pip install -r requirements.txt
+          pip install -r dev-requirements.txt
+
+      - name: Build separate test executable
+        shell: cmd
+        run: build\\build-exe-only.bat
+
+      - name: Upload test executable
+        uses: actions/upload-artifact@v7
+        with:
+          name: NetSpeedTray-minimum-width-test-exe
+          path: |
+            build/exe/NetSpeedTray-v*.exe
+            build/exe/LICENSE.txt
+            build/exe/THIRD-PARTY-NOTICES.txt
+          if-no-files-found: error
+          retention-days: 7
+
