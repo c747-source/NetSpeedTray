@@ -83,7 +83,8 @@ class WidgetPage(QWidget):
         # Zero keeps the existing content-based automatic sizing.
         self.widget_min_width = Win11Slider(value=0, page_step=50, editable=True, suffix=" px")
         self.widget_min_width.setRange(0, 600)
-        self.widget_min_width.setSingleStep(10)
+        self.widget_min_width.setSingleStep(10)       # Arrow keys move in 10 px increments.
+        self.widget_min_width.setDragSnapStep(10)       # Mouse dragging snaps to 10 px increments.
         self.widget_min_width.setSpecialValueText(self.i18n.WIDGET_MIN_WIDTH_AUTO)
         self.widget_min_width.setMinimumWidth(260)
         self.widget_min_width.valueChanged.connect(self.on_change)
