@@ -81,7 +81,7 @@ jobs:
   # Build a separate, unsigned, single-file test executable after the unit suite passes.
   # This is an artifact for local testing, not a public release or installer.
   build-exe:
-    needs: test
+    needs: [test, native]
     runs-on: windows-latest
     steps:
       - name: Checkout code
