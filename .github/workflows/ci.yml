@@ -1,5 +1,7 @@
 name: CI
 
+# Re-trigger after the workflow was added to the default branch.
+
 # Runs the unit-test suite on pull requests targeting main and on pushes to main or the
 # dedicated widget-minimum-width development branch. A PR run tests the merge with main.
 # Mirrors the test step in release.yml; the release workflow runs the same tests serially.
@@ -99,13 +101,13 @@ jobs:
       - name: Install dependencies
         run: |
           python -m venv .venv
-          .\\.venv\\Scripts\\Activate.ps1
+          .\.venv\Scripts\Activate.ps1
           pip install -r requirements.txt
           pip install -r dev-requirements.txt
 
       - name: Build separate test executable
         shell: cmd
-        run: build\\build-exe-only.bat
+        run: build\build-exe-only.bat
 
       - name: Upload test executable
         uses: actions/upload-artifact@v7
