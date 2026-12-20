@@ -548,16 +548,6 @@ class WidgetLayoutManager:
                 is_horizontal,
             )
 
-            # Optional minimum width is only meaningful on horizontal taskbars and free-floating
-            # displays. A side taskbar's thickness defines the widget width; overriding it would make
-            # the widget extend beyond the bar.
-            calculated_width = self._apply_minimum_width(
-                calculated_width,
-                self.widget.config.get(
-                    "widget_min_width", constants.config.defaults.DEFAULT_WIDGET_MIN_WIDTH),
-                is_horizontal,
-            )
-
             # FIX for #88: Ensure minimum size to prevents widget from disappearing. Not on a side bar
             # whose thickness is known: the floor hung a 48 px widget-wide 50 px widget off it.
             if not is_horizontal and calculated_width > 0:
@@ -576,18 +566,6 @@ class WidgetLayoutManager:
             self.logger.error(f"Failed to resize widget: {e}", exc_info=True)
             self.widget.setFixedSize(150, 40)
             self.logger.warning("Applied fallback widget size: 150x40px")
-
-    @staticmethod
-    def _apply_minimum_width(calculated_width: float, requested_min_width: Any, is_horizontal: bool) -> float:
-        """Apply the optional minimum width on horizontal taskbars / free-float only.
-
-        A vertical taskbar's thickness determines the widget width and must never be overridden.
-        Invalid values safely fall back to the automatic content-based width.
-        """
-        if not is_horizontal or not isinstance(requested_min_width, int) or isinstance(requested_min_width, bool):
-            return calculated_width
-        minimum = max(0, min(600, requested_min_width))
-        return max(calculated_width, minimum)
 
     @staticmethod
     def _apply_minimum_width(calculated_width: float, requested_min_width: Any, is_horizontal: bool) -> float:
