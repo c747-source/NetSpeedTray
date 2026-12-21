@@ -37,7 +37,9 @@ class AdvancedPage(QWidget):
                  reset_all_callback: Optional[Callable[[], None]] = None,
                  delete_history_callback: Optional[Callable[[], None]] = None,
                  history_path_callback: Optional[Callable[[], Optional[Path]]] = None,
-                 notify_callback: Optional[Callable[[str, str, Optional[str]], None]] = None):
+                 notify_callback: Optional[Callable[[str, str, Optional[str]], None]] = None,
+                 export_settings_callback: Optional[Callable[[], None]] = None,
+                 import_settings_callback: Optional[Callable[[], None]] = None):
         """``history_path_callback``: the live history file (``WidgetState.history_db_path``), or None
         when there is none - read by "Back up history" (#334), which never writes to it.
         ``notify_callback(title, body, path_or_None)``: reports a backup that finishes while Settings is
@@ -50,6 +52,8 @@ class AdvancedPage(QWidget):
         self._delete_history_cb = delete_history_callback
         self._history_path_cb = history_path_callback
         self._notify_cb = notify_callback
+        self._export_settings_cb = export_settings_callback
+        self._import_settings_cb = import_settings_callback
         self._backup_thread = None      # the running backup's threading.Thread
         self._backup_signals = _BackupSignals(self)
         self._backup_signals.progress.connect(self._on_backup_progress)
@@ -62,6 +66,25 @@ class AdvancedPage(QWidget):
         # 2.0 IA: Win11 Settings cards under light section captions (was QGroupBox frames). Control
         # objects + load/get wiring are unchanged.
         layout = page_layout(self)
+
+        # --- Portable settings backup ---
+        layout.addWidget(section_header(self.i18n.SETTINGS_BACKUP_GROUP))
+        backup_note = QLabel(self.i18n.SETTINGS_BACKUP_DESCRIPTION)
+        backup_note.setWordWrap(True)
+        backup_note.setStyleSheet(
+            f"color: {style_utils.semantic_colors()['text_secondary']}; background: transparent; padding: 0 2px;")
+        layout.addWidget(backup_note)
+        self.export_settings_btn = QPushButton(self.i18n.SETTINGS_BACKUP_EXPORT)
+        self.import_settings_btn = QPushButton(self.i18n.SETTINGS_BACKUP_IMPORT)
+        self.export_settings_btn.setStyleSheet(style_utils.button_style())
+        self.import_settings_btn.setStyleSheet(style_utils.button_style())
+        self.export_settings_btn.setEnabled(self._export_settings_cb is not None)
+        self.import_settings_btn.setEnabled(self._import_settings_cb is not None)
+        if self._export_settings_cb is not None:
+            self.export_settings_btn.clicked.connect(self._export_settings_cb)
+        if self._import_settings_cb is not None:
+            self.import_settings_btn.clicked.connect(self._import_settings_cb)
+        layout.addWidget(ReflowRow([self.export_settings_btn, self.import_settings_btn]))
 
         # --- Data ---
         layout.addWidget(section_header(self.i18n.ADVANCED_DATA_GROUP))
