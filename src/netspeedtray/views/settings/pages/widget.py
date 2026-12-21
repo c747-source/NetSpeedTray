@@ -81,6 +81,7 @@ class WidgetPage(QWidget):
 
         # Where the upload/download readout sits over the network graph.
         self.widget_speed_position = Win11ComboBox()
+        self.widget_speed_position.addItem(self.i18n.WIDGET_SPEED_POSITION_AUTO, userData="auto")
         self.widget_speed_position.addItem(self.i18n.WIDGET_SPEED_POSITION_LEFT, userData="left")
         self.widget_speed_position.addItem(self.i18n.WIDGET_SPEED_POSITION_RIGHT, userData="right")
         self.widget_speed_position.setMinimumWidth(260)

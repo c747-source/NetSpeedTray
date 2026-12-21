@@ -928,8 +928,13 @@ class WidgetRenderer:
             identity_reserve = (IDENTITY_BAND_GAP_PX + identity_badge_w) if identity_badge_w else 0
             block_width = max_arrow_width + arrow_gap + number_area_width + unit_gap + max_unit_width + identity_reserve
             available_width = slot_width if slot_width is not None else width
-            if layout_mode == "vertical":
+            if layout_mode == "vertical" or config.widget_speed_position == "auto":
+                # Preserve the pre-setting behavior: right-align only when the layout manager supplied
+                # a reserved network slot (side_by_side); otherwise keep the readout at the left margin.
                 arrow_x = x_offset + margin
+                if (layout_mode != "vertical" and config.widget_speed_position == "auto"
+                        and slot_width is not None and slot_width > block_width + 2 * margin):
+                    arrow_x = x_offset + slot_width - block_width - margin
             else:
                 arrow_x = self._speed_text_start(
                     x_offset, available_width, block_width, margin, config.widget_speed_position)
@@ -1326,7 +1331,7 @@ class WidgetRenderer:
         identity_reserve = (IDENTITY_BAND_GAP_PX + identity_badge_w) if identity_badge_w else 0
         row_block_width = (cols.max_arrow_width + cols.arrow_gap + cols.number_area_width
                            + cols.unit_gap + cols.max_unit_width + identity_reserve)
-        if layout_mode == "vertical":
+        if layout_mode == "vertical" or config.widget_speed_position == "auto":
             arrow_x = rect.x() + margin
         else:
             arrow_x = self._speed_text_start(
