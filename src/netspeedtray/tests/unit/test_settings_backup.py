@@ -16,7 +16,7 @@ def test_export_contains_user_settings_widget_position_and_encrypted_lhm_blob():
     config.update({
         "widget_min_width": 375,
         "widget_speed_position": "left",
-        "graph_upload_color": "#123456",
+        "graph_upload_color_dark": "#123456",
         "position_x": 1440,
         "position_y": 80,
         "tray_offset_x": 245,
@@ -35,7 +35,7 @@ def test_export_contains_user_settings_widget_position_and_encrypted_lhm_blob():
     assert payload["format_version"] == backup.BACKUP_FORMAT_VERSION
     assert settings["widget_min_width"] == 375
     assert settings["widget_speed_position"] == "left"
-    assert settings["graph_upload_color"] == "#123456"
+    assert settings["graph_upload_color_dark"] == "#123456"
     assert settings["position_x"] == 1440
     assert settings["position_y"] == 80
     assert settings["tray_offset_x"] == 245
