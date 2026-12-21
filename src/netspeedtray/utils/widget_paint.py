@@ -208,15 +208,16 @@ def _draw_graph(painter: QPainter, renderer: WidgetRenderer, width: int, height:
     if mode == "network_only" and split_active(config):
         return
     if mode in ("network_only", *SPLIT_PHASES):
-        total_network_width = network_width if network_width is not None else width
-        geometry = _network_beside_geometry(renderer, config, metrics, total_network_width, layout)
+        # network_only / Auto-Cycle owns the full widget width. network_width is only a
+        # side_by_side segment reservation and can be narrower when hardware phases are enabled.
+        geometry = _network_beside_geometry(renderer, config, metrics, width, layout)
         if geometry is not None:
             _readout_x, _readout_width, graph_x, graph_width = geometry
             painter.save()
             painter.translate(graph_x, 0)
             renderer.draw_mini_graph(painter, graph_width, height, config, list(metrics.net_history), layout,
                                      series=("upload" if mode == "network_upload"
-                                             else "download" if mode == "network_download" else None))
+                                             else "download" if mode == "network_download" else "both"))
             painter.restore()
             _draw_beside_separator(painter, geometry, height, config)
             return
@@ -827,8 +828,7 @@ def _draw_foreground(painter: QPainter, renderer: WidgetRenderer, width: int, he
                                     identity_ssid=metrics.identity_ssid)
     elif mode == "network_only":
         up_bytes, dw_bytes = metrics.net_bytes()
-        total_network_width = network_width if network_width is not None else width
-        geometry = _network_beside_geometry(renderer, config, metrics, total_network_width, layout)
+        geometry = _network_beside_geometry(renderer, config, metrics, width, layout)
         x_offset = geometry[0] if geometry is not None else 0
         slot_width = geometry[1] if geometry is not None else None
         renderer.draw_network_speeds(painter, up_bytes, dw_bytes, width, height, config, layout,
