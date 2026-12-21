@@ -500,7 +500,7 @@ def test_load_backs_up_the_1_2_file_once_and_persists_the_migration(tmp_path):
     bak = tmp_path / "NetSpeedTray_Config.json.bak.v1.2"
     assert bak.exists() and json.loads(bak.read_text(encoding="utf-8")) == original
     on_disk = json.loads(path.read_text(encoding="utf-8"))
-    assert on_disk["config_version"] == "1.5" and on_disk["default_color_light"] == "#151618"
+    assert on_disk["config_version"] == "1.6" and on_disk["default_color_light"] == "#151618"
     assert on_disk["default_color"] == "#151618" and on_disk["color_is_automatic"] is False
     assert loaded["default_color_dark"] == "#151618"
     bak.write_text("pristine", encoding="utf-8")
