@@ -33,6 +33,9 @@ def test_export_contains_user_settings_widget_position_and_encrypted_lhm_blob():
 
     assert payload["format"] == backup.BACKUP_FORMAT
     assert payload["format_version"] == backup.BACKUP_FORMAT_VERSION
+    assert set(settings) == (
+        set(constants.config.defaults.VALIDATION_SCHEMA) - backup.SETTINGS_BACKUP_EXCLUDED_KEYS
+    )
     assert settings["widget_min_width"] == 375
     assert settings["widget_speed_position"] == "left"
     assert settings["graph_upload_color_dark"] == "#123456"

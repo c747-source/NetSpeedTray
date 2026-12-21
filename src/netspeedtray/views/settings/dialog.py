@@ -1294,7 +1294,9 @@ class SettingsDialog(QDialog):
 
     def _settings_backup_config(self) -> Dict[str, Any]:
         """Collect the latest page values plus the widget's current position for export/import."""
-        settings = self.get_settings() or self.config.copy()
+        settings = self.get_settings()
+        if not settings:
+            raise settings_backup.SettingsBackupError("config")
         live = getattr(self.parent_widget, "config", {})
         if not self._imported_position_keys:
             # Floating widgets save their absolute spot on demand; docked widgets keep their tray offsets.
