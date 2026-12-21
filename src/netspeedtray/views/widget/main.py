@@ -3335,7 +3335,8 @@ class NetworkSpeedWidget(QWidget):
         showEvent. The one exception is a dialog still running a history backup / delete when it
         closes: it is kept, hidden, until that work reports back (_release_settings_dialog), and a
         reopen in the meantime reuses it the old way."""
-        if not self._security_password_authorized("Öffnen der Einstellungen"):
+        security_check = getattr(self, "_security_password_authorized", None)
+        if callable(security_check) and not security_check("Öffnen der Einstellungen"):
             return
         self.logger.debug("Showing settings dialog...")
         try:
