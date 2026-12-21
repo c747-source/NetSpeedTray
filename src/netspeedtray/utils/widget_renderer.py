@@ -956,7 +956,9 @@ class WidgetRenderer:
             # download first, upload second. In the overlay layout preserve the established upload-first
             # order. The existing swap option reverses either arrangement.
             # Pass canonical bytes/sec so speed-band thresholds remain independent of display units.
-            download_first = config.widget_speed_layout == "beside"
+            download_first = (config.widget_speed_layout == "beside" and config.graph_enabled
+                              and not config.graph_split_directions and not config.high_contrast
+                              and layout_mode != "vertical")
             top_is_upload = bool(config.swap_upload_download) if download_first else not bool(config.swap_upload_download)
             top_val, top_unit = (up_val, up_unit) if top_is_upload else (dw_val, dw_unit)
             top_raw = upload if top_is_upload else download
