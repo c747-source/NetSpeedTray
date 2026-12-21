@@ -1,0 +1,51 @@
+name: Regenerate widget visual baselines (temporary)
+on:
+  push:
+    branches: [feature/widget-minimum-width]
+    paths:
+      - ".github/workflows/regenerate-widget-visual-baselines.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          .\.venv\Scripts\Activate.ps1
+          pip install -r requirements.txt
+          pip install -r dev-requirements.txt
+
+      - name: Generate reviewed render baselines
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QT_SCALE_FACTOR: "1"
+          PYTHONPATH: src
+        run: |
+          .\.venv\Scripts\Activate.ps1
+          python src/netspeedtray/tests/unit/color_scheme_render_guard.py --write src/netspeedtray/tests/unit/color_scheme_render_golden.json --png-dir baseline-review-pngs
+          python -c "import json; from pathlib import Path; from PyQt6.QtWidgets import QApplication; app=QApplication([]); from netspeedtray.tests.unit import test_ram_vram_render_guard as m; m.GOLDEN.write_text(json.dumps({'font': m.font_fingerprint(), 'entries': m.run_all()}, indent=0, sort_keys=True), encoding='utf-8'); print('RAM/VRAM baseline entries:', len(m.run_all()))"
+
+      - name: Upload visual baselines and review images
+        uses: actions/upload-artifact@v7
+        with:
+          name: NetSpeedTray-visual-baseline-review
+          path: |
+            src/netspeedtray/tests/unit/color_scheme_render_golden.json
+            src/netspeedtray/tests/unit/ram_vram_render_guard_golden.json
+            baseline-review-pngs/
+          if-no-files-found: error
+          retention-days: 3
