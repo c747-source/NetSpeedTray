@@ -100,7 +100,7 @@
     "WIDGET_MIN_WIDTH_LABEL": "小组件最小宽度",
     "WIDGET_MIN_WIDTH_DESC": "水平任务栏和悬浮小组件的最小宽度（像素）。0 = 自动宽度；侧边任务栏保持不变。",
     "WIDGET_SPEED_POSITION_LABEL": "速度文字位置",
-    "WIDGET_SPEED_POSITION_DESC": "选择将上传和下载数值显示在左侧还是右侧。图表仍会使用全部可用宽度。",
+    "WIDGET_SPEED_POSITION_DESC": "选择上传和下载速度的左对齐或右对齐。在“图表旁边”模式下，此选项决定数值区域位于哪一侧。",
     "WIDGET_SPEED_POSITION_AUTO": "自动",
     "WIDGET_SPEED_POSITION_LEFT": "左侧",
     "WIDGET_SPEED_POSITION_RIGHT": "右侧",
@@ -189,8 +189,8 @@
     "INTERFACE_ACTIVE_CONNECTION": "活动连接",
     "INTERFACE_GROUP_NOT_CONNECTED": "当前未连接",
     "ALL_INTERFACES_AGGREGATED_LABEL": "全部 (合计)",
-    "UPLOAD_ARROW": "↑",
-    "DOWNLOAD_ARROW": "↓",
+    "UPLOAD_ARROW": "▲",
+    "DOWNLOAD_ARROW": "▼",
     "MONITORING_MODE_AUTO": "自动（当前使用的适配器）",
     "MONITORING_MODE_PHYSICAL": "仅物理适配器",
     "MONITORING_MODE_VIRTUAL": "所有适配器",
@@ -723,5 +723,9 @@
     "SUPPORT_PROMPT_RATE_BUTTON": "在应用商店中评分",
     "SUPPORT_PROMPT_STAR_BUTTON": "在 GitHub 上点个 Star",
     "SUPPORT_PROMPT_SUPPORT_LINK": "支持这个项目",
-    "SUPPORT_PROMPT_DISMISS": "关闭"
+    "SUPPORT_PROMPT_DISMISS": "关闭",
+    "WIDGET_SPEED_LAYOUT_LABEL": "速度读数布局",
+    "WIDGET_SPEED_LAYOUT_DESC": "将上传和下载速度显示在图表上，或显示在图表旁边的独立区域中。侧边任务栏和独立图表保留现有紧凑布局。",
+    "WIDGET_SPEED_LAYOUT_OVERLAY": "图表内",
+    "WIDGET_SPEED_LAYOUT_BESIDE": "图表旁边"
 }
