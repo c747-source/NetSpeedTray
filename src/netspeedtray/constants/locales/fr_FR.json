@@ -100,6 +100,7 @@
     "WIDGET_MIN_WIDTH_DESC": "Largeur minimale en pixels pour les barres des tâches horizontales et les widgets flottants. 0 = largeur automatique ; les barres latérales restent inchangées.",
     "WIDGET_SPEED_POSITION_LABEL": "Position du texte de vitesse",
     "WIDGET_SPEED_POSITION_DESC": "Choisissez si les valeurs d’envoi et de réception apparaissent à gauche ou à droite. Le graphique conserve toute la largeur disponible.",
+    "WIDGET_SPEED_POSITION_AUTO": "Automatique",
     "WIDGET_SPEED_POSITION_LEFT": "Gauche",
     "WIDGET_SPEED_POSITION_RIGHT": "Droite",
     "WIDGET_MIN_WIDTH_AUTO": "Automatique",

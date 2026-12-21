@@ -100,6 +100,7 @@
     "WIDGET_MIN_WIDTH_DESC": "רוחב מינימלי בפיקסלים עבור שורות משימות אופקיות ווידג׳טים צפים. 0 = רוחב אוטומטי; שורות משימות צדדיות נשארות ללא שינוי.",
     "WIDGET_SPEED_POSITION_LABEL": "מיקום טקסט המהירות",
     "WIDGET_SPEED_POSITION_DESC": "בחר אם ערכי ההעלאה וההורדה יופיעו משמאל או מימין. התרשים ימשיך להשתמש בכל הרוחב הזמין.",
+    "WIDGET_SPEED_POSITION_AUTO": "אוטומטי",
     "WIDGET_SPEED_POSITION_LEFT": "שמאל",
     "WIDGET_SPEED_POSITION_RIGHT": "ימין",
     "WIDGET_MIN_WIDTH_AUTO": "אוטומטי",

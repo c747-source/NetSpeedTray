@@ -100,6 +100,7 @@
     "WIDGET_MIN_WIDTH_DESC": "Ancho mínimo en píxeles para barras de tareas horizontales y widgets flotantes. 0 = ancho automático; las barras laterales no cambian.",
     "WIDGET_SPEED_POSITION_LABEL": "Posición del texto de velocidad",
     "WIDGET_SPEED_POSITION_DESC": "Elige si los valores de subida y bajada aparecen a la izquierda o a la derecha. El gráfico sigue usando todo el ancho disponible.",
+    "WIDGET_SPEED_POSITION_AUTO": "Automático",
     "WIDGET_SPEED_POSITION_LEFT": "Izquierda",
     "WIDGET_SPEED_POSITION_RIGHT": "Derecha",
     "WIDGET_MIN_WIDTH_AUTO": "Automático",

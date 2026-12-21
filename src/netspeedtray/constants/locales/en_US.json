@@ -100,6 +100,7 @@
     "WIDGET_MIN_WIDTH_DESC": "Minimum width in pixels for horizontal taskbars and free-floating widgets. 0 = automatic width; side taskbars are unchanged.",
     "WIDGET_SPEED_POSITION_LABEL": "Speed text position",
     "WIDGET_SPEED_POSITION_DESC": "Choose whether upload and download values appear on the left or right. The graph continues to use the full available width.",
+    "WIDGET_SPEED_POSITION_AUTO": "Automatic",
     "WIDGET_SPEED_POSITION_LEFT": "Left",
     "WIDGET_SPEED_POSITION_RIGHT": "Right",
     "WIDGET_MIN_WIDTH_AUTO": "Automatic",
