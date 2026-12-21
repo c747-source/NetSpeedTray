@@ -99,7 +99,7 @@
     "WIDGET_MIN_WIDTH_LABEL": "Larghezza minima del widget",
     "WIDGET_MIN_WIDTH_DESC": "Larghezza minima in pixel per le barre delle applicazioni orizzontali e i widget mobili. 0 = larghezza automatica; le barre laterali restano invariate.",
     "WIDGET_SPEED_POSITION_LABEL": "Posizione del testo della velocità",
-    "WIDGET_SPEED_POSITION_DESC": "Scegli se i valori di upload e download appaiono a sinistra o a destra. Il grafico continua a usare tutta la larghezza disponibile.",
+    "WIDGET_SPEED_POSITION_DESC": "Scegli l'allineamento a sinistra o a destra. Con «Accanto al grafico» determina su quale lato compare l'area dei valori.",
     "WIDGET_SPEED_POSITION_AUTO": "Automatico",
     "WIDGET_SPEED_POSITION_LEFT": "Sinistra",
     "WIDGET_SPEED_POSITION_RIGHT": "Destra",
@@ -188,8 +188,8 @@
     "INTERFACE_ACTIVE_CONNECTION": "Connessione attiva",
     "INTERFACE_GROUP_NOT_CONNECTED": "Non connessi al momento",
     "ALL_INTERFACES_AGGREGATED_LABEL": "Tutte (aggregate)",
-    "UPLOAD_ARROW": "↑",
-    "DOWNLOAD_ARROW": "↓",
+    "UPLOAD_ARROW": "▲",
+    "DOWNLOAD_ARROW": "▼",
     "MONITORING_MODE_AUTO": "Automatico (l'adattatore in uso ora)",
     "MONITORING_MODE_PHYSICAL": "Solo adattatori fisici",
     "MONITORING_MODE_VIRTUAL": "Tutti gli adattatori",
@@ -722,5 +722,9 @@
     "SUPPORT_PROMPT_RATE_BUTTON": "Valutalo nello Store",
     "SUPPORT_PROMPT_STAR_BUTTON": "Aggiungi una stella su GitHub",
     "SUPPORT_PROMPT_SUPPORT_LINK": "Sostieni il progetto",
-    "SUPPORT_PROMPT_DISMISS": "Chiudi"
+    "SUPPORT_PROMPT_DISMISS": "Chiudi",
+    "WIDGET_SPEED_LAYOUT_LABEL": "Disposizione della velocità",
+    "WIDGET_SPEED_LAYOUT_DESC": "Mostra le velocità di upload e download sul grafico oppure in un'area separata accanto. Le barre laterali e i grafici separati mantengono il layout compatto.",
+    "WIDGET_SPEED_LAYOUT_OVERLAY": "Nel grafico",
+    "WIDGET_SPEED_LAYOUT_BESIDE": "Accanto al grafico"
 }
