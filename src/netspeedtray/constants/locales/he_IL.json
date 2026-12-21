@@ -99,7 +99,7 @@
     "WIDGET_MIN_WIDTH_LABEL": "רוחב מינימלי של הווידג׳ט",
     "WIDGET_MIN_WIDTH_DESC": "רוחב מינימלי בפיקסלים עבור שורות משימות אופקיות ווידג׳טים צפים. 0 = רוחב אוטומטי; שורות משימות צדדיות נשארות ללא שינוי.",
     "WIDGET_SPEED_POSITION_LABEL": "מיקום טקסט המהירות",
-    "WIDGET_SPEED_POSITION_DESC": "בחר אם ערכי ההעלאה וההורדה יופיעו משמאל או מימין. התרשים ימשיך להשתמש בכל הרוחב הזמין.",
+    "WIDGET_SPEED_POSITION_DESC": "בחירת יישור שמאל או ימין למהירויות. במצב „לצד הגרף”, ההגדרה קובעת באיזה צד תופיע תיבת הערכים.",
     "WIDGET_SPEED_POSITION_AUTO": "אוטומטי",
     "WIDGET_SPEED_POSITION_LEFT": "שמאל",
     "WIDGET_SPEED_POSITION_RIGHT": "ימין",
@@ -188,8 +188,8 @@
     "INTERFACE_ACTIVE_CONNECTION": "החיבור הפעיל",
     "INTERFACE_GROUP_NOT_CONNECTED": "לא מחוברים כרגע",
     "ALL_INTERFACES_AGGREGATED_LABEL": "הכל (מצטבר)",
-    "UPLOAD_ARROW": "↑",
-    "DOWNLOAD_ARROW": "↓",
+    "UPLOAD_ARROW": "▲",
+    "DOWNLOAD_ARROW": "▼",
     "MONITORING_MODE_AUTO": "אוטומטי (המתאם שבשימוש כעת)",
     "MONITORING_MODE_PHYSICAL": "מתאמים פיזיים בלבד",
     "MONITORING_MODE_VIRTUAL": "כל המתאמים",
@@ -722,5 +722,9 @@
     "SUPPORT_PROMPT_RATE_BUTTON": "דרג ב-Store",
     "SUPPORT_PROMPT_STAR_BUTTON": "תן כוכב ב-GitHub",
     "SUPPORT_PROMPT_SUPPORT_LINK": "תמוך בפרויקט",
-    "SUPPORT_PROMPT_DISMISS": "סגירה"
+    "SUPPORT_PROMPT_DISMISS": "סגירה",
+    "WIDGET_SPEED_LAYOUT_LABEL": "פריסת תצוגת המהירות",
+    "WIDGET_SPEED_LAYOUT_DESC": "הצגת מהירויות העלאה והורדה על גבי הגרף או באזור נפרד לצדו. סרגלי משימות צדדיים וגרפים נפרדים שומרים על התצוגה הקומפקטית שלהם.",
+    "WIDGET_SPEED_LAYOUT_OVERLAY": "בתוך הגרף",
+    "WIDGET_SPEED_LAYOUT_BESIDE": "לצד הגרף"
 }
