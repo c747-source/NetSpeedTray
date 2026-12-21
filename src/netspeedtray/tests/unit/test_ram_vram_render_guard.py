@@ -218,9 +218,3 @@ def test_existing_memory_layouts_are_unchanged(q_app):
     diff = {k: (data["entries"][k], v) for k, v in got.items() if data["entries"].get(k) != v}
     assert not diff, f"{len(diff)} layouts changed (golden, now): {json.dumps(diff, indent=1)[:4000]}"
 
-
-def test_emit_ram_vram_baseline_for_review():
-    """Temporary CI helper: write this commit's render output with the same pytest-wide theme/vendor fixtures."""
-    GOLDEN.write_text(json.dumps({"font": font_fingerprint(), "entries": run_all()},
-                                 indent=0, sort_keys=True), encoding="utf-8")
-    print("RAM/VRAM baseline entries:", len(_load()["entries"]))
