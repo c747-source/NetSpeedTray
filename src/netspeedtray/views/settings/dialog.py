@@ -449,7 +449,7 @@ class SettingsDialog(QDialog):
                 notify_callback=self._notify_backup_result,
                 export_settings_callback=self._export_settings_backup,
                 import_settings_callback=self._import_settings_backup,
-                security_password_callback=self.parent_widget.set_security_password,
+                security_password_callback=getattr(self.parent_widget, "set_security_password", None),
             )
         raise KeyError(name)
 
