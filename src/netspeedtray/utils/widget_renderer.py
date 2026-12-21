@@ -952,16 +952,20 @@ class WidgetRenderer:
             total_height = (line_height * 2) + vertical_gap
             top_y = y_offset + int((height - total_height) / 2 + ascent)
             
-            # Draw top line (upload by default, download when swapped).
-            # Pass the canonical bytes/sec value (not the formatted string) so color
-            # banding can compare against the Mbps thresholds regardless of display unit.
-            top_val, top_unit, top_is_upload = (dw_val, dw_unit, False) if config.swap_upload_download else (up_val, up_unit, True)
+            # The separate readout lane follows the compact taskbar convention in the reference:
+            # download first, upload second. In the overlay layout preserve the established upload-first
+            # order. The existing swap option reverses either arrangement.
+            # Pass canonical bytes/sec so speed-band thresholds remain independent of display units.
+            download_first = config.widget_speed_layout == "beside"
+            top_is_upload = bool(config.swap_upload_download) if download_first else not bool(config.swap_upload_download)
+            top_val, top_unit = (up_val, up_unit) if top_is_upload else (dw_val, dw_unit)
             top_raw = upload if top_is_upload else download
             self._draw_speed_line(painter, top_is_upload, top_val, top_unit, top_raw, arrow_x, number_x, unit_x, top_y, config, number_area_width)
 
-            # Draw bottom line (download by default, upload when swapped)
+            # The bottom line is the opposite direction from the top line.
             dw_y = top_y + line_height + vertical_gap
-            bot_val, bot_unit, bot_is_upload = (up_val, up_unit, True) if config.swap_upload_download else (dw_val, dw_unit, False)
+            bot_is_upload = not top_is_upload
+            bot_val, bot_unit = (up_val, up_unit) if bot_is_upload else (dw_val, dw_unit)
             bot_raw = upload if bot_is_upload else download
             self._draw_speed_line(painter, bot_is_upload, bot_val, bot_unit, bot_raw, arrow_x, number_x, unit_x, dw_y, config, number_area_width)
 
