@@ -217,3 +217,4 @@ def test_existing_memory_layouts_are_unchanged(q_app):
     got = run_all()
     diff = {k: (data["entries"][k], v) for k, v in got.items() if data["entries"].get(k) != v}
     assert not diff, f"{len(diff)} layouts changed (golden, now): {json.dumps(diff, indent=1)[:4000]}"
+

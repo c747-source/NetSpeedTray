@@ -610,6 +610,8 @@ class RenderConfig:
     speed_display_mode: str = constants.config.defaults.DEFAULT_SPEED_DISPLAY_MODE
     decimal_places: int = constants.config.defaults.DEFAULT_DECIMAL_PLACES
     text_alignment: str = constants.config.defaults.DEFAULT_TEXT_ALIGNMENT
+    widget_speed_position: str = constants.config.defaults.DEFAULT_WIDGET_SPEED_POSITION
+    widget_speed_layout: str = constants.config.defaults.DEFAULT_WIDGET_SPEED_LAYOUT
     force_decimals: bool = False
     unit_type: str = constants.config.defaults.DEFAULT_UNIT_TYPE
     swap_upload_download: bool = constants.config.defaults.DEFAULT_SWAP_UPLOAD_DOWNLOAD
@@ -734,6 +736,10 @@ class RenderConfig:
                 speed_display_mode=str(config.get('speed_display_mode', constants.config.defaults.DEFAULT_SPEED_DISPLAY_MODE)),
                 decimal_places=int(config.get('decimal_places', constants.config.defaults.DEFAULT_DECIMAL_PLACES)),
                 text_alignment=str(config.get('text_alignment', constants.config.defaults.DEFAULT_TEXT_ALIGNMENT)),
+                widget_speed_position=str(config.get(
+                    'widget_speed_position', constants.config.defaults.DEFAULT_WIDGET_SPEED_POSITION)),
+                widget_speed_layout=str(config.get(
+                    'widget_speed_layout', constants.config.defaults.DEFAULT_WIDGET_SPEED_LAYOUT)),
                 force_decimals=bool(config.get('force_decimals', constants.config.defaults.DEFAULT_FORCE_DECIMALS)),
                 unit_type=str(config.get('unit_type', constants.config.defaults.DEFAULT_UNIT_TYPE)),
                 swap_upload_download=bool(config.get('swap_upload_download', constants.config.defaults.DEFAULT_SWAP_UPLOAD_DOWNLOAD)),
@@ -918,20 +924,25 @@ class WidgetRenderer:
             vertical_gap = config.line_spacing
             margin = constants.renderer.TEXT_MARGIN
 
-            # Right-align the whole readout inside its reserved slot (side_by_side) so the network hugs
-            # the hardware instead of floating left in the worst-case width. The slack lands on the left,
-            # toward the app icons; both rows shift equally so the arrows stay mutually aligned.
-            # v2.1: reserve the identity badge slot (SSID pill / band pill / compound capsule) so
-            # right-align accounts for it and the layout reserves the same amount. Matches
-            # NetworkSpeedWidget._identity_reserve_px (same identity_layout geometry).
+            # Keep the readout in the selected part of its graph slot. With no separate slot (the
+            # normal network-only layout), the slot is the full widget width. The graph itself is drawn
+            # independently over the full rect and is never narrowed or translated by this choice.
             identity_badge_w, identity_parts = identity_layout(self.metrics, identity_ssid, identity_text)
             identity_reserve = (IDENTITY_BAND_GAP_PX + identity_badge_w) if identity_badge_w else 0
             block_width = max_arrow_width + arrow_gap + number_area_width + unit_gap + max_unit_width + identity_reserve
-            if slot_width and slot_width > block_width + 2 * margin:
-                x_offset += slot_width - block_width - 2 * margin
+            available_width = slot_width if slot_width is not None else width
+            if layout_mode == "vertical" or config.widget_speed_position == "auto":
+                # Preserve the pre-setting behavior: right-align only when the layout manager supplied
+                # a reserved network slot (side_by_side); otherwise keep the readout at the left margin.
+                arrow_x = x_offset + margin
+                if (layout_mode != "vertical" and config.widget_speed_position == "auto"
+                        and slot_width is not None and slot_width > block_width + 2 * margin):
+                    arrow_x = x_offset + slot_width - block_width - margin
+            else:
+                arrow_x = self._speed_text_start(
+                    x_offset, available_width, block_width, margin, config.widget_speed_position)
 
             # Fixed Offsets (Arrow and Number start are fixed)
-            arrow_x = x_offset + margin
             number_x = arrow_x + max_arrow_width + arrow_gap
             
             # Unit offset is relative to the (potentially expanded) number area
@@ -941,16 +952,22 @@ class WidgetRenderer:
             total_height = (line_height * 2) + vertical_gap
             top_y = y_offset + int((height - total_height) / 2 + ascent)
             
-            # Draw top line (upload by default, download when swapped).
-            # Pass the canonical bytes/sec value (not the formatted string) so color
-            # banding can compare against the Mbps thresholds regardless of display unit.
-            top_val, top_unit, top_is_upload = (dw_val, dw_unit, False) if config.swap_upload_download else (up_val, up_unit, True)
+            # The separate readout lane follows the compact taskbar convention in the reference:
+            # download first, upload second. In the overlay layout preserve the established upload-first
+            # order. The existing swap option reverses either arrangement.
+            # Pass canonical bytes/sec so speed-band thresholds remain independent of display units.
+            download_first = (config.widget_speed_layout == "beside" and config.graph_enabled
+                              and not config.graph_split_directions and not config.high_contrast
+                              and layout_mode != "vertical")
+            top_is_upload = bool(config.swap_upload_download) if download_first else not bool(config.swap_upload_download)
+            top_val, top_unit = (up_val, up_unit) if top_is_upload else (dw_val, dw_unit)
             top_raw = upload if top_is_upload else download
             self._draw_speed_line(painter, top_is_upload, top_val, top_unit, top_raw, arrow_x, number_x, unit_x, top_y, config, number_area_width)
 
-            # Draw bottom line (download by default, upload when swapped)
+            # The bottom line is the opposite direction from the top line.
             dw_y = top_y + line_height + vertical_gap
-            bot_val, bot_unit, bot_is_upload = (up_val, up_unit, True) if config.swap_upload_download else (dw_val, dw_unit, False)
+            bot_is_upload = not top_is_upload
+            bot_val, bot_unit = (up_val, up_unit) if bot_is_upload else (dw_val, dw_unit)
             bot_raw = upload if bot_is_upload else download
             self._draw_speed_line(painter, bot_is_upload, bot_val, bot_unit, bot_raw, arrow_x, number_x, unit_x, dw_y, config, number_area_width)
 
@@ -1031,6 +1048,15 @@ class WidgetRenderer:
         badge_w, _parts = identity_layout(self.metrics, identity_ssid, identity_text)
         return (IDENTITY_BAND_GAP_PX + badge_w) if badge_w else 0
 
+    @staticmethod
+    def _speed_text_start(origin_x: int, available_width: int, content_width: int,
+                          margin: int, position: str) -> int:
+        """Left edge of the speed readout inside its graph slot, without changing the graph rect."""
+        left = origin_x + margin
+        if position != "right":
+            return left
+        return max(left, origin_x + available_width - margin - content_width)
+
     def network_panel_width(self, upload: float, download: float, config: RenderConfig) -> int:
         """Width of one split panel, without the identity badge, measured from the live values - for
         callers without the layout manager's reserved width (the Settings preview). Same span the
@@ -1059,7 +1085,7 @@ class WidgetRenderer:
                 last = i == len(rects) - 1
                 self._draw_speed_row(painter, is_upload, upload, download, cols, rect, config,
                                      identity_text if last else None, identity_color,
-                                     identity_solid, identity_ssid if last else None)
+                                     identity_solid, identity_ssid if last else None, layout_mode)
 
             with self.graph_layer(painter) as gp:
                 self.draw_split_divider(gp, rects, config)
@@ -1291,25 +1317,34 @@ class WidgetRenderer:
     def draw_network_single(self, painter: QPainter, upload: float, download: float, is_upload: bool,
                             width: int, height: int, config: RenderConfig,
                             identity_text: Optional[str] = None, identity_color: Optional[str] = None,
-                            identity_solid: bool = False, identity_ssid: Optional[str] = None) -> None:
+                            identity_solid: bool = False, identity_ssid: Optional[str] = None,
+                            layout_mode: str = "horizontal") -> None:
         """One direction's speed row, vertically centered - the foreground of an Auto-Cycle upload or
         download phase when the graphs are split (render_widget draws that phase's graph)."""
         try:
             cols = self._speed_columns(upload, download, config)
             self._draw_speed_row(painter, is_upload, upload, download, cols, QRect(0, 0, width, height), config,
-                                 identity_text, identity_color, identity_solid, identity_ssid)
+                                 identity_text, identity_color, identity_solid, identity_ssid, layout_mode)
         except Exception as e:
             self.logger.error("Failed to draw network speed: %s", e)
 
     def _draw_speed_row(self, painter: QPainter, is_upload: bool, upload: float, download: float,
                         cols: "_SpeedColumns", rect: QRect, config: RenderConfig,
                         identity_text: Optional[str], identity_color: Optional[str],
-                        identity_solid: bool, identity_ssid: Optional[str]) -> None:
-        """A single arrow + value + unit row, left-aligned at the margin of ``rect`` and vertically
-        centered in it (the split-panel counterpart of draw_network_speeds' two-row stack)."""
+                        identity_solid: bool, identity_ssid: Optional[str],
+                        layout_mode: str = "horizontal") -> None:
+        """Draw one speed row at the selected side of its graph slot, without resizing the graph."""
         painter.setFont(self.font)
         margin = constants.renderer.TEXT_MARGIN
-        arrow_x = rect.x() + margin
+        identity_badge_w, identity_parts = identity_layout(self.metrics, identity_ssid, identity_text)
+        identity_reserve = (IDENTITY_BAND_GAP_PX + identity_badge_w) if identity_badge_w else 0
+        row_block_width = (cols.max_arrow_width + cols.arrow_gap + cols.number_area_width
+                           + cols.unit_gap + cols.max_unit_width + identity_reserve)
+        if layout_mode == "vertical" or config.widget_speed_position == "auto":
+            arrow_x = rect.x() + margin
+        else:
+            arrow_x = self._speed_text_start(
+                rect.x(), rect.width(), row_block_width, margin, config.widget_speed_position)
         number_x = arrow_x + cols.max_arrow_width + cols.arrow_gap
         unit_x = number_x + cols.number_area_width + cols.unit_gap
         y = int(rect.y() + (rect.height() - self.metrics.height()) / 2 + self.metrics.ascent())
@@ -1317,16 +1352,13 @@ class WidgetRenderer:
         self._draw_speed_line(painter, is_upload, val, unit, upload if is_upload else download,
                               arrow_x, number_x, unit_x, y, config, cols.number_area_width)
 
-        identity_badge_w, identity_parts = identity_layout(self.metrics, identity_ssid, identity_text)
         if identity_badge_w:
             badge_x = unit_x + cols.max_unit_width + IDENTITY_BAND_GAP_PX
             badge_y = rect.y() + (rect.height() - identity_parts["h"]) / 2.0
-            self._draw_identity_badge(painter, badge_x, badge_y, identity_parts,
-                                      identity_ssid, identity_text, identity_color, identity_solid)
-        identity_reserve = (IDENTITY_BAND_GAP_PX + identity_badge_w) if identity_badge_w else 0
+            self._draw_identity_badge(painter, QRectF(badge_x, badge_y, identity_parts["w"], identity_parts["h"]),
+                                      identity_parts, identity_ssid, identity_text, identity_color, identity_solid)
 
-        row_width = (unit_x - arrow_x) + cols.max_unit_width + identity_reserve
-        self._last_text_rect = QRect(arrow_x, y - self.metrics.ascent(), row_width, self.metrics.height())
+        self._last_text_rect = QRect(arrow_x, y - self.metrics.ascent(), row_block_width, self.metrics.height())
         self._extend_content_bounds(self._last_text_rect)
 
     def _draw_pill(self, painter: QPainter, rect: QRectF, accent: QColor, text: str, solid: bool, radius: float,
@@ -1416,14 +1448,17 @@ class WidgetRenderer:
 
     def _draw_speed_line(self, painter: QPainter, is_upload: bool, val: str, unit: str, raw_bytes: float, arrow_x: int, number_x: int, unit_x: int, y: int, config: RenderConfig, number_area_width: int) -> None:
         """Unified helper to draw a single speed line (Arrow + Value + Unit) with stable alignment."""
-        # Color coding - band by the canonical speed (see _speed_band), never the
-        # on-screen number, so banding is correct in every display unit.
+        # With speed banding off, use a direction cue that matches the widget's graph palette:
+        # upload stays neutral (the taskbar text colour), download uses the themed download accent.
+        # When speed banding is enabled it deliberately takes precedence for the whole line.
         if config.color_coding:
             band = self._speed_band(raw_bytes, config.high_speed_threshold, config.low_speed_threshold,
                                     config.medium_speed_threshold)
-            painter.setPen(self._cached_pens[band])
+            line_pen = self._cached_pens[band]
         else:
-            painter.setPen(self._cached_pens['default'])
+            line_pen = (self._cached_pens['default'] if is_upload
+                        else QColor(config.graph_download_color))
+        painter.setPen(line_pen)
 
         # 1. Draw Arrow - or, while paused, leave its cell (through the arrow gap) for the pause glyph.
         if not config.hide_arrows and self._pause_cue:
@@ -1441,14 +1476,8 @@ class WidgetRenderer:
                 painter.setPen(self._cached_pens['arrow_up' if is_upload else 'arrow_down'])
             draw_text(painter, arrow_x, y, arrow)
             if config.use_custom_arrow_colors:
-                # Restore the band pen BEFORE the number. Forgetting this makes the value silently
-                # inherit the arrow color, which reads as a color-coding regression (cf. #153).
-                if config.color_coding:
-                    band = self._speed_band(raw_bytes, config.high_speed_threshold, config.low_speed_threshold,
-                                    config.medium_speed_threshold)
-                    painter.setPen(self._cached_pens[band])
-                else:
-                    painter.setPen(self._cached_pens['default'])
+                # Restore the line pen BEFORE the number: custom arrow colour affects only the glyph.
+                painter.setPen(line_pen)
 
         # 2. Draw Value (Right-aligned within fixed/expanded number area)
         painter.setFont(self.font)

@@ -373,11 +373,11 @@ def test_the_1_5_step_repairs_a_white_pair_seeded_from_the_stuck_flag(tmp_path, 
     assert (loaded["arrow_down_color_dark"], loaded["arrow_down_color_light"]) == ("#FFFFFF", "#FFFFFF")
     assert loaded["default_color"] == "#FFFFFF" and loaded["color_is_automatic"] is False
     on_disk = json.loads(path.read_text(encoding="utf-8"))
-    assert on_disk["config_version"] == "1.5" and on_disk["default_color_light"] == "#1B1B1B"
+    assert on_disk["config_version"] == D.CONFIG_SCHEMA_VERSION and on_disk["default_color_light"] == "#1B1B1B"
     assert json.loads((tmp_path / "NetSpeedTray_Config.json.bak.v1.4").read_text(encoding="utf-8")) == original
     shell("light")
     assert RenderConfig.from_dict(loaded).default_color == "#1B1B1B"
-    # Once on 1.5 the user may set white/white again, and it stays.
+    # Once on 1.6 the user may set white/white again, and it stays.
     on_disk["default_color_light"] = "#FFFFFF"
     path.write_text(json.dumps(on_disk), encoding="utf-8")
     assert ConfigManager(config_path=path).load()["default_color_light"] == "#FFFFFF"
@@ -392,7 +392,7 @@ def test_the_1_5_step_leaves_a_chosen_white_pair_alone(legacy):
             cfg.pop(key, None)
     out = _migrate(cfg)
     assert (out["default_color_dark"], out["default_color_light"]) == ("#FFFFFF", "#FFFFFF")
-    assert out["config_version"] == "1.5"
+    assert out["config_version"] == D.CONFIG_SCHEMA_VERSION
 
 
 def test_the_1_5_step_leaves_other_fixed_pairs_alone():
@@ -478,7 +478,7 @@ def test_legacy_keys_stay_in_the_file_untouched_for_a_rollback():
     out = _migrate(before)
     for key in D.LEGACY_COLOR_KEYS:
         assert out[key] == before[key], key
-    assert out["config_version"] == D.CONFIG_SCHEMA_VERSION == "1.5"
+    assert out["config_version"] == D.CONFIG_SCHEMA_VERSION == D.CONFIG_SCHEMA_VERSION
 
 
 def test_the_migration_is_idempotent_and_keeps_newer_pairs():
@@ -500,7 +500,7 @@ def test_load_backs_up_the_1_2_file_once_and_persists_the_migration(tmp_path):
     bak = tmp_path / "NetSpeedTray_Config.json.bak.v1.2"
     assert bak.exists() and json.loads(bak.read_text(encoding="utf-8")) == original
     on_disk = json.loads(path.read_text(encoding="utf-8"))
-    assert on_disk["config_version"] == "1.5" and on_disk["default_color_light"] == "#151618"
+    assert on_disk["config_version"] == D.CONFIG_SCHEMA_VERSION and on_disk["default_color_light"] == "#151618"
     assert on_disk["default_color"] == "#151618" and on_disk["color_is_automatic"] is False
     assert loaded["default_color_dark"] == "#151618"
     bak.write_text("pristine", encoding="utf-8")

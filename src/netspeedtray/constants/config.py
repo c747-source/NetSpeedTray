@@ -52,7 +52,10 @@ class ConfigConstants:
     # #1B1B1B to a file whose text pair is white/white only because 2.1.7's stuck `color_is_automatic:
     # false` was seeded onto both halves (the legacy flag, still False in the file, is the signature).
     # The bump keeps a `.bak.v1.4`.
-    CONFIG_SCHEMA_VERSION: Final[str] = "1.5"
+    # 1.6: widget_min_width and widget_speed_position become persisted settings; 1.5 configs
+    # are backed up and receive their safe defaults through the regular schema validation path.
+    # 1.7: widget_speed_layout adds the choice between an in-graph readout and a separate readout lane.
+    CONFIG_SCHEMA_VERSION: Final[str] = "1.8"
     # A same-version field migration (e.g. dropping a beta's key) rewrites the file without a schema
     # bump. The first `.bak.v<ver>.fields` copy is kept forever (the pristine one); each LATER such
     # migration also snapshots the file as it was just before it, as `.fields.<timestamp>`, and only
@@ -301,6 +304,9 @@ class ConfigConstants:
     DEFAULT_CPU_LABEL_COLOR: Final[str] = "#3498DB"
     DEFAULT_GPU_LABEL_COLOR: Final[str] = "#E74C3C"
     DEFAULT_WIDGET_DISPLAY_MODE: Final[str] = "side_by_side" # Choices: network_only, cycle, side_by_side
+    DEFAULT_WIDGET_MIN_WIDTH: Final[int] = 0  # 0 = automatic; otherwise minimum width in logical pixels (horizontal taskbars only)
+    DEFAULT_WIDGET_SPEED_POSITION: Final[str] = "auto"  # auto | left | right
+    DEFAULT_WIDGET_SPEED_LAYOUT: Final[str] = "overlay"  # overlay | beside
     DEFAULT_WIDGET_DISPLAY_ORDER: Final[List[str]] = ["network", "cpu", "gpu"]
     DEFAULT_WIDGET_CYCLE_INTERVAL: Final[int] = 3 # Seconds
     DEFAULT_CPU_LOAD_HIGH_THRESHOLD: Final[float] = 80.0
@@ -420,6 +426,10 @@ class ConfigConstants:
         "lhm_port": lhm.HTTP_PORT,
         "lhm_username": "",
         "lhm_password_protected": "",
+        # Optional local lock. The verifier is one-way PBKDF2; never export it in backups/support bundles.
+        "security_password_enabled": False,
+        "security_password_salt": "",
+        "security_password_hash": "",
         # Settings > Advanced > "Record hardware history". Persists hardware samples to the history DB,
         # but ONLY for metrics the user monitors (CPU/GPU/RAM switches, temps/power switches) - see
         # controller.hardware_persist_allowed. Off = nothing hardware is written; live display (widget,
@@ -442,6 +452,9 @@ class ConfigConstants:
         "hover_list_all_gpus": DEFAULT_HOVER_LIST_ALL_GPUS,
         "widget_display_mode": DEFAULT_WIDGET_DISPLAY_MODE,
         "widget_display_order": DEFAULT_WIDGET_DISPLAY_ORDER,
+        "widget_min_width": DEFAULT_WIDGET_MIN_WIDTH,
+        "widget_speed_position": DEFAULT_WIDGET_SPEED_POSITION,
+        "widget_speed_layout": DEFAULT_WIDGET_SPEED_LAYOUT,
         "widget_cycle_interval": DEFAULT_WIDGET_CYCLE_INTERVAL,
         # Network identity uses the connected-profile SSID API and location-free channel query.
         # The optional identity indicator remains disabled by default.
@@ -644,11 +657,17 @@ class ConfigConstants:
         "lhm_username": {"type": str, "default": ""},
         # No regex on purpose: a failed format check logs the value, and this one must never be logged.
         "lhm_password_protected": {"type": str, "default": ""},
+        "security_password_enabled": {"type": bool, "default": False},
+        "security_password_salt": {"type": str, "default": ""},
+        "security_password_hash": {"type": str, "default": ""},
         "stack_hardware_stats": {"type": bool, "default": DEFAULT_STACK_HARDWARE_STATS},
         "hardware_in_hover_card": {"type": bool, "default": DEFAULT_HARDWARE_IN_HOVER_CARD},
         "hover_list_all_gpus": {"type": bool, "default": DEFAULT_HOVER_LIST_ALL_GPUS},
         "widget_display_mode": {"type": str, "default": DEFAULT_WIDGET_DISPLAY_MODE, "choices": ["network_only", "cycle", "side_by_side"]},
         "widget_display_order": {"type": list, "default": DEFAULT_WIDGET_DISPLAY_ORDER, "item_type": str},
+        "widget_min_width": {"type": int, "default": DEFAULT_WIDGET_MIN_WIDTH, "min": 0, "max": 600},
+        "widget_speed_position": {"type": str, "default": DEFAULT_WIDGET_SPEED_POSITION, "choices": ["auto", "left", "right"]},
+        "widget_speed_layout": {"type": str, "default": DEFAULT_WIDGET_SPEED_LAYOUT, "choices": ["overlay", "beside"]},
         "widget_cycle_interval": {"type": int, "default": DEFAULT_WIDGET_CYCLE_INTERVAL, "min": 1, "max": 60},
         "show_network_identity": {"type": bool, "default": False},
         "identity_mode": {"type": str, "default": "band", "choices": ["band", "ssid", "both"]},
