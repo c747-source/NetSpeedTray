@@ -119,6 +119,21 @@ def test_restore_runs_normal_schema_validation_and_reports_adjusted_keys(tmp_pat
     assert "widget_min_width" in adjusted
 
 
+def test_restore_migrates_values_using_the_backup_schema_version(tmp_path):
+    manager = _manager(tmp_path)
+    current = constants.config.defaults.DEFAULT_CONFIG.copy()
+    payload = backup.build_settings_backup(current)
+    payload["config_schema_version"] = "1.0"
+    payload["settings"]["font_family"] = constants.fonts.LEGACY_DEFAULT_FONT
+
+    restored, _imported, _ignored, adjusted = backup.restore_settings_backup(
+        payload, current, manager)
+
+    assert restored["font_family"] == constants.fonts.DEFAULT_FONT
+    assert restored["config_version"] == constants.config.defaults.CONFIG_SCHEMA_VERSION
+    assert "font_family" in adjusted
+
+
 def test_restore_rejects_backup_from_a_newer_config_schema(tmp_path):
     manager = _manager(tmp_path)
     payload = backup.build_settings_backup(constants.config.defaults.DEFAULT_CONFIG)

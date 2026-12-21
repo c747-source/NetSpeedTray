@@ -180,6 +180,9 @@ def restore_settings_backup(payload: Mapping[str, Any], current_config: Mapping[
 
     merged = dict(current_config)
     merged.update(selected)
+    # Use the source backup's schema version so legacy values are migrated as they were
+    # when the backup was created, rather than treating them as current-schema values.
+    merged["config_version"] = backup_schema
     try:
         migrated = config_manager._migrate_config(merged)
         validated = config_manager._validate_config(migrated)
