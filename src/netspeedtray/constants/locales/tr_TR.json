@@ -99,7 +99,7 @@
     "WIDGET_MIN_WIDTH_LABEL": "Widget minimum genişliği",
     "WIDGET_MIN_WIDTH_DESC": "Yatay görev çubukları ve kayan widget'lar için piksel cinsinden minimum genişlik. 0 = otomatik genişlik; dikey görev çubukları değişmez.",
     "WIDGET_SPEED_POSITION_LABEL": "Hız metninin konumu",
-    "WIDGET_SPEED_POSITION_DESC": "Yükleme ve indirme değerlerinin solda mı sağda mı görüneceğini seçin. Grafik kullanılabilir genişliğin tamamını kullanmaya devam eder.",
+    "WIDGET_SPEED_POSITION_DESC": "Hız değerlerinin sola mı sağa mı hizalanacağını seçin. “Grafiğin yanında” seçeneğinde değer alanının hangi tarafta olacağını belirler.",
     "WIDGET_SPEED_POSITION_AUTO": "Otomatik",
     "WIDGET_SPEED_POSITION_LEFT": "Sol",
     "WIDGET_SPEED_POSITION_RIGHT": "Sağ",
@@ -188,8 +188,8 @@
     "INTERFACE_ACTIVE_CONNECTION": "Etkin bağlantı",
     "INTERFACE_GROUP_NOT_CONNECTED": "Şu anda bağlı değil",
     "ALL_INTERFACES_AGGREGATED_LABEL": "Tümü (Birleştirilmiş)",
-    "UPLOAD_ARROW": "↑",
-    "DOWNLOAD_ARROW": "↓",
+    "UPLOAD_ARROW": "▲",
+    "DOWNLOAD_ARROW": "▼",
     "MONITORING_MODE_AUTO": "Otomatik (şu anda kullandığınız bağdaştırıcı)",
     "MONITORING_MODE_PHYSICAL": "Yalnızca fiziksel bağdaştırıcılar",
     "MONITORING_MODE_VIRTUAL": "Tüm bağdaştırıcılar",
@@ -722,5 +722,9 @@
     "SUPPORT_PROMPT_RATE_BUTTON": "Store'da puan verin",
     "SUPPORT_PROMPT_STAR_BUTTON": "GitHub'da yıldız verin",
     "SUPPORT_PROMPT_SUPPORT_LINK": "Projeyi destekleyin",
-    "SUPPORT_PROMPT_DISMISS": "Kapat"
+    "SUPPORT_PROMPT_DISMISS": "Kapat",
+    "WIDGET_SPEED_LAYOUT_LABEL": "Hız göstergesi düzeni",
+    "WIDGET_SPEED_LAYOUT_DESC": "Yükleme ve indirme hızlarını grafiğin üzerinde veya yanındaki ayrı bir alanda gösterin. Dikey görev çubukları ve ayrı grafikler mevcut kompakt düzenlerini korur.",
+    "WIDGET_SPEED_LAYOUT_OVERLAY": "Grafiğin içinde",
+    "WIDGET_SPEED_LAYOUT_BESIDE": "Grafiğin yanında"
 }
