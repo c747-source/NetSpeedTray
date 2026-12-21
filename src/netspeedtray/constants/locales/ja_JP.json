@@ -99,7 +99,7 @@
     "WIDGET_MIN_WIDTH_LABEL": "ウィジェットの最小幅",
     "WIDGET_MIN_WIDTH_DESC": "横向きのタスクバーとフローティングウィジェットの最小幅（ピクセル単位）です。0 = 自動幅。縦向きのタスクバーは変更されません。",
     "WIDGET_SPEED_POSITION_LABEL": "速度テキストの位置",
-    "WIDGET_SPEED_POSITION_DESC": "アップロードとダウンロードの値を左または右に表示します。グラフは引き続き利用可能な幅全体を使用します。",
+    "WIDGET_SPEED_POSITION_DESC": "速度表示の左右の位置を選択します。「グラフの横」では、値の表示領域をどちら側に置くかを指定します。",
     "WIDGET_SPEED_POSITION_AUTO": "自動",
     "WIDGET_SPEED_POSITION_LEFT": "左",
     "WIDGET_SPEED_POSITION_RIGHT": "右",
@@ -188,8 +188,8 @@
     "INTERFACE_ACTIVE_CONNECTION": "アクティブな接続",
     "INTERFACE_GROUP_NOT_CONNECTED": "現在未接続",
     "ALL_INTERFACES_AGGREGATED_LABEL": "すべて (集計)",
-    "UPLOAD_ARROW": "↑",
-    "DOWNLOAD_ARROW": "↓",
+    "UPLOAD_ARROW": "▲",
+    "DOWNLOAD_ARROW": "▼",
     "MONITORING_MODE_AUTO": "自動 (現在使用中のアダプター)",
     "MONITORING_MODE_PHYSICAL": "物理アダプターのみ",
     "MONITORING_MODE_VIRTUAL": "すべてのアダプター",
@@ -722,5 +722,9 @@
     "SUPPORT_PROMPT_RATE_BUTTON": "Store で評価する",
     "SUPPORT_PROMPT_STAR_BUTTON": "GitHub でスターをつける",
     "SUPPORT_PROMPT_SUPPORT_LINK": "プロジェクトを支援",
-    "SUPPORT_PROMPT_DISMISS": "閉じる"
+    "SUPPORT_PROMPT_DISMISS": "閉じる",
+    "WIDGET_SPEED_LAYOUT_LABEL": "速度表示のレイアウト",
+    "WIDGET_SPEED_LAYOUT_DESC": "アップロード速度とダウンロード速度をグラフ上、または横の独立した領域に表示します。縦向きタスクバーと個別グラフでは従来のコンパクト表示を維持します。",
+    "WIDGET_SPEED_LAYOUT_OVERLAY": "グラフ内",
+    "WIDGET_SPEED_LAYOUT_BESIDE": "グラフの横"
 }
