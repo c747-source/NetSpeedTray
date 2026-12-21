@@ -101,6 +101,7 @@
     "WIDGET_MIN_WIDTH_DESC": "水平任务栏和悬浮小组件的最小宽度（像素）。0 = 自动宽度；侧边任务栏保持不变。",
     "WIDGET_SPEED_POSITION_LABEL": "速度文字位置",
     "WIDGET_SPEED_POSITION_DESC": "选择将上传和下载数值显示在左侧还是右侧。图表仍会使用全部可用宽度。",
+    "WIDGET_SPEED_POSITION_AUTO": "自动",
     "WIDGET_SPEED_POSITION_LEFT": "左侧",
     "WIDGET_SPEED_POSITION_RIGHT": "右侧",
     "WIDGET_MIN_WIDTH_AUTO": "自动",

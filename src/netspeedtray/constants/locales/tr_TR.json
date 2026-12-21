@@ -100,6 +100,7 @@
     "WIDGET_MIN_WIDTH_DESC": "Yatay görev çubukları ve kayan widget'lar için piksel cinsinden minimum genişlik. 0 = otomatik genişlik; dikey görev çubukları değişmez.",
     "WIDGET_SPEED_POSITION_LABEL": "Hız metninin konumu",
     "WIDGET_SPEED_POSITION_DESC": "Yükleme ve indirme değerlerinin solda mı sağda mı görüneceğini seçin. Grafik kullanılabilir genişliğin tamamını kullanmaya devam eder.",
+    "WIDGET_SPEED_POSITION_AUTO": "Otomatik",
     "WIDGET_SPEED_POSITION_LEFT": "Sol",
     "WIDGET_SPEED_POSITION_RIGHT": "Sağ",
     "WIDGET_MIN_WIDTH_AUTO": "Otomatik",

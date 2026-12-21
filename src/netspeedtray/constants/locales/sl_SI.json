@@ -100,6 +100,7 @@
     "WIDGET_MIN_WIDTH_DESC": "Najmanjša širina v slikovnih pikah za vodoravne opravilne vrstice in plavajoče gradnike. 0 = samodejna širina; stranske opravilne vrstice ostanejo nespremenjene.",
     "WIDGET_SPEED_POSITION_LABEL": "Položaj besedila hitrosti",
     "WIDGET_SPEED_POSITION_DESC": "Izberite, ali naj bodo vrednosti prenosa in prejemanja levo ali desno. Graf še naprej uporablja celotno razpoložljivo širino.",
+    "WIDGET_SPEED_POSITION_AUTO": "Samodejno",
     "WIDGET_SPEED_POSITION_LEFT": "Levo",
     "WIDGET_SPEED_POSITION_RIGHT": "Desno",
     "WIDGET_MIN_WIDTH_AUTO": "Samodejno",
