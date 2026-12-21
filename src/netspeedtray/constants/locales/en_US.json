@@ -104,7 +104,7 @@
     "WIDGET_SPEED_POSITION_LEFT": "Left",
     "WIDGET_SPEED_POSITION_RIGHT": "Right",
     "SETTINGS_BACKUP_GROUP": "Settings backup",
-    "SETTINGS_BACKUP_DESCRIPTION": "Backs up your NetSpeedTray preferences, including colours, fonts, graphs, network filters, and widget width and position. Usage history is backed up separately with “Back up history”. The LibreHardwareMonitor password remains Windows-encrypted and can only be restored with the same Windows account on the same PC.",
+    "SETTINGS_BACKUP_DESCRIPTION": "Backs up your NetSpeedTray preferences, including colors, fonts, graphs, network filters, and widget width and position. Usage history is backed up separately with “Back up history”. The LibreHardwareMonitor password remains Windows-encrypted and can only be restored with the same Windows account on the same PC.",
     "SETTINGS_BACKUP_EXPORT": "Export settings…",
     "SETTINGS_BACKUP_IMPORT": "Import settings…",
     "SETTINGS_BACKUP_SAVE_TITLE": "Save settings backup",
