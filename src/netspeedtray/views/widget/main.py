@@ -20,7 +20,7 @@ from PyQt6.QtGui import (
     QCloseEvent, QColor, QContextMenuEvent, QFont, QFontMetrics, QHideEvent,
     QIcon, QMouseEvent, QPaintEvent, QPainter, QShowEvent, QWheelEvent
 )
-from PyQt6.QtWidgets import QApplication, QMenu, QMessageBox, QWidget
+from PyQt6.QtWidgets import QApplication, QInputDialog, QLineEdit, QMenu, QMessageBox, QWidget
 
 # --- First-Party (Local) Imports ---
 from netspeedtray import constants
@@ -2541,6 +2541,8 @@ class NetworkSpeedWidget(QWidget):
 
     def fully_exit_application(self) -> None:
         """Helper to cleanly exit the entire application."""
+        if not self._security_password_authorized("Beenden der Anwendung"):
+            return
         self.logger.info("Fully exiting application...")
         self._will_quit_app = True
         self.close()
@@ -3289,6 +3291,40 @@ class NetworkSpeedWidget(QWidget):
         monthly limit' hint's door (was dropping the user on General)."""
         self.open_settings("network", "data_cap")
 
+    def _security_password_authorized(self, action: str) -> bool:
+        """Ask for the local app-lock password before opening Settings or exiting."""
+        if not self.config.get("security_password_enabled", False):
+            return True
+        from netspeedtray.utils.secret_store import verify_app_password
+        password, accepted = QInputDialog.getText(
+            self, "NetSpeedTray – Sicherheit", f"Passwort zum {action} eingeben:",
+            QLineEdit.EchoMode.Password,
+        )
+        if not accepted:
+            return False
+        if verify_app_password(password, self.config.get("security_password_salt", ""),
+                               self.config.get("security_password_hash", "")):
+            return True
+        QMessageBox.warning(self, "NetSpeedTray – Sicherheit", "Das Passwort ist falsch.")
+        return False
+
+    def set_security_password(self, password: str) -> None:
+        """Persist or disable the optional local lock; never store the password itself."""
+        if password:
+            from netspeedtray.utils.secret_store import hash_app_password
+            salt, digest = hash_app_password(password)
+            self.save_config_keys({
+                "security_password_enabled": True,
+                "security_password_salt": salt,
+                "security_password_hash": digest,
+            })
+        else:
+            self.save_config_keys({
+                "security_password_enabled": False,
+                "security_password_salt": "",
+                "security_password_hash": "",
+            })
+
     def show_settings(self) -> None:
         """Build and show the Settings dialog (non-modal, top-level), or bring the open one forward.
 
@@ -3299,6 +3335,8 @@ class NetworkSpeedWidget(QWidget):
         showEvent. The one exception is a dialog still running a history backup / delete when it
         closes: it is kept, hidden, until that work reports back (_release_settings_dialog), and a
         reopen in the meantime reuses it the old way."""
+        if not self._security_password_authorized("Öffnen der Einstellungen"):
+            return
         self.logger.debug("Showing settings dialog...")
         try:
             from netspeedtray.views.settings import SettingsDialog
