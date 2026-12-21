@@ -75,3 +75,10 @@ def test_split_graph_panel_width_is_unchanged_without_extra_width():
 
     assert expand(90, 0) == 90
     assert expand(90, -20) == 90
+
+def test_single_side_by_side_graph_uses_all_extra_minimum_widget_width():
+    expand = WidgetLayoutManager._expand_single_graph_width
+
+    assert expand(90, 120) == 210
+    assert expand(90, 0) == 90
+    assert expand(90, -20) == 90
