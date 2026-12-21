@@ -39,6 +39,16 @@ jobs:
           python src/netspeedtray/tests/unit/color_scheme_render_guard.py --write src/netspeedtray/tests/unit/color_scheme_render_golden.json --png-dir baseline-review-pngs
           python -c "import json; from pathlib import Path; from PyQt6.QtWidgets import QApplication; app=QApplication([]); from netspeedtray.tests.unit import test_ram_vram_render_guard as m; m.GOLDEN.write_text(json.dumps({'font': m.font_fingerprint(), 'entries': m.run_all()}, indent=0, sort_keys=True), encoding='utf-8'); print('RAM/VRAM baseline entries:', len(m.run_all()))"
 
+      - name: Emit baseline JSON for repository update
+        shell: pwsh
+        run: |
+          Write-Output "__COLOR_GOLDEN_START__"
+          Get-Content src/netspeedtray/tests/unit/color_scheme_render_golden.json -Raw
+          Write-Output "__COLOR_GOLDEN_END__"
+          Write-Output "__RAM_GOLDEN_START__"
+          Get-Content src/netspeedtray/tests/unit/ram_vram_render_guard_golden.json -Raw
+          Write-Output "__RAM_GOLDEN_END__"
+
       - name: Upload visual baselines and review images
         uses: actions/upload-artifact@v7
         with:
