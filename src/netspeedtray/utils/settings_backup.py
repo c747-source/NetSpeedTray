@@ -27,7 +27,9 @@ MAX_BACKUP_BYTES = 2 * 1024 * 1024
 # These are app/session state, not user settings. Keep the widget's actual position and
 # tray offsets out of this list: those are useful preferences and are part of the backup.
 SETTINGS_BACKUP_EXCLUDED_KEYS = frozenset({
-    "config_version",\n    # Device-local lock credentials must never travel in a portable settings backup.\n    "security_password_enabled", "security_password_salt", "security_password_hash",
+    "config_version",
+    # Device-local lock credentials must never travel in a portable settings backup.
+    "security_password_enabled", "security_password_salt", "security_password_hash",
     "settings_window_pos", "graph_window_pos", "app_activity_window_pos", "monitor_window_pos",
     "first_run_ever", "first_run_v2_seen", "tooltip_hint_shown_count", "temp_onboarding_dismissed",
     "widgets_overlap_nudge_shown", "history_upgrade_notice_shown",
