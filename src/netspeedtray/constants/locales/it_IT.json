@@ -115,7 +115,7 @@
     "SETTINGS_BACKUP_IMPORT_CONFIRM_TEXT": "Il backup sostituirà le impostazioni attuali dell'app. Puoi ancora annullare l'importazione prima di salvare. Il database della cronologia di utilizzo non è incluso in questo backup.",
     "SETTINGS_BACKUP_IMPORTED_TITLE": "Impostazioni caricate",
     "SETTINGS_BACKUP_IMPORTED_BODY": "{count} impostazioni caricate in questa finestra. Fai clic su Salva per applicarle in modo permanente; Annulla ripristina le impostazioni precedenti all'importazione.",
-    "SETTINGS_BACKUP_IMPORTED_NOTE": "Ignorate {ignored} voci sconosciute e corretti {adjusted} valori non validi con i valori predefiniti di questa versione.",
+    "SETTINGS_BACKUP_IMPORTED_NOTE": "Ignorate {ignored} voci sconosciute; {adjusted} impostazioni sono state migrate o corrette per questa versione.",
     "SETTINGS_BACKUP_ERROR_TITLE": "Backup impostazioni",
     "SETTINGS_BACKUP_ERROR_BODY": "Impossibile leggere, convalidare o salvare il backup. Verifica di aver selezionato un backup delle impostazioni di NetSpeedTray creato con questa versione o una precedente.",
     "WIDGET_MIN_WIDTH_AUTO": "Automatica",

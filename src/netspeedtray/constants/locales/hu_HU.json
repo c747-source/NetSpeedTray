@@ -115,7 +115,7 @@
     "SETTINGS_BACKUP_IMPORT_CONFIRM_TEXT": "A mentés lecseréli az alkalmazás jelenlegi beállításait. A mentés előtt még megszakíthatod az importálást. A használati előzmények adatbázisa nem része ennek a mentésnek.",
     "SETTINGS_BACKUP_IMPORTED_TITLE": "Beállítások betöltve",
     "SETTINGS_BACKUP_IMPORTED_BODY": "{count} beállítás betöltve ebbe az ablakba. A végleges alkalmazáshoz kattints a Mentés gombra; a Mégse visszaállítja az importálás előtti beállításokat.",
-    "SETTINGS_BACKUP_IMPORTED_NOTE": "{ignored} ismeretlen bejegyzés kihagyva, {adjusted} érvénytelen érték pedig a verzió alapértelmezett értékére módosítva.",
+    "SETTINGS_BACKUP_IMPORTED_NOTE": "{ignored} ismeretlen bejegyzés kihagyva; {adjusted} beállítás migrálva vagy javítva lett ehhez a verzióhoz.",
     "SETTINGS_BACKUP_ERROR_TITLE": "Beállításmentés",
     "SETTINGS_BACKUP_ERROR_BODY": "A mentés nem olvasható, nem ellenőrizhető vagy nem menthető. Ellenőrizd, hogy ehhez vagy egy korábbi NetSpeedTray-verzióhoz készült beállításmentést választottál-e.",
     "WIDGET_MIN_WIDTH_AUTO": "Automatikus",

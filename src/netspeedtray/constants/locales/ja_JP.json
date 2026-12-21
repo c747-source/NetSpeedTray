@@ -115,7 +115,7 @@
     "SETTINGS_BACKUP_IMPORT_CONFIRM_TEXT": "バックアップの内容でアプリの現在の設定を置き換えます。保存する前であればインポートをキャンセルできます。使用履歴データベースはこのバックアップに含まれません。",
     "SETTINGS_BACKUP_IMPORTED_TITLE": "設定を読み込みました",
     "SETTINGS_BACKUP_IMPORTED_BODY": "このウィンドウに {count} 件の設定を読み込みました。恒久的に適用するには「保存」をクリックしてください。「キャンセル」するとインポート前の設定に戻ります。",
-    "SETTINGS_BACKUP_IMPORTED_NOTE": "不明な項目 {ignored} 件を無視し、無効な値 {adjusted} 件をこのバージョンの既定値に調整しました。",
+    "SETTINGS_BACKUP_IMPORTED_NOTE": "不明な項目 {ignored} 件を無視し、このバージョンに合わせて {adjusted} 件の設定を移行または修正しました。",
     "SETTINGS_BACKUP_ERROR_TITLE": "設定バックアップ",
     "SETTINGS_BACKUP_ERROR_BODY": "バックアップを読み取り、検証、または保存できませんでした。このバージョンまたは以前の NetSpeedTray で作成された設定バックアップを選択したか確認してください。",
     "WIDGET_MIN_WIDTH_AUTO": "自動",

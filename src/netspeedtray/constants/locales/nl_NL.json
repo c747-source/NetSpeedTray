@@ -115,7 +115,7 @@
     "SETTINGS_BACKUP_IMPORT_CONFIRM_TEXT": "Deze back-up vervangt de huidige app-instellingen. Je kunt de import nog annuleren voordat je opslaat. De database met gebruiksgeschiedenis is niet opgenomen in deze back-up.",
     "SETTINGS_BACKUP_IMPORTED_TITLE": "Instellingen geladen",
     "SETTINGS_BACKUP_IMPORTED_BODY": "{count} instellingen zijn in dit venster geladen. Klik op Opslaan om ze definitief toe te passen; Annuleren herstelt de instellingen van vóór de import.",
-    "SETTINGS_BACKUP_IMPORTED_NOTE": "{ignored} onbekende items genegeerd en {adjusted} ongeldige waarden aangepast naar de standaardwaarden van deze versie.",
+    "SETTINGS_BACKUP_IMPORTED_NOTE": "{ignored} onbekende items genegeerd; {adjusted} instellingen zijn voor deze versie gemigreerd of gecorrigeerd.",
     "SETTINGS_BACKUP_ERROR_TITLE": "Instellingenback-up",
     "SETTINGS_BACKUP_ERROR_BODY": "De back-up kon niet worden gelezen, gevalideerd of opgeslagen. Controleer of je een NetSpeedTray-instellingenback-up van deze of een oudere versie hebt geselecteerd.",
     "WIDGET_MIN_WIDTH_AUTO": "Automatisch",

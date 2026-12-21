@@ -115,7 +115,7 @@
     "SETTINGS_BACKUP_IMPORT_CONFIRM_TEXT": "백업 파일의 내용으로 앱의 현재 설정을 바꿉니다. 저장하기 전에는 가져오기를 취소할 수 있습니다. 사용 기록 데이터베이스는 이 백업에 포함되지 않습니다.",
     "SETTINGS_BACKUP_IMPORTED_TITLE": "설정을 불러왔습니다",
     "SETTINGS_BACKUP_IMPORTED_BODY": "이 창에 {count}개 설정을 불러왔습니다. 영구적으로 적용하려면 저장을 클릭하세요. 취소하면 가져오기 전 설정으로 돌아갑니다.",
-    "SETTINGS_BACKUP_IMPORTED_NOTE": "알 수 없는 항목 {ignored}개를 무시했고 잘못된 값 {adjusted}개를 이 버전의 기본값으로 조정했습니다.",
+    "SETTINGS_BACKUP_IMPORTED_NOTE": "알 수 없는 항목 {ignored}개를 무시했고 이 버전에 맞게 설정 {adjusted}개를 마이그레이션하거나 수정했습니다.",
     "SETTINGS_BACKUP_ERROR_TITLE": "설정 백업",
     "SETTINGS_BACKUP_ERROR_BODY": "백업을 읽거나 검증하거나 저장할 수 없습니다. 이 버전 또는 이전 버전의 NetSpeedTray에서 만든 설정 백업을 선택했는지 확인하세요.",
     "WIDGET_MIN_WIDTH_AUTO": "자동",

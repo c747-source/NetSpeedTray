@@ -115,7 +115,7 @@
     "SETTINGS_BACKUP_IMPORT_CONFIRM_TEXT": "Kopia zastąpi bieżące ustawienia aplikacji. Import można jeszcze anulować przed zapisaniem. Baza danych historii użycia nie jest częścią tej kopii.",
     "SETTINGS_BACKUP_IMPORTED_TITLE": "Ustawienia wczytane",
     "SETTINGS_BACKUP_IMPORTED_BODY": "Wczytano {count} ustawień do tego okna. Kliknij Zapisz, aby zastosować je na stałe; Anuluj przywróci ustawienia sprzed importu.",
-    "SETTINGS_BACKUP_IMPORTED_NOTE": "Pominięto {ignored} nieznanych wpisów i dostosowano {adjusted} nieprawidłowych wartości do domyślnych dla tej wersji.",
+    "SETTINGS_BACKUP_IMPORTED_NOTE": "Pominięto {ignored} nieznanych wpisów, a {adjusted} ustawień przeniesiono lub poprawiono dla tej wersji.",
     "SETTINGS_BACKUP_ERROR_TITLE": "Kopia ustawień",
     "SETTINGS_BACKUP_ERROR_BODY": "Nie można odczytać, sprawdzić ani zapisać kopii. Upewnij się, że wybrano kopię ustawień NetSpeedTray utworzoną w tej lub wcześniejszej wersji.",
     "WIDGET_MIN_WIDTH_AUTO": "Automatycznie",
