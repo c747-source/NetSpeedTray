@@ -554,11 +554,17 @@ class WidgetLayoutManager:
             # when the user asks for extra minimum width, give that space to BOTH graph panels
             # instead of leaving it as an empty strip at the right edge.
             minimum_width_extra = max(0, calculated_width - width_before_minimum)
-            if (minimum_width_extra > 0 and is_horizontal and self._network_width is not None
-                    and self._split_graphs()
-                    and effective_display_mode(self.widget.config) in ("network_only", "side_by_side")):
-                self._network_width = self._expand_split_graph_panel_width(
-                    self._network_width, minimum_width_extra)
+            if (minimum_width_extra > 0 and is_horizontal and self._network_width is not None):
+                display_mode = effective_display_mode(self.widget.config)
+                if self._split_graphs() and display_mode in ("network_only", "side_by_side"):
+                    self._network_width = self._expand_split_graph_panel_width(
+                        self._network_width, minimum_width_extra)
+                elif display_mode == "side_by_side" and self.widget.config.get("graph_enabled", False):
+                    # The normal (combined upload/download) graph is one network segment. In the
+                    # side-by-side renderer that segment is sized from _network_width, not the full
+                    # widget rect, so give it the entire added width or the graph remains at its old size.
+                    self._network_width = self._expand_single_graph_width(
+                        self._network_width, minimum_width_extra)
 
             # FIX for #88: Ensure minimum size to prevents widget from disappearing. Not on a side bar
             # whose thickness is known: the floor hung a 48 px widget-wide 50 px widget off it.
@@ -595,6 +601,11 @@ class WidgetLayoutManager:
     def _expand_split_graph_panel_width(panel_width: float, extra_widget_width: float) -> float:
         """Share additional horizontal widget width across the two split network graph panels."""
         return panel_width + math.ceil(max(0, extra_widget_width) / 2)
+
+    @staticmethod
+    def _expand_single_graph_width(network_width: float, extra_widget_width: float) -> float:
+        """Give a single side-by-side network graph segment all additional widget width."""
+        return network_width + max(0, extra_widget_width)
 
     def _memory_reference(self, monitor_ram: bool, monitor_vram: bool) -> str:
         """Worst-case "used/totalG" reference for the memory column, from the machine TOTAL (used can
