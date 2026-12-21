@@ -54,7 +54,8 @@ class ConfigConstants:
     # The bump keeps a `.bak.v1.4`.
     # 1.6: widget_min_width and widget_speed_position become persisted settings; 1.5 configs
     # are backed up and receive their safe defaults through the regular schema validation path.
-    CONFIG_SCHEMA_VERSION: Final[str] = "1.6"
+    # 1.7: widget_speed_layout adds the choice between an in-graph readout and a separate readout lane.
+    CONFIG_SCHEMA_VERSION: Final[str] = "1.7"
     # A same-version field migration (e.g. dropping a beta's key) rewrites the file without a schema
     # bump. The first `.bak.v<ver>.fields` copy is kept forever (the pristine one); each LATER such
     # migration also snapshots the file as it was just before it, as `.fields.<timestamp>`, and only
@@ -305,6 +306,7 @@ class ConfigConstants:
     DEFAULT_WIDGET_DISPLAY_MODE: Final[str] = "side_by_side" # Choices: network_only, cycle, side_by_side
     DEFAULT_WIDGET_MIN_WIDTH: Final[int] = 0  # 0 = automatic; otherwise minimum width in logical pixels (horizontal taskbars only)
     DEFAULT_WIDGET_SPEED_POSITION: Final[str] = "auto"  # auto | left | right
+    DEFAULT_WIDGET_SPEED_LAYOUT: Final[str] = "overlay"  # overlay | beside
     DEFAULT_WIDGET_DISPLAY_ORDER: Final[List[str]] = ["network", "cpu", "gpu"]
     DEFAULT_WIDGET_CYCLE_INTERVAL: Final[int] = 3 # Seconds
     DEFAULT_CPU_LOAD_HIGH_THRESHOLD: Final[float] = 80.0
@@ -448,6 +450,7 @@ class ConfigConstants:
         "widget_display_order": DEFAULT_WIDGET_DISPLAY_ORDER,
         "widget_min_width": DEFAULT_WIDGET_MIN_WIDTH,
         "widget_speed_position": DEFAULT_WIDGET_SPEED_POSITION,
+        "widget_speed_layout": DEFAULT_WIDGET_SPEED_LAYOUT,
         "widget_cycle_interval": DEFAULT_WIDGET_CYCLE_INTERVAL,
         # Network identity uses the connected-profile SSID API and location-free channel query.
         # The optional identity indicator remains disabled by default.
@@ -657,6 +660,7 @@ class ConfigConstants:
         "widget_display_order": {"type": list, "default": DEFAULT_WIDGET_DISPLAY_ORDER, "item_type": str},
         "widget_min_width": {"type": int, "default": DEFAULT_WIDGET_MIN_WIDTH, "min": 0, "max": 600},
         "widget_speed_position": {"type": str, "default": DEFAULT_WIDGET_SPEED_POSITION, "choices": ["auto", "left", "right"]},
+        "widget_speed_layout": {"type": str, "default": DEFAULT_WIDGET_SPEED_LAYOUT, "choices": ["overlay", "beside"]},
         "widget_cycle_interval": {"type": int, "default": DEFAULT_WIDGET_CYCLE_INTERVAL, "min": 1, "max": 60},
         "show_network_identity": {"type": bool, "default": False},
         "identity_mode": {"type": str, "default": "band", "choices": ["band", "ssid", "both"]},
