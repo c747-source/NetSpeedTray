@@ -79,6 +79,16 @@ class WidgetPage(QWidget):
             layout.addWidget(SettingCard(getattr(self.i18n, f"ORDER_POSITION_{i+1}"), control=combo))
             self.pos_combos.append(combo)
 
+        # Where the upload/download readout is painted: over the graph or in its own side lane.
+        self.widget_speed_layout = Win11ComboBox()
+        self.widget_speed_layout.addItem(self.i18n.WIDGET_SPEED_LAYOUT_OVERLAY, userData="overlay")
+        self.widget_speed_layout.addItem(self.i18n.WIDGET_SPEED_LAYOUT_BESIDE, userData="beside")
+        self.widget_speed_layout.setMinimumWidth(260)
+        self.widget_speed_layout.currentIndexChanged.connect(self.on_change)
+        layout.addWidget(SettingCard(self.i18n.WIDGET_SPEED_LAYOUT_LABEL,
+                                     self.i18n.WIDGET_SPEED_LAYOUT_DESC,
+                                     control=self.widget_speed_layout))
+
         # Where the upload/download readout sits over the network graph.
         self.widget_speed_position = Win11ComboBox()
         self.widget_speed_position.addItem(self.i18n.WIDGET_SPEED_POSITION_AUTO, userData="auto")
@@ -405,6 +415,11 @@ class WidgetPage(QWidget):
         idx = self.preferred_monitor_combo.findData(preferred_name)
         self.preferred_monitor_combo.setCurrentIndex(idx if idx >= 0 else 0)
 
+        speed_layout = config.get(
+            "widget_speed_layout", constants.config.defaults.DEFAULT_WIDGET_SPEED_LAYOUT)
+        speed_layout_index = self.widget_speed_layout.findData(speed_layout)
+        self.widget_speed_layout.setCurrentIndex(speed_layout_index if speed_layout_index >= 0 else 0)
+
         speed_position = config.get(
             "widget_speed_position", constants.config.defaults.DEFAULT_WIDGET_SPEED_POSITION)
         speed_position_index = self.widget_speed_position.findData(speed_position)
@@ -437,6 +452,7 @@ class WidgetPage(QWidget):
             "widget_display_order": order,
             "widget_min_width": self.widget_min_width.value(),
             "widget_speed_position": self.widget_speed_position.currentData(),
+            "widget_speed_layout": self.widget_speed_layout.currentData(),
             "preferred_monitor": self.preferred_monitor_combo.currentData(),
             "show_on_all_taskbars": self.show_on_all_taskbars.isChecked(),
             "free_move": self.free_move.isChecked(),
