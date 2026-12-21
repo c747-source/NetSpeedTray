@@ -1478,6 +1478,9 @@ class SettingsDialog(QDialog):
         """Every non-Save close - Cancel, the title-bar X, and Esc (QDialog routes Esc straight here) -
         reverts the live preview first (S1: Esc used to close with the previewed changes still applied)."""
         self._revert_live_preview()
+        # A staged settings import is not committed on Cancel / X / Esc. Clear its special
+        # position-key allowance as well, so a later dialog session cannot reapply stale positions.
+        self._imported_position_keys.clear()
         super().reject()
 
     def _revert_live_preview(self) -> None:
