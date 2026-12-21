@@ -55,7 +55,7 @@ class ConfigConstants:
     # 1.6: widget_min_width and widget_speed_position become persisted settings; 1.5 configs
     # are backed up and receive their safe defaults through the regular schema validation path.
     # 1.7: widget_speed_layout adds the choice between an in-graph readout and a separate readout lane.
-    CONFIG_SCHEMA_VERSION: Final[str] = "1.7"
+    CONFIG_SCHEMA_VERSION: Final[str] = "1.8"
     # A same-version field migration (e.g. dropping a beta's key) rewrites the file without a schema
     # bump. The first `.bak.v<ver>.fields` copy is kept forever (the pristine one); each LATER such
     # migration also snapshots the file as it was just before it, as `.fields.<timestamp>`, and only
@@ -426,6 +426,10 @@ class ConfigConstants:
         "lhm_port": lhm.HTTP_PORT,
         "lhm_username": "",
         "lhm_password_protected": "",
+        # Optional local lock. The verifier is one-way PBKDF2; never export it in backups/support bundles.
+        "security_password_enabled": False,
+        "security_password_salt": "",
+        "security_password_hash": "",
         # Settings > Advanced > "Record hardware history". Persists hardware samples to the history DB,
         # but ONLY for metrics the user monitors (CPU/GPU/RAM switches, temps/power switches) - see
         # controller.hardware_persist_allowed. Off = nothing hardware is written; live display (widget,
@@ -653,6 +657,9 @@ class ConfigConstants:
         "lhm_username": {"type": str, "default": ""},
         # No regex on purpose: a failed format check logs the value, and this one must never be logged.
         "lhm_password_protected": {"type": str, "default": ""},
+        "security_password_enabled": {"type": bool, "default": False},
+        "security_password_salt": {"type": str, "default": ""},
+        "security_password_hash": {"type": str, "default": ""},
         "stack_hardware_stats": {"type": bool, "default": DEFAULT_STACK_HARDWARE_STATS},
         "hardware_in_hover_card": {"type": bool, "default": DEFAULT_HARDWARE_IN_HOVER_CARD},
         "hover_list_all_gpus": {"type": bool, "default": DEFAULT_HOVER_LIST_ALL_GPUS},
