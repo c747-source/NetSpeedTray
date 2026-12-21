@@ -3297,9 +3297,9 @@ class NetworkSpeedWidget(QWidget):
         if not self.config.get("security_password_enabled", False):
             return True
         from netspeedtray.utils.secret_store import verify_app_password
-        password, accepted = QInputDialog.getText(
-            self, "NetSpeedTray – Sicherheit", f"Passwort zum {action} eingeben:",
-            QLineEdit.EchoMode.Password,
+        from netspeedtray.views.widget.security_dialogs import password_prompt
+        password, accepted = password_prompt(
+            self, "NetSpeedTray – Sicherheit", f"Passwort zum {action} eingeben:"
         )
         if not accepted:
             return False
