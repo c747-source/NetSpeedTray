@@ -1164,7 +1164,8 @@ def _draw_content(painter: QPainter, rect: QRect, renderer: WidgetRenderer, conf
     # computes its segment rects from font metrics during the draw, not before - so we run one draw onto a
     # throwaway surface (the mini-graph's point cache, keyed by data, is simply warmed by it).
     align_dx = 0
-    beside_network_phase = (config.widget_speed_layout == "beside"
+    beside_network_phase = (config.widget_speed_layout == "beside" and config.graph_enabled
+                            and not config.graph_split_directions and not config.high_contrast
                             and mode in ("side_by_side", "network_only", *SPLIT_PHASES))
     if (not beside_network_phase and (mode == "side_by_side" or config.widget_display_mode == "cycle")
             and layout_mode != "vertical" and width > 0 and config.widget_speed_position != "left"):
