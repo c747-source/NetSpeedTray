@@ -99,7 +99,7 @@
     "WIDGET_MIN_WIDTH_LABEL": "Minimale widgetbreedte",
     "WIDGET_MIN_WIDTH_DESC": "Minimale breedte in pixels voor horizontale taakbalken en zwevende widgets. 0 = automatische breedte; verticale taakbalken blijven ongewijzigd.",
     "WIDGET_SPEED_POSITION_LABEL": "Positie van snelheidstekst",
-    "WIDGET_SPEED_POSITION_DESC": "Kies of upload- en downloadwaarden links of rechts worden weergegeven. De grafiek blijft de volledige beschikbare breedte gebruiken.",
+    "WIDGET_SPEED_POSITION_DESC": "Kies links of rechts uitlijnen. Bij 'Naast de grafiek' bepaalt dit aan welke kant het waardeblok staat.",
     "WIDGET_SPEED_POSITION_AUTO": "Automatisch",
     "WIDGET_SPEED_POSITION_LEFT": "Links",
     "WIDGET_SPEED_POSITION_RIGHT": "Rechts",
@@ -188,8 +188,8 @@
     "INTERFACE_ACTIVE_CONNECTION": "Actieve verbinding",
     "INTERFACE_GROUP_NOT_CONNECTED": "Nu niet verbonden",
     "ALL_INTERFACES_AGGREGATED_LABEL": "Alle (Geaggregeerd)",
-    "UPLOAD_ARROW": "↑",
-    "DOWNLOAD_ARROW": "↓",
+    "UPLOAD_ARROW": "▲",
+    "DOWNLOAD_ARROW": "▼",
     "MONITORING_MODE_AUTO": "Automatisch (de adapter die je nu gebruikt)",
     "MONITORING_MODE_PHYSICAL": "Alle fysieke interfaces",
     "MONITORING_MODE_VIRTUAL": "Alle interfaces (inclusief virtuele)",
@@ -722,5 +722,9 @@
     "SUPPORT_PROMPT_RATE_BUTTON": "Beoordelen in de Store",
     "SUPPORT_PROMPT_STAR_BUTTON": "Geef een ster op GitHub",
     "SUPPORT_PROMPT_SUPPORT_LINK": "Het project steunen",
-    "SUPPORT_PROMPT_DISMISS": "Sluiten"
+    "SUPPORT_PROMPT_DISMISS": "Sluiten",
+    "WIDGET_SPEED_LAYOUT_LABEL": "Indeling snelheidsweergave",
+    "WIDGET_SPEED_LAYOUT_DESC": "Toon upload- en downloadsnelheid over de grafiek of in een apart gebied ernaast. Zijbalken en afzonderlijke grafieken behouden hun compacte indeling.",
+    "WIDGET_SPEED_LAYOUT_OVERLAY": "In de grafiek",
+    "WIDGET_SPEED_LAYOUT_BESIDE": "Naast de grafiek"
 }
