@@ -1,0 +1,54 @@
+name: Regenerate RAM/VRAM render baseline (temporary)
+on:
+  push:
+    branches: [feature/widget-minimum-width]
+    paths:
+      - ".github/workflows/regenerate-ram-vram-baseline.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          .\.venv\Scripts\Activate.ps1
+          pip install -r requirements.txt
+          pip install -r dev-requirements.txt
+
+      - name: Generate RAM/VRAM baseline with pinned vendors
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+          QT_SCALE_FACTOR: "1"
+          PYTHONPATH: src
+        run: |
+          .\.venv\Scripts\Activate.ps1
+          python -c "import json; from PyQt6.QtWidgets import QApplication; app=QApplication([]); from netspeedtray.utils import hardware_vendors; hardware_vendors.cpu_vendor=lambda: 'intel'; hardware_vendors.gpu_vendor=lambda: 'intel'; from netspeedtray.tests.unit import test_ram_vram_render_guard as m; m.GOLDEN.write_text(json.dumps({'font': m.font_fingerprint(), 'entries': m.run_all()}, indent=0, sort_keys=True), encoding='utf-8'); print('RAM/VRAM baseline entries:', len(m.run_all()))"
+
+      - name: Emit baseline for repository update
+        shell: pwsh
+        run: |
+          Write-Output "__RAM_GOLDEN_START__"
+          Get-Content src/netspeedtray/tests/unit/ram_vram_render_guard_golden.json -Raw
+          Write-Output "__RAM_GOLDEN_END__"
+
+      - name: Upload RAM/VRAM baseline
+        uses: actions/upload-artifact@v7
+        with:
+          name: NetSpeedTray-ram-vram-baseline-review
+          path: src/netspeedtray/tests/unit/ram_vram_render_guard_golden.json
+          if-no-files-found: error
+          retention-days: 3
