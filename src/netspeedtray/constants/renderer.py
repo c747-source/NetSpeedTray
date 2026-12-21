@@ -51,6 +51,9 @@ class RendererConstants:
     GRAPH_Y_AXIS_PADDING_FACTOR: Final[float] = 1.15 # Add 15% headroom
     # Gap between the upload and download panels when the graphs are split (a faint divider sits in it).
     GRAPH_SPLIT_GAP: Final[int] = 4
+    # Width reserved for the mini graph when the speed readout is shown beside it.
+    GRAPH_BESIDE_READOUT_WIDTH_PX: Final[int] = 120
+    GRAPH_BESIDE_GAP_PX: Final[int] = 8
 
     # --- Mini graph "Trend" style (graph_style == "trend") ---
     # Smoothing window as a fraction of the samples on screen (so the curve looks equally calm at any
