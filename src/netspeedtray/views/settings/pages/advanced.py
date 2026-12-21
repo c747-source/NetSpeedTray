@@ -417,18 +417,17 @@ class AdvancedPage(QWidget):
     def _configure_security_password(self) -> None:
         if self._security_password_cb is None:
             return
-        password, ok = QInputDialog.getText(
-            self, "Passwortschutz", "Neues Passwort eingeben (mindestens 8 Zeichen):",
-            QLineEdit.EchoMode.Password,
+        from netspeedtray.views.widget.security_dialogs import password_prompt
+        password, ok = password_prompt(
+            self, "Passwortschutz", "Neues Passwort eingeben (mindestens 8 Zeichen):"
         )
         if not ok:
             return
         if len(password) < 8:
             QMessageBox.warning(self, "Passwortschutz", "Das Passwort muss mindestens 8 Zeichen lang sein.")
             return
-        confirm, ok = QInputDialog.getText(
-            self, "Passwortschutz", "Neues Passwort wiederholen:",
-            QLineEdit.EchoMode.Password,
+        confirm, ok = password_prompt(
+            self, "Passwortschutz", "Neues Passwort wiederholen:"
         )
         if not ok:
             return
@@ -442,12 +441,8 @@ class AdvancedPage(QWidget):
     def _disable_security_password(self) -> None:
         if self._security_password_cb is None:
             return
-        answer = QMessageBox.question(
-            self, "Passwortschutz", "Passwortschutz wirklich deaktivieren?",
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.No,
-        )
-        if answer == QMessageBox.StandardButton.Yes:
+        from netspeedtray.views.widget.security_dialogs import confirm_dialog
+        if confirm_dialog(self, "Passwortschutz", "Passwortschutz wirklich deaktivieren?"):
             self._security_password_cb("")
             self.security_status.setText("Passwortschutz ist deaktiviert.")
 
