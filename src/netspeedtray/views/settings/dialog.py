@@ -88,6 +88,8 @@ class SettingsDialog(QDialog):
         "app_overlap_drop_offset", "second_launch_notice_shown", "internet_offer_declines",
         "first_run_tip_shown", "last_seen_version", "first_seen_at", "support_prompt_shown",
         "cpu_sensor_source_last", "gpu_sensor_source_last",
+        # Device-local lock credentials must survive Reset all; they are not portable preferences.
+        "security_password_enabled", "security_password_salt", "security_password_hash",
     )
 
     def __init__(
@@ -447,6 +449,7 @@ class SettingsDialog(QDialog):
                 notify_callback=self._notify_backup_result,
                 export_settings_callback=self._export_settings_backup,
                 import_settings_callback=self._import_settings_backup,
+                security_password_callback=self.parent_widget.set_security_password,
             )
         raise KeyError(name)
 
