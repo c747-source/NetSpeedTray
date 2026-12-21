@@ -1382,7 +1382,7 @@ class SettingsDialog(QDialog):
 
             message = self.i18n.SETTINGS_BACKUP_IMPORTED_BODY.format(count=imported_count)
             if ignored_count or adjusted_keys:
-                message += "\\n\\n" + self.i18n.SETTINGS_BACKUP_IMPORTED_NOTE.format(
+                message += "\n\n" + self.i18n.SETTINGS_BACKUP_IMPORTED_NOTE.format(
                     ignored=ignored_count, adjusted=len(adjusted_keys))
             QMessageBox.information(self, self.i18n.SETTINGS_BACKUP_IMPORTED_TITLE, message)
         except settings_backup.SettingsBackupError as e:
