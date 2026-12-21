@@ -52,7 +52,9 @@ class ConfigConstants:
     # #1B1B1B to a file whose text pair is white/white only because 2.1.7's stuck `color_is_automatic:
     # false` was seeded onto both halves (the legacy flag, still False in the file, is the signature).
     # The bump keeps a `.bak.v1.4`.
-    CONFIG_SCHEMA_VERSION: Final[str] = "1.5"
+    # 1.6: widget_min_width and widget_speed_position become persisted settings; 1.5 configs
+    # are backed up and receive their safe defaults through the regular schema validation path.
+    CONFIG_SCHEMA_VERSION: Final[str] = "1.6"
     # A same-version field migration (e.g. dropping a beta's key) rewrites the file without a schema
     # bump. The first `.bak.v<ver>.fields` copy is kept forever (the pristine one); each LATER such
     # migration also snapshots the file as it was just before it, as `.fields.<timestamp>`, and only
