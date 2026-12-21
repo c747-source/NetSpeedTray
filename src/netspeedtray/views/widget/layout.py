@@ -541,12 +541,24 @@ class WidgetLayoutManager:
             # Optional minimum width is only meaningful on horizontal taskbars and free-floating
             # displays. A side taskbar's thickness defines the widget width; overriding it would make
             # the widget extend beyond the bar.
+            width_before_minimum = calculated_width
             calculated_width = self._apply_minimum_width(
                 calculated_width,
                 self.widget.config.get(
                     "widget_min_width", constants.config.defaults.DEFAULT_WIDGET_MIN_WIDTH),
                 is_horizontal,
             )
+
+            # In split upload/download mode, the widget is made from two network panels. The
+            # content-based panel width is deliberately measured before the overall widget width;
+            # when the user asks for extra minimum width, give that space to BOTH graph panels
+            # instead of leaving it as an empty strip at the right edge.
+            minimum_width_extra = max(0, calculated_width - width_before_minimum)
+            if (minimum_width_extra > 0 and is_horizontal and self._network_width is not None
+                    and self._split_graphs()
+                    and effective_display_mode(self.widget.config) in ("network_only", "side_by_side")):
+                self._network_width = self._expand_split_graph_panel_width(
+                    self._network_width, minimum_width_extra)
 
             # FIX for #88: Ensure minimum size to prevents widget from disappearing. Not on a side bar
             # whose thickness is known: the floor hung a 48 px widget-wide 50 px widget off it.
@@ -578,6 +590,11 @@ class WidgetLayoutManager:
             return calculated_width
         minimum = max(0, min(600, requested_min_width))
         return max(calculated_width, minimum)
+
+    @staticmethod
+    def _expand_split_graph_panel_width(panel_width: float, extra_widget_width: float) -> float:
+        """Share additional horizontal widget width across the two split network graph panels."""
+        return panel_width + math.ceil(max(0, extra_widget_width) / 2)
 
     def _memory_reference(self, monitor_ram: bool, monitor_vram: bool) -> str:
         """Worst-case "used/totalG" reference for the memory column, from the machine TOTAL (used can
