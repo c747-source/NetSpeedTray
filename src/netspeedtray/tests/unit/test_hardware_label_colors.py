@@ -311,7 +311,7 @@ def test_a_2_1_config_is_backed_up_before_the_label_style_migration(tmp_path):
     backup = path.with_name(f"{path.name}.bak.v1.1")
     assert backup.exists()
     assert json.loads(backup.read_text(encoding="utf-8")) == original
-    assert loaded["config_version"] == "1.6"
+    assert loaded["config_version"] == "1.7"
 
 
 def test_runtime_taskbar_height_is_neither_written_nor_preserved(tmp_path, caplog):
