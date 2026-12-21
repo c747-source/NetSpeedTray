@@ -10,13 +10,15 @@ from __future__ import annotations
 
 
 import logging
+from datetime import datetime
+from pathlib import Path
 from typing import Any, Dict, List, Optional, TYPE_CHECKING
 
 # Use TYPE_CHECKING to avoid circular import issues at runtime
 if TYPE_CHECKING:
     from netspeedtray.views.widget import NetworkSpeedWidget
 
-from PyQt6.QtCore import Qt, pyqtSignal, QTimer, QSize
+from PyQt6.QtCore import Qt, pyqtSignal, QTimer, QSize, QStandardPaths
 from PyQt6.QtGui import QColor, QFont, QIcon, QCloseEvent, QKeySequence, QShortcut, QShowEvent
 from PyQt6.QtWidgets import (
     QApplication, QCheckBox, QColorDialog, QDialog, QFileDialog,
@@ -33,6 +35,7 @@ from netspeedtray.utils.helpers import get_app_data_path, get_app_asset_path, re
 from netspeedtray.utils.styles import is_dark_mode
 from netspeedtray.utils import color_scheme
 from netspeedtray.utils.support_bundle import build_support_bundle
+from netspeedtray.utils import settings_backup
 from netspeedtray.utils.dwm import apply_win11_chrome
 
 # --- Settings Pages (2.0 IA: General · Widget · Appearance · Hardware · Network · Advanced) ---
@@ -118,6 +121,9 @@ class SettingsDialog(QDialog):
         # The last deep link's landing: (anchor_key, outlined widgets) - open_page (D4).
         self._last_anchor: tuple = (None, [])
         self._closing_via_save = False   # Save's accept() is under way (closeEvent must not revert)
+        # Position values are normally app state (not live-previewed by Settings). A settings import
+        # deliberately stages them and sends them only on Save, so Cancel never moves the widget.
+        self._imported_position_keys: set[str] = set()
         
         # Timer for throttling live setting updates
         self._update_timer = QTimer(self)
@@ -439,6 +445,8 @@ class SettingsDialog(QDialog):
                 delete_history_callback=self._delete_all_history,
                 history_path_callback=self._history_db_path,
                 notify_callback=self._notify_backup_result,
+                export_settings_callback=self._export_settings_backup,
+                import_settings_callback=self._import_settings_backup,
             )
         raise KeyError(name)
 
@@ -1284,6 +1292,108 @@ class SettingsDialog(QDialog):
             pass
         self._show_result("critical", self.i18n.ERROR_TITLE, self.i18n.DELETE_HISTORY_FAILED)
 
+    def _settings_backup_config(self) -> Dict[str, Any]:
+        """Collect the latest page values plus the widget's current position for export/import."""
+        settings = self.get_settings() or self.config.copy()
+        live = getattr(self.parent_widget, "config", {})
+        if not self._imported_position_keys:
+            # Floating widgets save their absolute spot on demand; docked widgets keep their tray offsets.
+            capture = getattr(self.parent_widget, "_capture_position_config", None)
+            if callable(capture):
+                try:
+                    capture()
+                except Exception as e:
+                    self.logger.debug("Could not capture widget position for settings backup: %s", e)
+        live = getattr(self.parent_widget, "config", {})
+        if isinstance(live, dict):
+            for key in settings_backup.WIDGET_POSITION_KEYS:
+                if key not in self._imported_position_keys and key in live:
+                    settings[key] = live[key]
+        return settings
+
+    def _export_settings_backup(self) -> None:
+        """Write a portable JSON backup of the current settings without closing the dialog."""
+        folder = QStandardPaths.writableLocation(
+            QStandardPaths.StandardLocation.DocumentsLocation) or str(Path.home())
+        filename = f"NetSpeedTray_Settings_{datetime.now().strftime('%Y%m%d_%H%M')}.json"
+        suggested = str(Path(folder) / filename)
+        path, _selected = QFileDialog.getSaveFileName(
+            self, self.i18n.SETTINGS_BACKUP_SAVE_TITLE, suggested,
+            self.i18n.SETTINGS_BACKUP_FILE_FILTER)
+        if not path:
+            return
+        destination = Path(path)
+        if destination.suffix.lower() != ".json":
+            destination = destination.with_suffix(".json")
+        try:
+            manager = getattr(self.parent_widget, "config_manager", None)
+            active_path = getattr(manager, "config_path", None)
+            saved_path = settings_backup.write_settings_backup(
+                destination, self._settings_backup_config(), active_config_path=active_path)
+            QMessageBox.information(
+                self, self.i18n.SETTINGS_BACKUP_EXPORTED_TITLE,
+                self.i18n.SETTINGS_BACKUP_EXPORTED_BODY.format(filename=saved_path.name))
+        except settings_backup.SettingsBackupError as e:
+            self.logger.warning("Settings backup export failed (%s).", e.code)
+            QMessageBox.warning(self, self.i18n.SETTINGS_BACKUP_ERROR_TITLE,
+                                self.i18n.SETTINGS_BACKUP_ERROR_BODY)
+        except Exception as e:
+            self.logger.error("Settings backup export failed: %s", e, exc_info=True)
+            QMessageBox.warning(self, self.i18n.SETTINGS_BACKUP_ERROR_TITLE,
+                                self.i18n.SETTINGS_BACKUP_ERROR_BODY)
+
+    def _import_settings_backup(self) -> None:
+        """Stage a validated settings backup; the normal Save button commits it and Cancel reverts it."""
+        path, _selected = QFileDialog.getOpenFileName(
+            self, self.i18n.SETTINGS_BACKUP_IMPORT,
+            str(Path.home()), self.i18n.SETTINGS_BACKUP_FILE_FILTER)
+        if not path:
+            return
+        try:
+            payload = settings_backup.read_settings_backup(Path(path))
+        except settings_backup.SettingsBackupError as e:
+            self.logger.warning("Settings backup import could not be read (%s).", e.code)
+            QMessageBox.warning(self, self.i18n.SETTINGS_BACKUP_ERROR_TITLE,
+                                self.i18n.SETTINGS_BACKUP_ERROR_BODY)
+            return
+
+        answer = QMessageBox.question(
+            self, self.i18n.SETTINGS_BACKUP_IMPORT_CONFIRM_TITLE,
+            self.i18n.SETTINGS_BACKUP_IMPORT_CONFIRM_TEXT,
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+
+        try:
+            current = self._settings_backup_config()
+            manager = getattr(self.parent_widget, "config_manager", None)
+            if manager is None:
+                from netspeedtray.utils.config import ConfigManager
+                manager = ConfigManager()
+            restored, imported_count, ignored_count, adjusted_keys = settings_backup.restore_settings_backup(
+                payload, current, manager)
+            self._imported_position_keys = (
+                set(settings_backup.WIDGET_POSITION_KEYS) & set(payload.get("settings", {}).keys())
+            )
+            self.reset_with_config(restored, self.startup_enabled_initial_state, keep_baseline=True)
+            self._schedule_settings_update()
+
+            message = self.i18n.SETTINGS_BACKUP_IMPORTED_BODY.format(count=imported_count)
+            if ignored_count or adjusted_keys:
+                message += "\\n\\n" + self.i18n.SETTINGS_BACKUP_IMPORTED_NOTE.format(
+                    ignored=ignored_count, adjusted=len(adjusted_keys))
+            QMessageBox.information(self, self.i18n.SETTINGS_BACKUP_IMPORTED_TITLE, message)
+        except settings_backup.SettingsBackupError as e:
+            self.logger.warning("Settings backup import was rejected (%s).", e.code)
+            QMessageBox.warning(self, self.i18n.SETTINGS_BACKUP_ERROR_TITLE,
+                                self.i18n.SETTINGS_BACKUP_ERROR_BODY)
+        except Exception as e:
+            self.logger.error("Settings backup import failed: %s", e, exc_info=True)
+            QMessageBox.warning(self, self.i18n.SETTINGS_BACKUP_ERROR_TITLE,
+                                self.i18n.SETTINGS_BACKUP_ERROR_BODY)
+
     def _save_and_close(self) -> None:
         """Saves settings and closes."""
         self.logger.debug("Save and close requested.")
@@ -1315,9 +1425,16 @@ class SettingsDialog(QDialog):
                                   else i18n_cls.detect_system_language())
             language_changed = effective_language != self.i18n.language
 
-            # Apply settings to the main widget/application
+            # Apply settings to the main widget/application. Imported widget-position values are normally
+            # filtered as app state to protect Cancel/live-preview semantics; include only those explicitly
+            # staged by the import action, and only on this final Save path.
             if hasattr(self.parent_widget, 'handle_settings_changed'):
-                self.parent_widget.handle_settings_changed(self._for_widget(final_settings), save_to_disk=True)
+                updates = self._for_widget(final_settings)
+                for key in self._imported_position_keys:
+                    if key in final_settings:
+                        updates[key] = final_settings[key]
+                self.parent_widget.handle_settings_changed(updates, save_to_disk=True)
+            self._imported_position_keys.clear()
             self._refresh_metrics_status()
             # "Get beta versions" turned on (off -> on only): check now rather than at the next due
             # automatic check, up to 24 h away (review 2.2.3 S4). The widget keeps every other gate.
