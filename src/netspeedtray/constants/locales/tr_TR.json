@@ -115,7 +115,7 @@
     "SETTINGS_BACKUP_IMPORT_CONFIRM_TEXT": "Bu yedek uygulamanın geçerli ayarlarını değiştirir. Kaydetmeden önce içe aktarmayı iptal edebilirsiniz. Kullanım geçmişi veritabanı bu yedeğe dahil değildir.",
     "SETTINGS_BACKUP_IMPORTED_TITLE": "Ayarlar yüklendi",
     "SETTINGS_BACKUP_IMPORTED_BODY": "Bu pencereye {count} ayar yüklendi. Kalıcı olarak uygulamak için Kaydet'e tıklayın; İptal, içe aktarma öncesindeki ayarları geri yükler.",
-    "SETTINGS_BACKUP_IMPORTED_NOTE": "Bilinmeyen {ignored} kayıt yoksayıldı ve geçersiz {adjusted} değer bu sürümün varsayılanlarına göre düzeltildi.",
+    "SETTINGS_BACKUP_IMPORTED_NOTE": "Bilinmeyen {ignored} kayıt yoksayıldı; {adjusted} ayar bu sürüme göre taşındı veya düzeltildi.",
     "SETTINGS_BACKUP_ERROR_TITLE": "Ayar yedeği",
     "SETTINGS_BACKUP_ERROR_BODY": "Yedek okunamadı, doğrulanamadı veya kaydedilemedi. Bu ya da daha eski bir NetSpeedTray sürümüyle oluşturulmuş ayar yedeğini seçtiğinizi kontrol edin.",
     "WIDGET_MIN_WIDTH_AUTO": "Otomatik",

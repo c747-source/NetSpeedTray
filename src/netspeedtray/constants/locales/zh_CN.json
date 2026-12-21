@@ -116,7 +116,7 @@
     "SETTINGS_BACKUP_IMPORT_CONFIRM_TEXT": "此备份将替换应用当前设置。保存之前仍可取消导入。此备份不包含使用历史记录数据库。",
     "SETTINGS_BACKUP_IMPORTED_TITLE": "设置已加载",
     "SETTINGS_BACKUP_IMPORTED_BODY": "已将 {count} 项设置加载到此窗口。单击“保存”可永久应用；单击“取消”将恢复导入前的设置。",
-    "SETTINGS_BACKUP_IMPORTED_NOTE": "已忽略 {ignored} 个未知条目，并将 {adjusted} 个无效值调整为此版本的默认值。",
+    "SETTINGS_BACKUP_IMPORTED_NOTE": "已忽略 {ignored} 个未知条目，并针对此版本迁移或修正了 {adjusted} 项设置。",
     "SETTINGS_BACKUP_ERROR_TITLE": "设置备份",
     "SETTINGS_BACKUP_ERROR_BODY": "无法读取、验证或保存备份。请确认选择的是由此版本或较早版本 NetSpeedTray 创建的设置备份。",
     "WIDGET_MIN_WIDTH_AUTO": "自动",

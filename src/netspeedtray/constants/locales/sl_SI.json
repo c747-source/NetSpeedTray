@@ -115,7 +115,7 @@
     "SETTINGS_BACKUP_IMPORT_CONFIRM_TEXT": "Varnostna kopija bo zamenjala trenutne nastavitve aplikacije. Uvoz lahko pred shranjevanjem še prekličete. Zbirka podatkov zgodovine uporabe ni vključena v to varnostno kopijo.",
     "SETTINGS_BACKUP_IMPORTED_TITLE": "Nastavitve so naložene",
     "SETTINGS_BACKUP_IMPORTED_BODY": "V to okno je naloženih {count} nastavitev. Kliknite Shrani, da jih trajno uveljavite; Prekliči obnovi nastavitve pred uvozom.",
-    "SETTINGS_BACKUP_IMPORTED_NOTE": "Prezrtih je bilo {ignored} neznanih vnosov, {adjusted} neveljavnih vrednosti pa je bilo prilagojenih privzetim vrednostim te različice.",
+    "SETTINGS_BACKUP_IMPORTED_NOTE": "Prezrtih je bilo {ignored} neznanih vnosov; {adjusted} nastavitev je bilo prenesenih ali popravljenih za to različico.",
     "SETTINGS_BACKUP_ERROR_TITLE": "Varnostna kopija nastavitev",
     "SETTINGS_BACKUP_ERROR_BODY": "Varnostne kopije ni bilo mogoče prebrati, preveriti ali shraniti. Preverite, ali ste izbrali varnostno kopijo nastavitev NetSpeedTray iz te ali starejše različice.",
     "WIDGET_MIN_WIDTH_AUTO": "Samodejno",
