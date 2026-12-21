@@ -61,3 +61,17 @@ def test_slider_snap_rounds_half_steps_up_and_clamps_boundaries():
     assert snap(175, 0, 600, 10) == 180
     assert snap(599, 0, 600, 10) == 600
     assert snap(700, 0, 600, 10) == 600
+
+def test_split_graph_panels_share_extra_minimum_widget_width():
+    expand = WidgetLayoutManager._expand_split_graph_panel_width
+
+    assert expand(90, 120) == 150
+    # Round up half a pixel so the graph reaches the widget's far edge.
+    assert expand(90, 121) == 151
+
+
+def test_split_graph_panel_width_is_unchanged_without_extra_width():
+    expand = WidgetLayoutManager._expand_split_graph_panel_width
+
+    assert expand(90, 0) == 90
+    assert expand(90, -20) == 90
