@@ -99,7 +99,7 @@
     "WIDGET_MIN_WIDTH_LABEL": "Widget minimum width",
     "WIDGET_MIN_WIDTH_DESC": "Minimum width in pixels for horizontal taskbars and free-floating widgets. 0 = automatic width; side taskbars are unchanged.",
     "WIDGET_SPEED_POSITION_LABEL": "Speed text position",
-    "WIDGET_SPEED_POSITION_DESC": "Choose whether upload and download values appear on the left or right. The graph continues to use the full available width.",
+    "WIDGET_SPEED_POSITION_DESC": "Choose whether upload and download are aligned left or right. With “Beside graph”, this selects which side contains the readout.",
     "WIDGET_SPEED_POSITION_AUTO": "Automatic",
     "WIDGET_SPEED_POSITION_LEFT": "Left",
     "WIDGET_SPEED_POSITION_RIGHT": "Right",
@@ -188,8 +188,8 @@
     "INTERFACE_ACTIVE_CONNECTION": "Active connection",
     "INTERFACE_GROUP_NOT_CONNECTED": "Not connected right now",
     "ALL_INTERFACES_AGGREGATED_LABEL": "All (Aggregated)",
-    "UPLOAD_ARROW": "↑",
-    "DOWNLOAD_ARROW": "↓",
+    "UPLOAD_ARROW": "▲",
+    "DOWNLOAD_ARROW": "▼",
     "MONITORING_MODE_AUTO": "Automatic (the adapter you're using now)",
     "MONITORING_MODE_PHYSICAL": "Physical adapters only",
     "MONITORING_MODE_VIRTUAL": "All adapters",
@@ -722,5 +722,9 @@
     "SUPPORT_PROMPT_RATE_BUTTON": "Rate it in the Store",
     "SUPPORT_PROMPT_STAR_BUTTON": "Star it on GitHub",
     "SUPPORT_PROMPT_SUPPORT_LINK": "Support the project",
-    "SUPPORT_PROMPT_DISMISS": "Dismiss"
+    "SUPPORT_PROMPT_DISMISS": "Dismiss",
+    "WIDGET_SPEED_LAYOUT_LABEL": "Speed readout layout",
+    "WIDGET_SPEED_LAYOUT_DESC": "Show upload and download over the graph or in a separate area beside it. Side taskbars and separate upload/download graphs keep their existing compact layout.",
+    "WIDGET_SPEED_LAYOUT_OVERLAY": "In graph",
+    "WIDGET_SPEED_LAYOUT_BESIDE": "Beside graph"
 }
