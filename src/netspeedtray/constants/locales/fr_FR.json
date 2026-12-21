@@ -99,7 +99,7 @@
     "WIDGET_MIN_WIDTH_LABEL": "Largeur minimale du widget",
     "WIDGET_MIN_WIDTH_DESC": "Largeur minimale en pixels pour les barres des tâches horizontales et les widgets flottants. 0 = largeur automatique ; les barres latérales restent inchangées.",
     "WIDGET_SPEED_POSITION_LABEL": "Position du texte de vitesse",
-    "WIDGET_SPEED_POSITION_DESC": "Choisissez si les valeurs d’envoi et de réception apparaissent à gauche ou à droite. Le graphique conserve toute la largeur disponible.",
+    "WIDGET_SPEED_POSITION_DESC": "Choisissez l’alignement gauche ou droit des vitesses. Avec « À côté du graphique », ce réglage détermine de quel côté se trouve la zone des valeurs.",
     "WIDGET_SPEED_POSITION_AUTO": "Automatique",
     "WIDGET_SPEED_POSITION_LEFT": "Gauche",
     "WIDGET_SPEED_POSITION_RIGHT": "Droite",
@@ -188,8 +188,8 @@
     "INTERFACE_ACTIVE_CONNECTION": "Connexion active",
     "INTERFACE_GROUP_NOT_CONNECTED": "Non connectés pour l'instant",
     "ALL_INTERFACES_AGGREGATED_LABEL": "Toutes (Agrégées)",
-    "UPLOAD_ARROW": "↑",
-    "DOWNLOAD_ARROW": "↓",
+    "UPLOAD_ARROW": "▲",
+    "DOWNLOAD_ARROW": "▼",
     "MONITORING_MODE_AUTO": "Automatique (la carte que vous utilisez)",
     "MONITORING_MODE_PHYSICAL": "Toutes les interfaces physiques",
     "MONITORING_MODE_VIRTUAL": "Toutes les interfaces (y compris virtuelles)",
@@ -722,5 +722,9 @@
     "SUPPORT_PROMPT_RATE_BUTTON": "Le noter dans le Store",
     "SUPPORT_PROMPT_STAR_BUTTON": "Mettez une étoile sur GitHub",
     "SUPPORT_PROMPT_SUPPORT_LINK": "Soutenir le projet",
-    "SUPPORT_PROMPT_DISMISS": "Ignorer"
+    "SUPPORT_PROMPT_DISMISS": "Ignorer",
+    "WIDGET_SPEED_LAYOUT_LABEL": "Disposition de l’affichage des vitesses",
+    "WIDGET_SPEED_LAYOUT_DESC": "Affiche les vitesses d’envoi et de réception sur le graphique ou dans une zone séparée à côté. Les barres latérales et les graphiques séparés conservent leur présentation compacte.",
+    "WIDGET_SPEED_LAYOUT_OVERLAY": "Dans le graphique",
+    "WIDGET_SPEED_LAYOUT_BESIDE": "À côté du graphique"
 }
