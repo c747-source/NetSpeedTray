@@ -99,7 +99,7 @@
     "WIDGET_MIN_WIDTH_LABEL": "Ancho mínimo del widget",
     "WIDGET_MIN_WIDTH_DESC": "Ancho mínimo en píxeles para barras de tareas horizontales y widgets flotantes. 0 = ancho automático; las barras laterales no cambian.",
     "WIDGET_SPEED_POSITION_LABEL": "Posición del texto de velocidad",
-    "WIDGET_SPEED_POSITION_DESC": "Elige si los valores de subida y bajada aparecen a la izquierda o a la derecha. El gráfico sigue usando todo el ancho disponible.",
+    "WIDGET_SPEED_POSITION_DESC": "Elige si las velocidades de subida y descarga se alinean a la izquierda o a la derecha. Con «Junto al gráfico», determina en qué lado aparece el bloque de valores.",
     "WIDGET_SPEED_POSITION_AUTO": "Automático",
     "WIDGET_SPEED_POSITION_LEFT": "Izquierda",
     "WIDGET_SPEED_POSITION_RIGHT": "Derecha",
@@ -188,8 +188,8 @@
     "INTERFACE_ACTIVE_CONNECTION": "Conexión activa",
     "INTERFACE_GROUP_NOT_CONNECTED": "No conectados ahora",
     "ALL_INTERFACES_AGGREGATED_LABEL": "Todas (Agregadas)",
-    "UPLOAD_ARROW": "↑",
-    "DOWNLOAD_ARROW": "↓",
+    "UPLOAD_ARROW": "▲",
+    "DOWNLOAD_ARROW": "▼",
     "MONITORING_MODE_AUTO": "Automático (el adaptador que usas ahora)",
     "MONITORING_MODE_PHYSICAL": "Solo interfaces físicas",
     "MONITORING_MODE_VIRTUAL": "Todas las interfaces (incluidas las virtuales)",
@@ -722,5 +722,9 @@
     "SUPPORT_PROMPT_RATE_BUTTON": "Valorar en la Store",
     "SUPPORT_PROMPT_STAR_BUTTON": "Dale una estrella en GitHub",
     "SUPPORT_PROMPT_SUPPORT_LINK": "Apoyar el proyecto",
-    "SUPPORT_PROMPT_DISMISS": "Descartar"
+    "SUPPORT_PROMPT_DISMISS": "Descartar",
+    "WIDGET_SPEED_LAYOUT_LABEL": "Disposición de la lectura de velocidad",
+    "WIDGET_SPEED_LAYOUT_DESC": "Muestra las velocidades de subida y descarga sobre el gráfico o en una zona independiente a su lado. Las barras laterales y los gráficos separados mantienen su diseño compacto.",
+    "WIDGET_SPEED_LAYOUT_OVERLAY": "Dentro del gráfico",
+    "WIDGET_SPEED_LAYOUT_BESIDE": "Junto al gráfico"
 }
