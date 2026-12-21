@@ -99,7 +99,7 @@
     "WIDGET_MIN_WIDTH_LABEL": "위젯 최소 너비",
     "WIDGET_MIN_WIDTH_DESC": "가로 작업 표시줄 및 자유 배치 위젯의 최소 너비(픽셀)입니다. 0 = 자동 너비이며, 세로 작업 표시줄은 변경되지 않습니다.",
     "WIDGET_SPEED_POSITION_LABEL": "속도 텍스트 위치",
-    "WIDGET_SPEED_POSITION_DESC": "업로드 및 다운로드 값을 왼쪽 또는 오른쪽에 표시합니다. 그래프는 계속 사용 가능한 전체 너비를 사용합니다.",
+    "WIDGET_SPEED_POSITION_DESC": "속도 표시의 왼쪽 또는 오른쪽 정렬을 선택합니다. '그래프 옆'에서는 값 영역이 위치할 쪽을 결정합니다.",
     "WIDGET_SPEED_POSITION_AUTO": "자동",
     "WIDGET_SPEED_POSITION_LEFT": "왼쪽",
     "WIDGET_SPEED_POSITION_RIGHT": "오른쪽",
@@ -188,8 +188,8 @@
     "INTERFACE_ACTIVE_CONNECTION": "활성 연결",
     "INTERFACE_GROUP_NOT_CONNECTED": "현재 연결되지 않음",
     "ALL_INTERFACES_AGGREGATED_LABEL": "모두 (집계)",
-    "UPLOAD_ARROW": "↑",
-    "DOWNLOAD_ARROW": "↓",
+    "UPLOAD_ARROW": "▲",
+    "DOWNLOAD_ARROW": "▼",
     "MONITORING_MODE_AUTO": "자동 (지금 사용 중인 어댑터)",
     "MONITORING_MODE_PHYSICAL": "물리적 어댑터만",
     "MONITORING_MODE_VIRTUAL": "모든 어댑터",
@@ -722,5 +722,9 @@
     "SUPPORT_PROMPT_RATE_BUTTON": "Store에서 평가하기",
     "SUPPORT_PROMPT_STAR_BUTTON": "GitHub에서 스타 누르기",
     "SUPPORT_PROMPT_SUPPORT_LINK": "프로젝트 후원",
-    "SUPPORT_PROMPT_DISMISS": "닫기"
+    "SUPPORT_PROMPT_DISMISS": "닫기",
+    "WIDGET_SPEED_LAYOUT_LABEL": "속도 표시 배치",
+    "WIDGET_SPEED_LAYOUT_DESC": "업로드 및 다운로드 속도를 그래프 위에 표시하거나 옆의 별도 영역에 표시합니다. 세로 작업 표시줄과 분리된 그래프는 기존의 간결한 배치를 유지합니다.",
+    "WIDGET_SPEED_LAYOUT_OVERLAY": "그래프 안",
+    "WIDGET_SPEED_LAYOUT_BESIDE": "그래프 옆"
 }
