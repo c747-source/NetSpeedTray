@@ -99,7 +99,7 @@
     "WIDGET_MIN_WIDTH_LABEL": "Минимальная ширина виджета",
     "WIDGET_MIN_WIDTH_DESC": "Минимальная ширина в пикселях для горизонтальной панели задач и свободно размещаемых виджетов. 0 = автоматическая ширина; боковые панели задач не изменяются.",
     "WIDGET_SPEED_POSITION_LABEL": "Положение текста скорости",
-    "WIDGET_SPEED_POSITION_DESC": "Выберите, где показывать значения отдачи и загрузки — слева или справа. График по-прежнему использует всю доступную ширину.",
+    "WIDGET_SPEED_POSITION_DESC": "Выберите выравнивание показателей по левому или правому краю. В режиме «Рядом с графиком» это задаёт сторону блока значений.",
     "WIDGET_SPEED_POSITION_AUTO": "Автоматически",
     "WIDGET_SPEED_POSITION_LEFT": "Слева",
     "WIDGET_SPEED_POSITION_RIGHT": "Справа",
@@ -188,8 +188,8 @@
     "INTERFACE_ACTIVE_CONNECTION": "Активное подключение",
     "INTERFACE_GROUP_NOT_CONNECTED": "Сейчас не подключены",
     "ALL_INTERFACES_AGGREGATED_LABEL": "Все (суммарно)",
-    "UPLOAD_ARROW": "↑",
-    "DOWNLOAD_ARROW": "↓",
+    "UPLOAD_ARROW": "▲",
+    "DOWNLOAD_ARROW": "▼",
     "MONITORING_MODE_AUTO": "Автоматически (адаптер, который используется сейчас)",
     "MONITORING_MODE_PHYSICAL": "Все физические интерфейсы",
     "MONITORING_MODE_VIRTUAL": "Все интерфейсы (включая виртуальные)",
@@ -722,5 +722,9 @@
     "SUPPORT_PROMPT_RATE_BUTTON": "Оценить в Store",
     "SUPPORT_PROMPT_STAR_BUTTON": "Поставьте звезду на GitHub",
     "SUPPORT_PROMPT_SUPPORT_LINK": "Поддержать проект",
-    "SUPPORT_PROMPT_DISMISS": "Закрыть"
+    "SUPPORT_PROMPT_DISMISS": "Закрыть",
+    "WIDGET_SPEED_LAYOUT_LABEL": "Расположение показателей скорости",
+    "WIDGET_SPEED_LAYOUT_DESC": "Показывать скорость отправки и загрузки поверх графика или в отдельной области рядом с ним. Боковые панели задач и отдельные графики сохраняют компактный вид.",
+    "WIDGET_SPEED_LAYOUT_OVERLAY": "Внутри графика",
+    "WIDGET_SPEED_LAYOUT_BESIDE": "Рядом с графиком"
 }
