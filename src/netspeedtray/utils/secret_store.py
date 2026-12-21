@@ -87,3 +87,35 @@ def unprotect(stored: str, entropy: bytes = constants.lhm.DPAPI_ENTROPY) -> Opti
     except Exception as e:
         _warn_unreadable_once(stored, type(e).__name__)
         return None
+
+
+# Password verifier for the optional local Settings/Exit lock. This is deliberately separate
+# from the DPAPI-backed LHM credential: a verifier is never decryptable or exported.
+import hashlib
+import hmac
+import secrets
+
+_PASSWORD_HASH_NAME = "sha256"
+_PASSWORD_HASH_ITERATIONS = 600_000
+
+
+def hash_app_password(password: str) -> tuple[str, str]:
+    """Return (salt, PBKDF2-HMAC-SHA256 verifier), both base64 encoded."""
+    if not isinstance(password, str) or not password:
+        raise ValueError("password must not be empty")
+    salt = secrets.token_bytes(16)
+    digest = hashlib.pbkdf2_hmac(_PASSWORD_HASH_NAME, password.encode("utf-8"), salt,
+                                 _PASSWORD_HASH_ITERATIONS)
+    return (base64.b64encode(salt).decode("ascii"), base64.b64encode(digest).decode("ascii"))
+
+
+def verify_app_password(password: str, stored_salt: str, stored_hash: str) -> bool:
+    """Constant-time verification of an app-lock password; malformed values fail closed."""
+    try:
+        salt = base64.b64decode(stored_salt.encode("ascii"), validate=True)
+        expected = base64.b64decode(stored_hash.encode("ascii"), validate=True)
+        actual = hashlib.pbkdf2_hmac(_PASSWORD_HASH_NAME, password.encode("utf-8"), salt,
+                                     _PASSWORD_HASH_ITERATIONS)
+        return hmac.compare_digest(actual, expected)
+    except (AttributeError, TypeError, ValueError, UnicodeEncodeError, binascii.Error):
+        return False
