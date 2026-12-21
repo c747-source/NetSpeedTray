@@ -302,7 +302,7 @@ class ConfigConstants:
     DEFAULT_GPU_LABEL_COLOR: Final[str] = "#E74C3C"
     DEFAULT_WIDGET_DISPLAY_MODE: Final[str] = "side_by_side" # Choices: network_only, cycle, side_by_side
     DEFAULT_WIDGET_MIN_WIDTH: Final[int] = 0  # 0 = automatic; otherwise minimum width in logical pixels (horizontal taskbars only)
-    DEFAULT_WIDGET_SPEED_POSITION: Final[str] = "right"  # left | right; horizontal taskbars only
+    DEFAULT_WIDGET_SPEED_POSITION: Final[str] = "left"  # left | right; horizontal taskbars only
     DEFAULT_WIDGET_DISPLAY_ORDER: Final[List[str]] = ["network", "cpu", "gpu"]
     DEFAULT_WIDGET_CYCLE_INTERVAL: Final[int] = 3 # Seconds
     DEFAULT_CPU_LOAD_HIGH_THRESHOLD: Final[float] = 80.0
