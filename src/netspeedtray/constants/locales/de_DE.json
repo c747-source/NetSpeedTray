@@ -99,7 +99,7 @@
     "WIDGET_MIN_WIDTH_LABEL": "Mindestbreite des Widgets",
     "WIDGET_MIN_WIDTH_DESC": "Mindestbreite in Pixeln für horizontale Taskleisten und frei schwebende Widgets. 0 = automatische Breite; seitliche Taskleisten bleiben unverändert.",
     "WIDGET_SPEED_POSITION_LABEL": "Position der Geschwindigkeitsanzeige",
-    "WIDGET_SPEED_POSITION_DESC": "Legt fest, ob Upload- und Download-Werte links oder rechts stehen. Das Diagramm nutzt weiterhin die gesamte verfügbare Breite.",
+    "WIDGET_SPEED_POSITION_DESC": "Legt fest, ob Upload und Download links oder rechts ausgerichtet werden. Bei „Neben dem Diagramm“ bestimmt es, auf welcher Seite der Wertebereich erscheint.",
     "WIDGET_SPEED_POSITION_AUTO": "Automatisch",
     "WIDGET_SPEED_POSITION_LEFT": "Links",
     "WIDGET_SPEED_POSITION_RIGHT": "Rechts",
@@ -188,8 +188,8 @@
     "INTERFACE_ACTIVE_CONNECTION": "Aktive Verbindung",
     "INTERFACE_GROUP_NOT_CONNECTED": "Derzeit nicht verbunden",
     "ALL_INTERFACES_AGGREGATED_LABEL": "Alle (Aggregiert)",
-    "UPLOAD_ARROW": "↑",
-    "DOWNLOAD_ARROW": "↓",
+    "UPLOAD_ARROW": "▲",
+    "DOWNLOAD_ARROW": "▼",
     "MONITORING_MODE_AUTO": "Automatisch (der Adapter, den du gerade nutzt)",
     "MONITORING_MODE_PHYSICAL": "Nur physische Schnittstellen",
     "MONITORING_MODE_VIRTUAL": "Alle Schnittstellen (inkl. virtuelle)",
@@ -722,5 +722,9 @@
     "SUPPORT_PROMPT_RATE_BUTTON": "Im Store bewerten",
     "SUPPORT_PROMPT_STAR_BUTTON": "Auf GitHub einen Stern geben",
     "SUPPORT_PROMPT_SUPPORT_LINK": "Projekt unterstützen",
-    "SUPPORT_PROMPT_DISMISS": "Schließen"
+    "SUPPORT_PROMPT_DISMISS": "Schließen",
+    "WIDGET_SPEED_LAYOUT_LABEL": "Anordnung der Geschwindigkeitsanzeige",
+    "WIDGET_SPEED_LAYOUT_DESC": "Zeigt Upload und Download im Diagramm oder in einem eigenen Bereich daneben. Seitliche Taskleisten und getrennte Upload-/Download-Diagramme behalten ihre kompakte Darstellung.",
+    "WIDGET_SPEED_LAYOUT_OVERLAY": "Im Diagramm",
+    "WIDGET_SPEED_LAYOUT_BESIDE": "Neben dem Diagramm"
 }
