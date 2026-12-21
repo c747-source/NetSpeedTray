@@ -99,7 +99,7 @@
     "WIDGET_MIN_WIDTH_LABEL": "উইজেটের সর্বনিম্ন প্রস্থ",
     "WIDGET_MIN_WIDTH_DESC": "অনুভূমিক টাস্কবার ও ভাসমান উইজেটের সর্বনিম্ন প্রস্থ পিক্সেলে। ০ = স্বয়ংক্রিয় প্রস্থ; পাশের টাস্কবার অপরিবর্তিত থাকবে।",
     "WIDGET_SPEED_POSITION_LABEL": "গতির লেখার অবস্থান",
-    "WIDGET_SPEED_POSITION_DESC": "আপলোড ও ডাউনলোডের মান বাম বা ডান পাশে দেখান। গ্রাফটি উপলব্ধ সম্পূর্ণ প্রস্থ ব্যবহার করবে।",
+    "WIDGET_SPEED_POSITION_DESC": "আপলোড ও ডাউনলোডের মান বামে বা ডানে সাজান। গ্রাফের পাশে দেখালে এটি মানের অংশটি কোন পাশে থাকবে তা নির্ধারণ করে।",
     "WIDGET_SPEED_POSITION_AUTO": "স্বয়ংক্রিয়",
     "WIDGET_SPEED_POSITION_LEFT": "বাম",
     "WIDGET_SPEED_POSITION_RIGHT": "ডান",
@@ -188,8 +188,8 @@
     "INTERFACE_ACTIVE_CONNECTION": "সক্রিয় সংযোগ",
     "INTERFACE_GROUP_NOT_CONNECTED": "এই মুহূর্তে সংযুক্ত নয়",
     "ALL_INTERFACES_AGGREGATED_LABEL": "সব (একত্রিত)",
-    "UPLOAD_ARROW": "↑",
-    "DOWNLOAD_ARROW": "↓",
+    "UPLOAD_ARROW": "▲",
+    "DOWNLOAD_ARROW": "▼",
     "MONITORING_MODE_AUTO": "স্বয়ংক্রিয় (এখন যে অ্যাডাপ্টার ব্যবহার করছেন)",
     "MONITORING_MODE_PHYSICAL": "শুধুমাত্র ফিজিক্যাল অ্যাডাপ্টার",
     "MONITORING_MODE_VIRTUAL": "সব অ্যাডাপ্টার",
@@ -722,5 +722,9 @@
     "SUPPORT_PROMPT_RATE_BUTTON": "Store-এ রেটিং দিন",
     "SUPPORT_PROMPT_STAR_BUTTON": "GitHub-এ স্টার দিন",
     "SUPPORT_PROMPT_SUPPORT_LINK": "প্রজেক্টটি সমর্থন করুন",
-    "SUPPORT_PROMPT_DISMISS": "বাতিল"
+    "SUPPORT_PROMPT_DISMISS": "বাতিল",
+    "WIDGET_SPEED_LAYOUT_LABEL": "গতির রিডআউটের বিন্যাস",
+    "WIDGET_SPEED_LAYOUT_DESC": "আপলোড ও ডাউনলোডের মান গ্রাফের ওপর বা পাশে আলাদা অংশে দেখান। পাশের টাস্কবারে বর্তমান সংক্ষিপ্ত বিন্যাস থাকবে।",
+    "WIDGET_SPEED_LAYOUT_OVERLAY": "গ্রাফের মধ্যে",
+    "WIDGET_SPEED_LAYOUT_BESIDE": "গ্রাফের পাশে"
 }
