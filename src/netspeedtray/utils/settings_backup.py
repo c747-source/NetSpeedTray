@@ -91,12 +91,12 @@ def write_settings_backup(path: Path, config: Mapping[str, Any],
         temporary = None
         try:
             with tempfile.NamedTemporaryFile(
-                "w", encoding="utf-8", newline="\\n", delete=False, dir=str(destination.parent),
+                "w", encoding="utf-8", newline="\n", delete=False, dir=str(destination.parent),
                 prefix=f".{destination.name}.", suffix=".tmp",
             ) as handle:
                 temporary = Path(handle.name)
                 handle.write(encoded)
-                handle.write("\\n")
+                handle.write("\n")
             os.replace(str(temporary), str(destination))
             temporary = None
         finally:
