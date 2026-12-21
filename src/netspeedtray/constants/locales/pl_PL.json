@@ -99,7 +99,7 @@
     "WIDGET_MIN_WIDTH_LABEL": "Minimalna szerokość widżetu",
     "WIDGET_MIN_WIDTH_DESC": "Minimalna szerokość w pikselach dla poziomych pasków zadań i swobodnie rozmieszczonych widżetów. 0 = szerokość automatyczna; pionowe paski zadań pozostają bez zmian.",
     "WIDGET_SPEED_POSITION_LABEL": "Położenie tekstu prędkości",
-    "WIDGET_SPEED_POSITION_DESC": "Wybierz, czy wartości wysyłania i pobierania mają być po lewej czy prawej stronie. Wykres nadal wykorzystuje całą dostępną szerokość.",
+    "WIDGET_SPEED_POSITION_DESC": "Wybierz wyrównanie do lewej lub prawej. Przy opcji „Obok wykresu” określa to stronę, po której znajduje się blok wartości.",
     "WIDGET_SPEED_POSITION_AUTO": "Automatycznie",
     "WIDGET_SPEED_POSITION_LEFT": "Lewo",
     "WIDGET_SPEED_POSITION_RIGHT": "Prawo",
@@ -188,8 +188,8 @@
     "INTERFACE_ACTIVE_CONNECTION": "Aktywne połączenie",
     "INTERFACE_GROUP_NOT_CONNECTED": "Obecnie niepodłączone",
     "ALL_INTERFACES_AGGREGATED_LABEL": "Wszystkie (zagregowane)",
-    "UPLOAD_ARROW": "↑",
-    "DOWNLOAD_ARROW": "↓",
+    "UPLOAD_ARROW": "▲",
+    "DOWNLOAD_ARROW": "▼",
     "MONITORING_MODE_AUTO": "Automatycznie (karta używana teraz)",
     "MONITORING_MODE_PHYSICAL": "Wszystkie interfejsy fizyczne",
     "MONITORING_MODE_VIRTUAL": "Wszystkie interfejsy (w tym wirtualne)",
@@ -722,5 +722,9 @@
     "SUPPORT_PROMPT_RATE_BUTTON": "Oceń w Sklepie",
     "SUPPORT_PROMPT_STAR_BUTTON": "Daj gwiazdkę na GitHubie",
     "SUPPORT_PROMPT_SUPPORT_LINK": "Wesprzyj projekt",
-    "SUPPORT_PROMPT_DISMISS": "Odrzuć"
+    "SUPPORT_PROMPT_DISMISS": "Odrzuć",
+    "WIDGET_SPEED_LAYOUT_LABEL": "Układ odczytu prędkości",
+    "WIDGET_SPEED_LAYOUT_DESC": "Wyświetlaj prędkość wysyłania i pobierania na wykresie lub w osobnym obszarze obok niego. Pionowe paski zadań i osobne wykresy zachowują kompaktowy układ.",
+    "WIDGET_SPEED_LAYOUT_OVERLAY": "Na wykresie",
+    "WIDGET_SPEED_LAYOUT_BESIDE": "Obok wykresu"
 }
