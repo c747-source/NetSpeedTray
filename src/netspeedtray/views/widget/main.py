@@ -3817,6 +3817,8 @@ class NetworkSpeedWidget(QWidget):
 
     def _quit_for_update(self) -> None:
         """The verified installer was launched; quit so it can replace our files."""
+        if not self._security_password_authorized("Beenden der Anwendung für das Update"):
+            return
         self.logger.info("Verified installer launched; quitting for update.")
         self._will_quit_app = True
         QApplication.instance().quit()
