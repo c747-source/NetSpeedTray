@@ -254,18 +254,33 @@ class WidgetLayoutManager:
                                         max_number_width + unit_gap +
                                         max_unit_width + margin + _identity_reserve)
 
-                # Save calculated network width for other layout consumers (e.g. mini-graph)
-                self._network_width = calculated_width
                 self._side_fit = None
 
-                # Separate upload/download graphs: the readout becomes two panels side by side, each one
-                # network block wide (_network_width keeps meaning one block - the renderer sizes each
-                # panel from it). Only the last panel carries the identity badge, so its reserve is
-                # counted once. Auto-Cycle rotates upload and download as single-panel phases instead,
-                # so its network width stays one block.
                 # The mode the paint path draws (RenderConfig reads the same helper): network_only while
                 # "Show hardware in the hover card" is active, else the user's Display Mode.
                 display_mode = effective_display_mode(self.widget.config)
+                self._network_readout_width = calculated_width
+                display_order = self.widget.config.get("widget_display_order", ["network", "cpu", "gpu"])
+                self._network_beside_graph = bool(
+                    self.widget.config.get("graph_enabled", False)
+                    and self.widget.config.get(
+                        "widget_speed_layout", constants.config.defaults.DEFAULT_WIDGET_SPEED_LAYOUT) == "beside"
+                    and not self._split_graphs()
+                    and display_mode in ("network_only", "cycle", "side_by_side")
+                    and (display_mode != "side_by_side" or "network" in display_order)
+                )
+                if self._network_beside_graph:
+                    # Keep the text's normal measured width and reserve a fixed graph area beside it.
+                    # The minimum-widget-width setting can then grow the graph area without stretching
+                    # the speed text or leaving a blank strip between the two.
+                    calculated_width += (constants.renderer.GRAPH_BESIDE_READOUT_WIDTH_PX
+                                          + constants.renderer.GRAPH_BESIDE_GAP_PX)
+                # The renderer uses this as the complete network segment width. Vertical taskbars never
+                # enter this branch and retain the compact stacked readout.
+                self._network_width = calculated_width
+
+                # Separate upload/download graphs: each direction keeps its own panel and readout;
+                # the beside-graph layout is intentionally bypassed while this mode is active.
                 if self._split_graphs() and display_mode in ("network_only", "side_by_side"):
                     calculated_width = 2 * calculated_width - _identity_reserve + constants.renderer.GRAPH_SPLIT_GAP
 
