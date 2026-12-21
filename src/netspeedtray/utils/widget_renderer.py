@@ -611,6 +611,7 @@ class RenderConfig:
     decimal_places: int = constants.config.defaults.DEFAULT_DECIMAL_PLACES
     text_alignment: str = constants.config.defaults.DEFAULT_TEXT_ALIGNMENT
     widget_speed_position: str = constants.config.defaults.DEFAULT_WIDGET_SPEED_POSITION
+    widget_speed_layout: str = constants.config.defaults.DEFAULT_WIDGET_SPEED_LAYOUT
     force_decimals: bool = False
     unit_type: str = constants.config.defaults.DEFAULT_UNIT_TYPE
     swap_upload_download: bool = constants.config.defaults.DEFAULT_SWAP_UPLOAD_DOWNLOAD
@@ -737,6 +738,8 @@ class RenderConfig:
                 text_alignment=str(config.get('text_alignment', constants.config.defaults.DEFAULT_TEXT_ALIGNMENT)),
                 widget_speed_position=str(config.get(
                     'widget_speed_position', constants.config.defaults.DEFAULT_WIDGET_SPEED_POSITION)),
+                widget_speed_layout=str(config.get(
+                    'widget_speed_layout', constants.config.defaults.DEFAULT_WIDGET_SPEED_LAYOUT)),
                 force_decimals=bool(config.get('force_decimals', constants.config.defaults.DEFAULT_FORCE_DECIMALS)),
                 unit_type=str(config.get('unit_type', constants.config.defaults.DEFAULT_UNIT_TYPE)),
                 swap_upload_download=bool(config.get('swap_upload_download', constants.config.defaults.DEFAULT_SWAP_UPLOAD_DOWNLOAD)),
@@ -1439,14 +1442,17 @@ class WidgetRenderer:
 
     def _draw_speed_line(self, painter: QPainter, is_upload: bool, val: str, unit: str, raw_bytes: float, arrow_x: int, number_x: int, unit_x: int, y: int, config: RenderConfig, number_area_width: int) -> None:
         """Unified helper to draw a single speed line (Arrow + Value + Unit) with stable alignment."""
-        # Color coding - band by the canonical speed (see _speed_band), never the
-        # on-screen number, so banding is correct in every display unit.
+        # With speed banding off, use a direction cue that matches the widget's graph palette:
+        # upload stays neutral (the taskbar text colour), download uses the themed download accent.
+        # When speed banding is enabled it deliberately takes precedence for the whole line.
         if config.color_coding:
             band = self._speed_band(raw_bytes, config.high_speed_threshold, config.low_speed_threshold,
                                     config.medium_speed_threshold)
-            painter.setPen(self._cached_pens[band])
+            line_pen = self._cached_pens[band]
         else:
-            painter.setPen(self._cached_pens['default'])
+            line_pen = (self._cached_pens['default'] if is_upload
+                        else QColor(config.graph_download_color))
+        painter.setPen(line_pen)
 
         # 1. Draw Arrow - or, while paused, leave its cell (through the arrow gap) for the pause glyph.
         if not config.hide_arrows and self._pause_cue:
@@ -1464,14 +1470,8 @@ class WidgetRenderer:
                 painter.setPen(self._cached_pens['arrow_up' if is_upload else 'arrow_down'])
             draw_text(painter, arrow_x, y, arrow)
             if config.use_custom_arrow_colors:
-                # Restore the band pen BEFORE the number. Forgetting this makes the value silently
-                # inherit the arrow color, which reads as a color-coding regression (cf. #153).
-                if config.color_coding:
-                    band = self._speed_band(raw_bytes, config.high_speed_threshold, config.low_speed_threshold,
-                                    config.medium_speed_threshold)
-                    painter.setPen(self._cached_pens[band])
-                else:
-                    painter.setPen(self._cached_pens['default'])
+                # Restore the line pen BEFORE the number: custom arrow colour affects only the glyph.
+                painter.setPen(line_pen)
 
         # 2. Draw Value (Right-aligned within fixed/expanded number area)
         painter.setFont(self.font)
