@@ -15,7 +15,7 @@ clipped to "0.1 M". Now:
 
 Text metrics: the suite's offscreen platform has only Qt's fallback font, so in-process tests assert
 "what is painted stays inside the widget" for whatever tier the measured font gets. The tiers the
-owner sees (Segoe UI 9 pt: T2 at 48, T4 (no arrows) at 32 with filled triangle glyphs) are checked with real fonts in a subprocess on Qt's
+owner sees (Segoe UI 9 pt: T2 at 48, T3 (whole numbers with the original arrow glyphs) at 32) are checked with real fonts in a subprocess on Qt's
 native platform (QImages only - no window is shown).
 """
 import json
@@ -529,9 +529,9 @@ def test_native_side_bars_with_real_fonts(tmp_path):
         where = (name, th, lang, w, h, tier)
         assert w == th and outside == 0, where
         assert not classic, where                              # today's ~83 px readout never fits
-        # Segoe UI 9 pt: the filled triangle glyphs need more width than the former arrows.
-        # Default still fits arrows + decimal values with a unit row; Small safely drops arrows.
-        expected_tier = TIER_UNIT_ROW if th == 48 else TIER_NO_ARROWS
+        # Segoe UI 9 pt: with the original thin arrow glyphs, Small fits arrows + whole numbers.
+        # Default fits arrows + decimal values with a unit row.
+        expected_tier = TIER_UNIT_ROW if th == 48 else TIER_WHOLE
         assert tier == expected_tier, where
         assert hides_hw == (name in ("side_by_side", "cycle")), where
 
