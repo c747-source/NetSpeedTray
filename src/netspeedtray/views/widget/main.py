@@ -2541,7 +2541,8 @@ class NetworkSpeedWidget(QWidget):
 
     def fully_exit_application(self) -> None:
         """Helper to cleanly exit the entire application."""
-        if not self._security_password_authorized("Beenden der Anwendung"):
+        security_check = getattr(self, "_security_password_authorized", None)
+        if callable(security_check) and not security_check("Beenden der Anwendung"):
             return
         self.logger.info("Fully exiting application...")
         self._will_quit_app = True
@@ -3818,7 +3819,8 @@ class NetworkSpeedWidget(QWidget):
 
     def _quit_for_update(self) -> None:
         """The verified installer was launched; quit so it can replace our files."""
-        if not self._security_password_authorized("Beenden der Anwendung für das Update"):
+        security_check = getattr(self, "_security_password_authorized", None)
+        if callable(security_check) and not security_check("Beenden der Anwendung für das Update"):
             return
         self.logger.info("Verified installer launched; quitting for update.")
         self._will_quit_app = True
