@@ -557,13 +557,13 @@ def test_migration_is_not_persisted_when_the_backup_fails(tmp_path, caplog):
 def test_same_version_field_migration_takes_its_own_backup(tmp_path):
     """A 2.2 beta wrote `taskbar_height` into a current-schema file. Rewriting it to drop that key is a write
     over the user's file like any migration, so it keeps a copy first - under `.fields`, so it can
-    never pose as the `.bak.v1.7` a future 1.8 build must take of the file as it is then."""
+    never pose as the `.bak.v1.8` a future 1.9 build must take of the file as it is then."""
     original = {"config_version": constants.config.defaults.CONFIG_SCHEMA_VERSION, "taskbar_height": 40, "font_size": 13,
                 "widget_display_mode": "future_mode"}
     path = _write_config_file(tmp_path, original)
     ConfigManager(path).load()
 
-    assert json.loads(path.with_name(f"{path.name}.bak.v1.7.fields").read_text(encoding="utf-8")) \
+    assert json.loads(path.with_name(f"{path.name}.bak.v1.8.fields").read_text(encoding="utf-8")) \
         == original
     assert not path.with_name(f"{path.name}.bak.v1.7").exists()
     assert "taskbar_height" not in json.loads(path.read_text(encoding="utf-8"))
@@ -577,7 +577,7 @@ def test_a_repeat_field_migration_snapshots_the_state_just_before_it(tmp_path):
     first = {"config_version": constants.config.defaults.CONFIG_SCHEMA_VERSION, "taskbar_height": 40, "font_size": 13}
     path = _write_config_file(tmp_path, first)
     ConfigManager(path).load()
-    pristine = path.with_name(f"{path.name}.bak.v1.7.fields")
+    pristine = path.with_name(f"{path.name}.bak.v1.8.fields")
     kept = constants.config.defaults.FIELD_MIGRATION_SNAPSHOTS_KEPT
 
     states = []
@@ -608,7 +608,7 @@ def test_a_clock_set_back_never_prunes_the_snapshot_just_taken(tmp_path):
     from datetime import datetime as real_datetime
     path = _write_config_file(tmp_path, {"config_version": constants.config.defaults.CONFIG_SCHEMA_VERSION, "taskbar_height": 40})
     ConfigManager(path).load()
-    pristine = path.with_name(f"{path.name}.bak.v1.7.fields")
+    pristine = path.with_name(f"{path.name}.bak.v1.8.fields")
     kept = constants.config.defaults.FIELD_MIGRATION_SNAPSHOTS_KEPT
 
     def migrate_at(when, height):
