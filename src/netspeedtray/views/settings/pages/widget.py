@@ -79,6 +79,16 @@ class WidgetPage(QWidget):
             layout.addWidget(SettingCard(getattr(self.i18n, f"ORDER_POSITION_{i+1}"), control=combo))
             self.pos_combos.append(combo)
 
+        # Where the upload/download readout sits over the network graph.
+        self.widget_speed_position = Win11ComboBox()
+        self.widget_speed_position.addItem(self.i18n.WIDGET_SPEED_POSITION_LEFT, userData="left")
+        self.widget_speed_position.addItem(self.i18n.WIDGET_SPEED_POSITION_RIGHT, userData="right")
+        self.widget_speed_position.setMinimumWidth(260)
+        self.widget_speed_position.currentIndexChanged.connect(self.on_change)
+        layout.addWidget(SettingCard(self.i18n.WIDGET_SPEED_POSITION_LABEL,
+                                     self.i18n.WIDGET_SPEED_POSITION_DESC,
+                                     control=self.widget_speed_position))
+
         # Optional minimum width for horizontal taskbars and free-floating widgets.
         # Zero keeps the existing content-based automatic sizing.
         self.widget_min_width = Win11Slider(value=0, page_step=50, editable=True, suffix=" px")
@@ -394,6 +404,11 @@ class WidgetPage(QWidget):
         idx = self.preferred_monitor_combo.findData(preferred_name)
         self.preferred_monitor_combo.setCurrentIndex(idx if idx >= 0 else 0)
 
+        speed_position = config.get(
+            "widget_speed_position", constants.config.defaults.DEFAULT_WIDGET_SPEED_POSITION)
+        speed_position_index = self.widget_speed_position.findData(speed_position)
+        self.widget_speed_position.setCurrentIndex(speed_position_index if speed_position_index >= 0 else 0)
+
         self.widget_min_width.setValue(config.get(
             "widget_min_width", constants.config.defaults.DEFAULT_WIDGET_MIN_WIDTH))
         self.show_on_all_taskbars.setChecked(
@@ -420,6 +435,7 @@ class WidgetPage(QWidget):
                                     else getattr(self, "_stack_loaded", False),
             "widget_display_order": order,
             "widget_min_width": self.widget_min_width.value(),
+            "widget_speed_position": self.widget_speed_position.currentData(),
             "preferred_monitor": self.preferred_monitor_combo.currentData(),
             "show_on_all_taskbars": self.show_on_all_taskbars.isChecked(),
             "free_move": self.free_move.isChecked(),

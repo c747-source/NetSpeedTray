@@ -771,7 +771,7 @@ def _draw_foreground(painter: QPainter, renderer: WidgetRenderer, width: int, he
                                      identity_text=metrics.identity_band,
                                      identity_color=metrics.identity_band_color,
                                      identity_solid=metrics.identity_band_solid,
-                                     identity_ssid=metrics.identity_ssid)
+                                     identity_ssid=metrics.identity_ssid, layout_mode=layout)
     elif mode == "cpu_only":
         _draw_hw(painter, renderer, width, height, config, metrics, layout, True, False)
     elif mode == "gpu_only":
@@ -1092,7 +1092,7 @@ def _draw_content(painter: QPainter, rect: QRect, renderer: WidgetRenderer, conf
     # computes its segment rects from font metrics during the draw, not before - so we run one draw onto a
     # throwaway surface (the mini-graph's point cache, keyed by data, is simply warmed by it).
     align_dx = 0
-    if (mode == "side_by_side" or config.widget_display_mode == "cycle") and layout_mode != "vertical" and width > 0:
+    if (mode == "side_by_side" or config.widget_display_mode == "cycle") and layout_mode != "vertical" and width > 0 and config.widget_speed_position == "right":
         stashed_graph_painter = getattr(renderer, "_graph_painter", None)
         renderer._graph_painter = None   # the probe measures text only: no graph into the live layer
         mp: Optional[QPainter] = None
