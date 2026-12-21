@@ -135,6 +135,45 @@ def _split_geometry(renderer: WidgetRenderer, config: RenderConfig, metrics: Wid
     return renderer.network_panel_width(up_bytes, dw_bytes, config) + reserve, reserve
 
 
+def _network_beside_geometry(renderer: WidgetRenderer, config: RenderConfig, metrics: WidgetMetrics,
+                             total_width: int, layout: str) -> Optional[Tuple[int, int, int, int]]:
+    """Return (readout_x, readout_width, graph_x, graph_width) for the separate horizontal layout.
+
+    The readout keeps its normal measured width. The remaining reserved width is the graph area, so
+    the minimum-widget-width setting naturally enlarges the graph instead of stretching the values.
+    Separate-direction graphs already have one readout per panel and keep their existing layout.
+    """
+    if (layout == "vertical" or config.widget_speed_layout != "beside" or not config.graph_enabled
+            or config.graph_split_directions or config.high_contrast):
+        return None
+    up_bytes, dw_bytes = metrics.net_bytes()
+    readout_width = (renderer.network_panel_width(up_bytes, dw_bytes, config)
+                     + renderer.identity_reserve(metrics.identity_band, metrics.identity_ssid))
+    gap = constants.renderer.GRAPH_BESIDE_GAP_PX
+    graph_width = int(total_width) - readout_width - gap
+    if graph_width < 1:
+        return None
+    if config.widget_speed_position == "right":
+        # The values are on the right; the graph occupies the left side.
+        return graph_width + gap, readout_width, 0, graph_width
+    # Automatic and Left both put the values on the left, matching the reference screenshot.
+    return 0, readout_width, readout_width + gap, graph_width
+
+
+def _draw_beside_separator(painter: QPainter, geometry: Tuple[int, int, int, int],
+                           height: int, config: RenderConfig) -> None:
+    """A low-contrast divider in the gap between the readout and its graph."""
+    readout_x, _readout_width, graph_x, _graph_width = geometry
+    gap = constants.renderer.GRAPH_BESIDE_GAP_PX
+    divider_x = graph_x - gap // 2 if readout_x == 0 else readout_x - gap // 2
+    pen = QColor(config.default_color)
+    pen.setAlpha(96)
+    painter.save()
+    painter.setPen(pen)
+    painter.drawLine(divider_x, max(2, height // 5), divider_x, max(2, height - height // 5))
+    painter.restore()
+
+
 def _split_rects(x: int, width: int, height: int, layout: str, panel_width: int,
                  badge_reserve: int) -> List[QRect]:
     """The two panels of the split view: stacked on a side (vertical) taskbar, side by side otherwise
@@ -160,13 +199,27 @@ def _resolve_mode(config: RenderConfig, cycle_mode: str) -> str:
 
 
 def _draw_graph(painter: QPainter, renderer: WidgetRenderer, width: int, height: int,
-                config: RenderConfig, metrics: WidgetMetrics, mode: str, layout: str) -> None:
+                config: RenderConfig, metrics: WidgetMetrics, mode: str, layout: str,
+                network_width: Optional[int] = None) -> None:
     """Mini-graph background layer (skipped in side_by_side - scoped per-segment there - and for the
     split network readout, whose panels each draw their own graph)."""
     if mode == "side_by_side":
         return
     if mode == "network_only" and split_active(config):
         return
+    if mode in ("network_only", *SPLIT_PHASES):
+        total_network_width = network_width if network_width is not None else width
+        geometry = _network_beside_geometry(renderer, config, metrics, total_network_width, layout)
+        if geometry is not None:
+            _readout_x, _readout_width, graph_x, graph_width = geometry
+            painter.save()
+            painter.translate(graph_x, 0)
+            renderer.draw_mini_graph(painter, graph_width, height, config, list(metrics.net_history), layout,
+                                     series=("upload" if mode == "network_upload"
+                                             else "download" if mode == "network_download" else None))
+            painter.restore()
+            _draw_beside_separator(painter, geometry, height, config)
+            return
     if mode in SPLIT_PHASES:
         renderer.draw_mini_graph(painter, width, height, config, list(metrics.net_history), layout,
                                  series="upload" if mode == "network_upload" else "download")
@@ -723,13 +776,24 @@ def _draw_side_by_side(painter: QPainter, renderer: WidgetRenderer, width: int, 
                                         identity_ssid=metrics.identity_ssid)
             split_width = 2 * panel_w - reserve + constants.renderer.GRAPH_SPLIT_GAP
         else:
+            network_geometry = (_network_beside_geometry(renderer, config, metrics, net_w, layout)
+                                if key == "network" else None)
             if key == "network" and config.graph_enabled:
                 painter.save()
-                painter.translate(current_x, 0)
-                renderer.draw_mini_graph(painter, net_w, height, config, list(metrics.net_history), layout)
+                if network_geometry is None:
+                    painter.translate(current_x, 0)
+                    renderer.draw_mini_graph(painter, net_w, height, config, list(metrics.net_history), layout)
+                else:
+                    _readout_x, _readout_width, graph_x, graph_width = network_geometry
+                    painter.translate(current_x + graph_x, 0)
+                    renderer.draw_mini_graph(painter, graph_width, height, config, list(metrics.net_history), layout)
                 painter.restore()
+                if network_geometry is not None:
+                    _draw_beside_separator(painter, network_geometry, height, config)
+            text_x = current_x + network_geometry[0] if network_geometry is not None else current_x
+            text_width = network_geometry[1] if network_geometry is not None else network_width
             _draw_segment(painter, renderer, key, width, height, config, metrics, layout,
-                          x_offset=current_x, slot_width=network_width)
+                          x_offset=text_x, slot_width=text_width)
 
         if key == "network":
             # Advance by the explicit network width if given (live widget), else by the
@@ -760,7 +824,12 @@ def _draw_foreground(painter: QPainter, renderer: WidgetRenderer, width: int, he
                                     identity_ssid=metrics.identity_ssid)
     elif mode == "network_only":
         up_bytes, dw_bytes = metrics.net_bytes()
+        total_network_width = network_width if network_width is not None else width
+        geometry = _network_beside_geometry(renderer, config, metrics, total_network_width, layout)
+        x_offset = geometry[0] if geometry is not None else 0
+        slot_width = geometry[1] if geometry is not None else None
         renderer.draw_network_speeds(painter, up_bytes, dw_bytes, width, height, config, layout,
+                                     x_offset=x_offset, slot_width=slot_width,
                                      identity_text=metrics.identity_band,
                                      identity_color=metrics.identity_band_color,
                                      identity_solid=metrics.identity_band_solid,
@@ -1078,7 +1147,7 @@ def _draw_content(painter: QPainter, rect: QRect, renderer: WidgetRenderer, conf
             return
 
     if config.graph_enabled:
-        _draw_graph(painter, renderer, width, height, config, metrics, mode, layout_mode)
+        _draw_graph(painter, renderer, width, height, config, metrics, mode, layout_mode, network_width)
 
     if font is not None:
         painter.setFont(font)
@@ -1092,7 +1161,10 @@ def _draw_content(painter: QPainter, rect: QRect, renderer: WidgetRenderer, conf
     # computes its segment rects from font metrics during the draw, not before - so we run one draw onto a
     # throwaway surface (the mini-graph's point cache, keyed by data, is simply warmed by it).
     align_dx = 0
-    if (mode == "side_by_side" or config.widget_display_mode == "cycle") and layout_mode != "vertical" and width > 0 and config.widget_speed_position != "left":
+    beside_network_phase = (config.widget_speed_layout == "beside"
+                            and mode in ("side_by_side", "network_only", *SPLIT_PHASES))
+    if (not beside_network_phase and (mode == "side_by_side" or config.widget_display_mode == "cycle")
+            and layout_mode != "vertical" and width > 0 and config.widget_speed_position != "left"):
         stashed_graph_painter = getattr(renderer, "_graph_painter", None)
         renderer._graph_painter = None   # the probe measures text only: no graph into the live layer
         mp: Optional[QPainter] = None
