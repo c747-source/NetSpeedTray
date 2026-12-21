@@ -115,7 +115,7 @@
     "SETTINGS_BACKUP_IMPORT_CONFIRM_TEXT": "Die Sicherung ersetzt die aktuellen App-Einstellungen. Vor dem Speichern kannst du den Import noch abbrechen. Die Nutzungsverlaufsdatenbank ist nicht Teil dieser Sicherung.",
     "SETTINGS_BACKUP_IMPORTED_TITLE": "Einstellungen geladen",
     "SETTINGS_BACKUP_IMPORTED_BODY": "{count} Einstellungen wurden in dieses Fenster geladen. Klicke auf Speichern, um sie dauerhaft zu übernehmen. Abbrechen stellt die Einstellungen vor dem Import wieder her.",
-    "SETTINGS_BACKUP_IMPORTED_NOTE": "{ignored} unbekannte Einträge wurden ignoriert und {adjusted} ungültige Werte auf die Standardwerte dieser Version gesetzt.",
+    "SETTINGS_BACKUP_IMPORTED_NOTE": "{ignored} unbekannte Einträge wurden ignoriert; {adjusted} Einstellungen wurden für diese Version migriert oder korrigiert.",
     "SETTINGS_BACKUP_ERROR_TITLE": "Einstellungen sichern",
     "SETTINGS_BACKUP_ERROR_BODY": "Die Sicherung konnte nicht gelesen, geprüft oder gespeichert werden. Prüfe, ob du eine NetSpeedTray-Einstellungssicherung dieser oder einer älteren Version ausgewählt hast.",
     "WIDGET_MIN_WIDTH_AUTO": "Automatisch",

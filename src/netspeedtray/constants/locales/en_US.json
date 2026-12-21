@@ -115,7 +115,7 @@
     "SETTINGS_BACKUP_IMPORT_CONFIRM_TEXT": "This backup will replace the app's current settings. You can still cancel the import before saving. The usage history database is not included in this backup.",
     "SETTINGS_BACKUP_IMPORTED_TITLE": "Settings loaded",
     "SETTINGS_BACKUP_IMPORTED_BODY": "Loaded {count} settings into this window. Click Save to apply them permanently; Cancel restores the settings you had before the import.",
-    "SETTINGS_BACKUP_IMPORTED_NOTE": "Ignored {ignored} unknown entries and adjusted {adjusted} invalid values to this version's defaults.",
+    "SETTINGS_BACKUP_IMPORTED_NOTE": "Ignored {ignored} unknown entries and migrated or corrected {adjusted} settings for this version.",
     "SETTINGS_BACKUP_ERROR_TITLE": "Settings backup",
     "SETTINGS_BACKUP_ERROR_BODY": "The backup could not be read, validated or saved. Check that you selected a NetSpeedTray settings backup made by this version or an older version.",
     "WIDGET_MIN_WIDTH_AUTO": "Automatic",

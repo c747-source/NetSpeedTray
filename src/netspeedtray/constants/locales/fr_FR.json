@@ -115,7 +115,7 @@
     "SETTINGS_BACKUP_IMPORT_CONFIRM_TEXT": "Cette sauvegarde remplacera les paramètres actuels de l’application. Vous pouvez encore annuler l’importation avant d’enregistrer. La base de données de l’historique d’utilisation n’est pas incluse.",
     "SETTINGS_BACKUP_IMPORTED_TITLE": "Paramètres chargés",
     "SETTINGS_BACKUP_IMPORTED_BODY": "{count} paramètres ont été chargés dans cette fenêtre. Cliquez sur Enregistrer pour les appliquer définitivement ; Annuler restaure les paramètres précédant l’importation.",
-    "SETTINGS_BACKUP_IMPORTED_NOTE": "{ignored} entrées inconnues ont été ignorées et {adjusted} valeurs non valides ont été remplacées par les valeurs par défaut de cette version.",
+    "SETTINGS_BACKUP_IMPORTED_NOTE": "{ignored} entrées inconnues ont été ignorées et {adjusted} paramètres ont été migrés ou corrigés pour cette version.",
     "SETTINGS_BACKUP_ERROR_TITLE": "Sauvegarde des paramètres",
     "SETTINGS_BACKUP_ERROR_BODY": "La sauvegarde n’a pas pu être lue, validée ou enregistrée. Vérifiez que vous avez sélectionné une sauvegarde de paramètres NetSpeedTray créée avec cette version ou une version antérieure.",
     "WIDGET_MIN_WIDTH_AUTO": "Automatique",

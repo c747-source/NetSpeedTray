@@ -115,7 +115,7 @@
     "SETTINGS_BACKUP_IMPORT_CONFIRM_TEXT": "La copia reemplazará los ajustes actuales de la aplicación. Todavía puedes cancelar la importación antes de guardar. La base de datos del historial de uso no está incluida.",
     "SETTINGS_BACKUP_IMPORTED_TITLE": "Ajustes cargados",
     "SETTINGS_BACKUP_IMPORTED_BODY": "Se han cargado {count} ajustes en esta ventana. Pulsa Guardar para aplicarlos de forma permanente; Cancelar restaura los ajustes anteriores a la importación.",
-    "SETTINGS_BACKUP_IMPORTED_NOTE": "Se ignoraron {ignored} entradas desconocidas y se ajustaron {adjusted} valores no válidos a los valores predeterminados de esta versión.",
+    "SETTINGS_BACKUP_IMPORTED_NOTE": "Se ignoraron {ignored} entradas desconocidas y se migraron o corrigieron {adjusted} ajustes para esta versión.",
     "SETTINGS_BACKUP_ERROR_TITLE": "Copia de seguridad de ajustes",
     "SETTINGS_BACKUP_ERROR_BODY": "No se pudo leer, validar o guardar la copia. Comprueba que has seleccionado una copia de ajustes de NetSpeedTray creada con esta versión o una anterior.",
     "WIDGET_MIN_WIDTH_AUTO": "Automático",

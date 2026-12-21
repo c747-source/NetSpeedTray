@@ -115,7 +115,7 @@
     "SETTINGS_BACKUP_IMPORT_CONFIRM_TEXT": "הגיבוי יחליף את הגדרות האפליקציה הנוכחיות. עדיין אפשר לבטל את הייבוא לפני השמירה. מסד הנתונים של היסטוריית השימוש אינו כלול בגיבוי הזה.",
     "SETTINGS_BACKUP_IMPORTED_TITLE": "ההגדרות נטענו",
     "SETTINGS_BACKUP_IMPORTED_BODY": "{count} הגדרות נטענו לחלון הזה. יש ללחוץ על שמירה כדי להחיל אותן לצמיתות; ביטול ישחזר את ההגדרות שהיו לפני הייבוא.",
-    "SETTINGS_BACKUP_IMPORTED_NOTE": "{ignored} ערכים לא מוכרים הוזנחו ו-{adjusted} ערכים לא תקינים הותאמו לברירות המחדל של גרסה זו.",
+    "SETTINGS_BACKUP_IMPORTED_NOTE": "{ignored} ערכים לא מוכרים הוזנחו; {adjusted} הגדרות הועברו או תוקנו בהתאם לגרסה זו.",
     "SETTINGS_BACKUP_ERROR_TITLE": "גיבוי הגדרות",
     "SETTINGS_BACKUP_ERROR_BODY": "לא ניתן לקרוא, לאמת או לשמור את הגיבוי. יש לוודא שנבחר קובץ גיבוי הגדרות של NetSpeedTray שנוצר בגרסה זו או בגרסה קודמת.",
     "WIDGET_MIN_WIDTH_AUTO": "אוטומטי",
