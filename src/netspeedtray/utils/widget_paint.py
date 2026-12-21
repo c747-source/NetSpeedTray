@@ -789,7 +789,10 @@ def _draw_side_by_side(painter: QPainter, renderer: WidgetRenderer, width: int, 
                     renderer.draw_mini_graph(painter, graph_width, height, config, list(metrics.net_history), layout)
                 painter.restore()
                 if network_geometry is not None:
+                    painter.save()
+                    painter.translate(current_x, 0)
                     _draw_beside_separator(painter, network_geometry, height, config)
+                    painter.restore()
             text_x = current_x + network_geometry[0] if network_geometry is not None else current_x
             text_width = network_geometry[1] if network_geometry is not None else network_width
             _draw_segment(painter, renderer, key, width, height, config, metrics, layout,
