@@ -100,6 +100,7 @@
     "WIDGET_MIN_WIDTH_DESC": "Minimalna szerokość w pikselach dla poziomych pasków zadań i swobodnie rozmieszczonych widżetów. 0 = szerokość automatyczna; pionowe paski zadań pozostają bez zmian.",
     "WIDGET_SPEED_POSITION_LABEL": "Położenie tekstu prędkości",
     "WIDGET_SPEED_POSITION_DESC": "Wybierz, czy wartości wysyłania i pobierania mają być po lewej czy prawej stronie. Wykres nadal wykorzystuje całą dostępną szerokość.",
+    "WIDGET_SPEED_POSITION_AUTO": "Automatycznie",
     "WIDGET_SPEED_POSITION_LEFT": "Lewo",
     "WIDGET_SPEED_POSITION_RIGHT": "Prawo",
     "WIDGET_MIN_WIDTH_AUTO": "Automatycznie",

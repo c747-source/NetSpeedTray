@@ -100,6 +100,7 @@
     "WIDGET_MIN_WIDTH_DESC": "Minimale breedte in pixels voor horizontale taakbalken en zwevende widgets. 0 = automatische breedte; verticale taakbalken blijven ongewijzigd.",
     "WIDGET_SPEED_POSITION_LABEL": "Positie van snelheidstekst",
     "WIDGET_SPEED_POSITION_DESC": "Kies of upload- en downloadwaarden links of rechts worden weergegeven. De grafiek blijft de volledige beschikbare breedte gebruiken.",
+    "WIDGET_SPEED_POSITION_AUTO": "Automatisch",
     "WIDGET_SPEED_POSITION_LEFT": "Links",
     "WIDGET_SPEED_POSITION_RIGHT": "Rechts",
     "WIDGET_MIN_WIDTH_AUTO": "Automatisch",

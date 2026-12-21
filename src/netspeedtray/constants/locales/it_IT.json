@@ -100,6 +100,7 @@
     "WIDGET_MIN_WIDTH_DESC": "Larghezza minima in pixel per le barre delle applicazioni orizzontali e i widget mobili. 0 = larghezza automatica; le barre laterali restano invariate.",
     "WIDGET_SPEED_POSITION_LABEL": "Posizione del testo della velocità",
     "WIDGET_SPEED_POSITION_DESC": "Scegli se i valori di upload e download appaiono a sinistra o a destra. Il grafico continua a usare tutta la larghezza disponibile.",
+    "WIDGET_SPEED_POSITION_AUTO": "Automatico",
     "WIDGET_SPEED_POSITION_LEFT": "Sinistra",
     "WIDGET_SPEED_POSITION_RIGHT": "Destra",
     "WIDGET_MIN_WIDTH_AUTO": "Automatica",
