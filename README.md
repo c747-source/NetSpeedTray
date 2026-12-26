@@ -477,7 +477,7 @@ Output lands in `dist/`. *(On a Python newer than 3.13? If a stable wheel isn't 
 
 ## Release signing
 
-This fork does not reuse the upstream project's signing credentials or release configuration. Its release workflow uses a separate SignPath project for this repository. Public releases must not be published until that independent signing setup is complete.
+This fork does not reuse the upstream project's signing credentials or release configuration. Its release workflow uses a separate SignPath project for this repository. Public releases must not be published until that independent signing setup is complete. See [FORK_RELEASE_SETUP.md](FORK_RELEASE_SETUP.md) for the required SignPath and WinGet setup.
 
 ## Thanks
 

@@ -233,4 +233,4 @@ Every locale is kept in the **exact same key order as `en_US.json`** - so the sa
 
 - **Side-by-side:** open your `xx_XX.json` next to `en_US.json`; matching lines are matching keys.
 - **What changed since the last release:** `git diff v2.2.0 -- src/netspeedtray/constants/locales/en_US.json` shows every English string added or reworded (a reworded source means your existing translation is now stale - worth a re-check).
-- The maintainer also posts a digest of new/changed strings to the current translation thread ([#364](https://github.com/erez-c137/NetSpeedTray/issues/364)) when a batch lands, so you can reply there or open a PR - whichever is easier.
+- The original upstream maintainer posted a digest of new/changed strings to the upstream translation thread ([#364](https://github.com/erez-c137/NetSpeedTray/issues/364)). This is historical context; propose new translation changes for this fork in a pull request to `c747-source/NetSpeedTray`.
