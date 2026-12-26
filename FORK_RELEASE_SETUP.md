@@ -16,38 +16,37 @@ integration is intentionally not part of this fork.
 ## Required independent code-signing setup
 
 The release workflow deliberately does **not** use the upstream project's SignPath project or
-credentials. Before publishing a production release:
+credentials. It expects this fork's own SignPath project and these names:
 
-1. Configure your own SignPath project for this fork. The workflow expects project slug
-   `netspeedtray-fork`.
-2. Create artifact configurations named `netspeedtray-fork-portable` and
-   `netspeedtray-fork-installer`.
-3. Create or select a signing policy named `release-signing`.
-4. Add these repository **Actions secrets** to `c747-source/NetSpeedTray`:
-   - `SIGNPATH_API_TOKEN`
-   - `SIGNPATH_ORGANIZATION_ID`
-5. Ensure the signing workflow is configured for this repository and its release builds, then run a
-   signed test release and confirm that the updater accepts both the installer and portable package.
+- Project slug: `netspeedtray-fork`
+- Portable artifact configuration: `netspeedtray-fork-portable`
+- Installer artifact configuration: `netspeedtray-fork-installer`
+- Signing policy: `release-signing`
+- Repository Actions secrets: `SIGNPATH_API_TOKEN` and `SIGNPATH_ORGANIZATION_ID`
 
-Before requesting a free SignPath Foundation certificate, prepare for its additional fork rules:
+Before applying for a free SignPath Foundation certificate, check the current
+[SignPath Foundation OSS terms](https://signpath.org/terms). In particular, a fork must:
 
-- The fork must be visibly based on the upstream GitHub repository; upstream must publish signed builds, and the branch being signed must be based on an upstream branch that is normally signed.
-- The fork team must maintain all source files and build scripts it signs, actively maintain the project, and review changes to inherited upstream code.
-- The project must already have been released in the form intended for signing. The first public fork build may therefore need to be a clearly labeled unsigned preview; the current in-app updater will correctly refuse it.
-- Enable multi-factor authentication for both GitHub and SignPath, and define the Authors, Reviewers and Approvers roles. Every release signing request requires manual approval.
-- The project home/release pages must contain a **Code signing policy** with SignPath's required attribution, the team roles and members, and the applicable privacy policy.
+- Be visibly based on the upstream GitHub repository; upstream must publish signed builds, and the
+  release branch being signed must be based on an upstream branch that is normally signed.
+- Be actively maintained by the fork team, which must maintain the source files and build scripts
+  being signed and review changes inherited from upstream.
+- Already have been released in the form intended for signing. Ask SignPath whether the upstream
+  release history is sufficient for this fork before deciding whether a separate unsigned preview is
+  necessary. An unsigned preview is manual-download only: the existing in-app updater will correctly
+  refuse it.
+- Use multi-factor authentication for both GitHub and SignPath, and define the Authors, Reviewers and
+  Approvers roles. Every release signing request requires manual approval.
+- Publish a **Code signing policy** on the project home/release pages with SignPath's required
+  attribution, the team roles and members, and the applicable privacy policy.
 
- Do not remove or bypass those checks to make an unsigned package install. SignPath Foundation
-has eligibility requirements for forks, including visible fork provenance, upstream signed releases
-and review/maintenance obligations; approval is not guaranteed. See the
-[SignPath Foundation OSS terms](https://github.com/SignPath/fdn-website/blob/main/docs/terms.md) and
-[SignPath project setup guide](https://docs.signpath.io/projects).
+Do not remove or bypass the existing Authenticode, publisher-pin, bundle-manifest or SHA-256 checks to
+make an unsigned package install. Approval by SignPath is not guaranteed. The current workflow checks
+for this fork's own secrets before starting and never falls back to the upstream project's credentials.
+See the [SignPath project setup guide](https://docs.signpath.io/projects).
 
-SignPath Foundation requires the project to have already been released in the form that will be
-signed, so the first public fork build may need to be an explicitly labeled unsigned preview with
-manual download only. The existing in-app updater will correctly refuse that unsigned build. Do not
-announce it as a production release; only a later build with the fork's own approved signing setup
-and passing verification can become the normal update channel.
+Until this fork's own signing configuration is approved, configured and tested, the release workflow
+must not be used to publish a production installer or portable package.
 
 ## WinGet
 
