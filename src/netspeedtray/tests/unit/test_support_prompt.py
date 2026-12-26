@@ -396,6 +396,20 @@ def test_store_review_action_is_disabled_for_this_fork(world):
     ui.open_store_review(world.opener)
     assert world.opened == []
 
+def test_support_dialog_only_offers_a_star_for_this_fork(qtbot, monkeypatch):
+    from PyQt6.QtWidgets import QPushButton
+    from netspeedtray.views import support_dialog as support_ui
+    opened = []
+    monkeypatch.setattr(support_ui, "open_external", opened.append)
+    dlg = support_ui.SupportDialog(I18nStrings("en_US"))
+    qtbot.addWidget(dlg)
+    buttons = dlg.findChildren(QPushButton)
+    labels = [button.text().strip() for button in buttons]
+    assert labels == ["Star it on GitHub", "Close"]
+    buttons[0].click()
+    assert opened == ["https://github.com/c747-source/NetSpeedTray"]
+
+
 
 def test_links_go_through_the_apps_url_opener(qtbot, world):
     w = _main(_cfg(first_seen_at=_ago(30)))

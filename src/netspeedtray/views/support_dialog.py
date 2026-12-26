@@ -17,10 +17,7 @@ from netspeedtray.utils import styles as su
 from netspeedtray.utils.dwm import apply_win11_chrome
 from netspeedtray.utils.helpers import open_external
 
-_SPONSORS_URL = "https://github.com/sponsors/erez-c137"
-_KOFI_URL = "https://ko-fi.com/erezc137"
-_BMC_URL = "https://buymeacoffee.com/erez.c137"
-_STAR_URL = "https://github.com/erez-c137/NetSpeedTray"
+_STAR_URL = "https://github.com/c747-source/NetSpeedTray"
 
 
 class SupportDialog(QDialog):
@@ -62,10 +59,7 @@ class SupportDialog(QDialog):
         body.setStyleSheet(f"color: {c['text_secondary']}; background: transparent;")
         root.addWidget(body)
 
-        # Option rows - heart = recurring sponsorship (accented), coffee = one-off tips, star = free.
-        root.addWidget(self._option(i18n.SUPPORT_GITHUB_SPONSORS, 0xEB51, _SPONSORS_URL, accent=True))
-        root.addWidget(self._option(i18n.SUPPORT_KOFI, 0xEC32, _KOFI_URL))
-        root.addWidget(self._option(i18n.SUPPORT_BMC, 0xEC32, _BMC_URL))
+        # This fork has no funding channels configured. Keep only the free GitHub star action.
         root.addWidget(self._option(i18n.SUPPORT_STAR_GITHUB, 0xE735, _STAR_URL))
 
         # Footer - Close
