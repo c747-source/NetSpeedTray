@@ -1,5 +1,7 @@
 # Changelog
 
+> This changelog is inherited from the upstream NetSpeedTray project. Historical issue, pull-request and discussion links intentionally point to the original repository; they document upstream history, not issues in this fork. Downloads for this fork will be published at https://github.com/c747-source/NetSpeedTray/releases.
+
 What changed in each release of NetSpeedTray, newest first.
 
 Versions follow [semantic versioning](https://semver.org): a **patch** release
@@ -8,7 +10,7 @@ release (2.**1**.0) adds features; a **major** one (**2**.0.0) changes how the a
 works. Every entry links the issue or PR behind it, so you can read the full story
 or the code.
 
-Downloads and signed installers: [Releases](https://github.com/erez-c137/NetSpeedTray/releases).
+Downloads for this fork: [c747-source/NetSpeedTray Releases](https://github.com/c747-source/NetSpeedTray/releases). Historical release references below remain upstream links.
 
 <!--
 =============================================================================

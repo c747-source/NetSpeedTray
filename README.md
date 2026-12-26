@@ -2,14 +2,16 @@
 
 # NetSpeedTray
 
-![GitHub release](https://img.shields.io/github/v/release/erez-c137/NetSpeedTray?style=flat-square) ![Downloads](https://img.shields.io/github/downloads/erez-c137/NetSpeedTray/total?style=flat-square) ![License](https://img.shields.io/github/license/erez-c137/NetSpeedTray?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=flat-square&logo=windows&logoColor=white) [![winget](https://img.shields.io/badge/winget-install-blue?style=flat-square&logo=windows&logoColor=white)](#with-winget) [![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-get-0078D6?style=flat-square&logo=windows&logoColor=white)](https://apps.microsoft.com/detail/XP9MHWQZJPLQM8)
+![GitHub release](https://img.shields.io/github/v/release/c747-source/NetSpeedTray?style=flat-square) ![Downloads](https://img.shields.io/github/downloads/c747-source/NetSpeedTray/total?style=flat-square) ![License](https://img.shields.io/github/license/c747-source/NetSpeedTray?style=flat-square) ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=flat-square&logo=windows&logoColor=white)
 
 <img src="screenshots/widget_hero_2.2.gif" alt="NetSpeedTray widget on the Windows taskbar, next to the clock - live upload and download speeds, the mini graph in Trend and Detailed styles, CPU and GPU stats, everything at once, split graphs, a light taskbar, and the compact layout on a side taskbar" width="626" />
 
 **Live network speeds, CPU/GPU stats, temperatures, and power draw - right on your Windows taskbar.**
 The feature Windows forgot.
 
-Free & open source (GPLv3) · Signed installer · No ads, no telemetry · 17 languages
+> **Fork notice:** This is an independently maintained community fork of [the original NetSpeedTray project by Erez C137](https://github.com/erez-c137/NetSpeedTray). Upstream source history and contributor credits are retained; this fork's releases, update checks and package identity belong to `c747-source/NetSpeedTray`.
+
+GPLv3 · Community fork · No ads, no telemetry · 17 languages
 
 [**Install**](#install) · [**Quick Start**](#quick-start) · [**Features**](#what-you-get) · [**The Monitor**](#the-monitor) · [**Hardware & temperatures**](#temperatures) · [**FAQ**](#faq) · [**Contribute**](#contributing) · [**Support 💛**](#support)
 
@@ -19,21 +21,21 @@ Free & open source (GPLv3) · Signed installer · No ads, no telemetry · 17 lan
 
 ## Install
 
-**Easiest:** get it from the [**Microsoft Store**](https://apps.microsoft.com/detail/XP9MHWQZJPLQM8) - one click, the same free, signed app. (Store apps with similar names aren't this project.)
+**GitHub Releases:** This fork's installer and portable packages will be published on [our Releases page](https://github.com/c747-source/NetSpeedTray/releases). The first public fork release has not been published yet; do not use the upstream project's release links for this fork.
 
-<a id="with-winget"></a>**With WinGet:**
+**WinGet:** planned after the first package manifest has been accepted by the WinGet community repository. Once it is available, install with:
 
 ```powershell
-winget install --id erez-c137.NetSpeedTray
+winget install --id c747-source.NetSpeedTray
 ```
 
-**Or download it** from [Releases](https://github.com/erez-c137/NetSpeedTray/releases/latest): **Setup.exe** installs it for you; **Portable.zip** runs from any folder and updates itself in place. Both are signed by the SignPath Foundation, so Windows shows a verified publisher instead of an "unknown publisher" warning. WinGet and the Store install the same signed Setup.
+The in-app updater is configured to check this fork only. Independent signing and release automation must be configured before public update packages are ready.
 
 **Requirements:** Windows 11 or 10 (64-bit) - Windows 11 is the main target, Windows 10 is best-effort, and Windows 7 and 8 aren't supported. The widget needs no admin rights. CPU/GPU **temperatures** on some hardware need an optional helper - [see below](#temperatures).
 
 **Deploying to several PCs?** Silent install, per-machine and per-user details, the update policy and every network connection the app makes are in [DEPLOYING.md](DEPLOYING.md).
 
-> 🎉 **New in 2.2.2:** simpler speed units, **Check connection** in the right-click menu, and an optional **Lock position**. [Release notes →](https://github.com/erez-c137/NetSpeedTray/releases/latest)
+> 🎉 **Inherited from upstream 2.2.2:** simpler speed units, **Check connection** in the right-click menu, and an optional **Lock position**. [Fork releases →](https://github.com/c747-source/NetSpeedTray/releases)
 
 ---
 
@@ -49,11 +51,7 @@ winget install --id erez-c137.NetSpeedTray
 
 ## Why NetSpeedTray?
 
-Windows has shown network usage in Task Manager since forever - but you have to *open Task Manager to see it*, and it's gone the moment you click away. There was nothing on the taskbar I could just glance at to see how my internet was doing. That's the gap I wanted to fill on my own machine, and I couldn't find a widget I trusted to do it cleanly.
-
-So I built NetSpeedTray: live up/down speeds, CPU and GPU utilization, temperatures, and power draw - all sitting in your taskbar where you can glance at them without breaking your flow. No browser tab open, no telemetry, no ads, no tracking. Built with Python and PyQt6, and signed by the [SignPath Foundation](https://signpath.org/) so it installs cleanly.
-
----
+This fork builds on **NetSpeedTray**, originally created by Erez C137. The upstream project brought live network speeds, CPU and GPU utilization, temperatures, and power draw to the Windows taskbar. This repository preserves that foundation and continues development independently, with its own releases, update channel and package identity.
 
 ## What You Get
 
@@ -73,7 +71,7 @@ So I built NetSpeedTray: live up/down speeds, CPU and GPU utilization, temperatu
 
 🎨 **Make it yours.** Layout modes, fonts, decimals, arrow styles, color thresholds, a mini graph (Trend or Detailed, your colors, or split upload/download), one color scheme that switches with Windows' light/dark mode, and a live preview in Settings that shows the exact effect before you commit.
 
-🔒 **Trustworthy by design.** Open source under GPLv3. Signed installer, no ads or telemetry, logs scrubbed of paths, IPs, MACs, hostnames and adapter names, and an in-app updater that *verifies the signature* and the release's checksums before running anything. **What it connects to:** GitHub about once a day to check for updates (you can turn it off), your own router for the latency check, a public host only if you turn that on, and LibreHardwareMonitor on `127.0.0.1` if you run it - that's all ([full list](DEPLOYING.md#network-activity)). And it stays free: GPLv3 means that even if I lose interest or get hit by a bus, the code can't be bought, closed, or paywalled out from under you - anyone can fork it.
+🔒 **Trustworthy by design.** Open source under GPLv3, no ads or telemetry, and logs scrubbed of paths, IPs, MACs, hostnames and adapter names. The in-app updater checks this fork's GitHub Releases and retains fail-closed signature and checksum verification; it will not silently fall back to the original project's releases. **What it connects to:** this fork's GitHub repository for update checks, your own router for the latency check, a public host only if you turn that on, and LibreHardwareMonitor on `127.0.0.1` if you run it - that's all ([full list](DEPLOYING.md#network-activity)).
 
 <details>
   <summary>&nbsp;&nbsp;<b>➕ Choose what it shows</b> - just speeds, a mini graph, CPU/GPU/RAM, temps &amp; power</summary>
@@ -188,7 +186,7 @@ Double-click the widget (or pick **Show Monitor** from the right-click menu) for
 
 > ⚠️ NetSpeedTray only ever asks `127.0.0.1`, but LHM up to v0.9.6 listens on every interface - **don't open its port in your firewall**, and pick 127.0.0.1 once a newer LHM offers it.
 
-**Two or more GPUs?** Pick the one the widget shows in **Settings → Hardware** (Automatic follows the busiest); its temperature and power then come only from a sensor of that GPU's maker, and the hover card lists every GPU ([#236](https://github.com/erez-c137/NetSpeedTray/issues/236)).
+**Two or more GPUs?** Pick the one the widget shows in **Settings → Hardware** (Automatic follows the busiest); its temperature and power then come only from a sensor of that GPU's maker, and the hover card lists every GPU ([upstream issue #236](https://github.com/erez-c137/NetSpeedTray/issues/236)).
 
 On a hybrid (Optimus) laptop, the NVIDIA GPU's temperature and power show while it's awake - NetSpeedTray lets it sleep rather than wake it to read them.
 
@@ -232,7 +230,7 @@ If you dragged it somewhere odd, right-click it and pick **Reset position** (it 
 <details>
 <summary><b>How do I update?</b></summary>
 
-The app checks for a new release about once a day - at startup, while it runs, and after your PC wakes - and shows a small notice by the widget when there is one; **Check for updates** in the right-click menu checks right away (if you've hidden it, turn it back on in **Settings → General**). Every download is verified before anything runs, and the portable build updates itself in place. With WinGet you can also run `winget upgrade erez-c137.NetSpeedTray`. Betas are never offered - trying one is always a manual download. To turn update checks off across many PCs, see [DEPLOYING.md](DEPLOYING.md).
+The app checks this fork's GitHub Releases about once a day - at startup, while it runs, and after your PC wakes - and shows a small notice by the widget when there is one; **Check for updates** in the right-click menu checks right away. Downloads retain the existing fail-closed signature and checksum checks, and the portable build updates itself in place. Once the WinGet package has been accepted, you can also run `winget upgrade c747-source.NetSpeedTray`. Beta releases are never offered automatically unless **Get beta versions** is enabled. To turn update checks off across many PCs, see [DEPLOYING.md](DEPLOYING.md).
 
 </details>
 
@@ -282,7 +280,7 @@ No. 2.1.x over-counted quiet minutes; 2.2 stores the exact bytes measured, and m
 <details>
 <summary><b>SmartScreen or Smart App Control blocks it - is that a problem?</b></summary>
 
-You probably grabbed an unsigned dev build. The official releases ([Setup.exe / Portable.zip](https://github.com/erez-c137/NetSpeedTray/releases/latest)) are signed by the SignPath Foundation and shouldn't trip SmartScreen, and the installed app itself is signed too, so a clean install runs with Smart App Control on.
+You probably grabbed an unsigned development build. Fork release packages will be published on [this repository's Releases page](https://github.com/c747-source/NetSpeedTray/releases) after the independent signing setup is complete. Until then, do not treat local CI artifacts as production installers.
 
 </details>
 
@@ -400,45 +398,15 @@ See the [Privacy Policy](privacy.md).
 ---
 
 <a id="support"></a>
-## 💛 Support NetSpeedTray
+## About this fork
 
-NetSpeedTray is **free, open source, and always will be** - no ads, no telemetry, no "Pro" tier, no upsells, and no plans to ever monetize it. It's built and maintained by one person, in spare time, because I wanted it on my own taskbar and figured others might too.
-
-I'm not doing this for the money - but I'd be lying if I said a little support doesn't help. If NetSpeedTray has earned a permanent spot on your taskbar, a one-time tip (or a few dollars a month) goes directly to the time it takes to fix bugs, ship features, and answer issues. When it's one person doing all of it, even the price of a coffee genuinely makes a difference.
-
-<p align="center">
-  <a href="https://github.com/sponsors/erez-c137">
-    <img src="https://img.shields.io/badge/GitHub%20Sponsors-Support%20Me-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub Sponsors">
-  </a>
-   
-  <a href="https://ko-fi.com/erezc137">
-    <img src="https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-29ABE0?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Tip on Ko-fi">
-  </a>
-   
-  <a href="https://buymeacoffee.com/erez.c137">
-    <img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20Me-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee">
-  </a>
-</p>
-
-**No pressure, ever** - the app is never paywalled and never will be. If money isn't an option, a few free things help just as much:
-
-- ⭐ **Star the repo** - one click, and it genuinely helps others find the project.
-- 🐛 🌍 💬 **Report a bug, polish a translation, or join the Discussions** - see [Contributing](#contributing).
-
----
+NetSpeedTray was originally created by [Erez C137](https://github.com/erez-c137/NetSpeedTray). This repository is a separate community fork maintained under [c747-source/NetSpeedTray](https://github.com/c747-source/NetSpeedTray). Original copyright notices, GPLv3 terms and historical contributor references are retained.
 
 ## Contributing
 
-Issues and pull requests welcome. Where to go:
+Pull requests are welcome. This fork currently has GitHub Issues and Discussions disabled, so the most useful way to propose a change is to open a pull request against this repository. Historical issue and pull-request links in the changelog are retained as upstream attribution.
 
-- **Something's broken:** the [bug report template](https://github.com/erez-c137/NetSpeedTray/issues/new?template=bug_report.yml), with a support bundle attached (the **Export support bundle** button at the bottom of Settings).
-- **A question, or "how do I...?":** [Q&A in Discussions](https://github.com/erez-c137/NetSpeedTray/discussions/categories/q-a).
-- **An idea you'd like to talk through,** or to see whether others want it too: [Ideas in Discussions](https://github.com/erez-c137/NetSpeedTray/discussions/categories/ideas). A concrete, well-defined request can go straight to the [feature request template](https://github.com/erez-c137/NetSpeedTray/issues/new?template=feature_request.yml).
-- **A translation fix:** the [translation thread](https://github.com/erez-c137/NetSpeedTray/issues/364) or a pull request - see [TRANSLATORS.md](TRANSLATORS.md).
-
-Even small things - a typo, a clearer error message, a translation polish - are very welcome.
-
----
+See [TRANSLATORS.md](TRANSLATORS.md) for translation work. Even small fixes - a typo, a clearer error message or a translation polish - are welcome.
 
 ## Translators
 
@@ -480,7 +448,7 @@ See [TRANSLATORS.md](TRANSLATORS.md) for how translation works and how to contri
 
 ```bash
 # 1. Clone
-git clone https://github.com/erez-c137/NetSpeedTray.git
+git clone https://github.com/c747-source/NetSpeedTray.git
 cd NetSpeedTray
 
 # 2. Virtual environment (PowerShell)
@@ -507,23 +475,9 @@ Output lands in `dist/`. *(On a Python newer than 3.13? If a stable wheel isn't 
 
 ---
 
-## Sponsors
+## Release signing
 
-Free Windows code signing for open source by [**SignPath.io**](https://signpath.io/), certificate by the [**SignPath Foundation**](https://signpath.org/).
-
-<p align="center">
-  <a href="https://signpath.io/">
-    <img src="https://img.shields.io/badge/Code%20Signing-SignPath.io-4D4DFF?style=for-the-badge&logo=letsencrypt&logoColor=white" alt="Code signing by SignPath.io" />
-  </a>
-   
-  <a href="https://signpath.org/">
-    <img src="https://img.shields.io/badge/Certificate-SignPath%20Foundation-009688?style=for-the-badge&logo=shield&logoColor=white" alt="Certificate by SignPath Foundation" />
-  </a>
-</p>
-
-Every release you download from this repo is signed - the installer, the portable exe and the installed app - with a verifiable chain showing it hasn't been tampered with since it left CI. SignPath donates this to qualifying open-source projects, and NetSpeedTray couldn't ship signed builds without them.
-
----
+This fork does not reuse the upstream project's signing credentials or release configuration. Its release workflow uses a separate SignPath project for this repository. Public releases must not be published until that independent signing setup is complete.
 
 ## Thanks
 

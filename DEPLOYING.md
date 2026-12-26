@@ -9,10 +9,10 @@ For admins and power users installing NetSpeedTray on more than one PC. Everyday
 |---|---|
 | `NetSpeedTray-<version>-x64-Setup.exe` | Inno Setup installer. **Per-machine**: installs to `C:\Program Files\NetSpeedTray` by default and needs admin. 64-bit Windows only; on Windows 11 on ARM it installs the x64 build, which runs under Windows' x64 emulation. |
 | `NetSpeedTray-Portable-<version>.zip` | The same app, no installer, no admin. Updates itself in its folder when it can; otherwise it saves the new version to Downloads for you to copy over. |
-| WinGet `erez-c137.NetSpeedTray` | Installs the Setup.exe above, so it asks for admin too. |
-| Microsoft Store `XP9MHWQZJPLQM8` | A Win32 listing that runs the same Setup.exe silently. |
+| WinGet `c747-source.NetSpeedTray` | Installs the Setup.exe above, so it asks for admin too. Available after the first fork manifest is accepted. |
 
-There is no per-user install, MSI or MSIX. Each release also has a `checksums.txt` with SHA-256 hashes.
+
+This fork is not distributed through the Microsoft Store. There is no per-user install, MSI or MSIX. Each signed release also has a `checksums.txt` with SHA-256 hashes.
 
 **Per-machine binaries, per-user data.** The program files are shared; each Windows user gets their own
 settings, history and startup entry (see [Where things live](#where-things-live)), and runs their own
@@ -25,8 +25,7 @@ run their own.
 NetSpeedTray-<version>-x64-Setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 ```
 
-These are the switches the in-app updater and the Microsoft Store submission use. The in-app updater
-also adds `/LOG="<file>"`. Other standard Inno Setup switches (for example `/DIR=`) work too; see
+These are the switches the in-app updater uses. It also adds `/LOG="<file>"`. Other standard Inno Setup switches (for example `/DIR=`) work too; see
 [Inno Setup's command-line reference](https://jrsoftware.org/ishelp/index.php?topic=setupcmdline).
 
 - **Upgrades install into the existing folder**, wherever it is. If that folder was on a local drive that
@@ -188,22 +187,15 @@ notice, and comes back after. One one-time moment per session: a session that al
 support card or the temperature setup (below) leaves the tip / "what's new" for the next launch. Nothing is sent anywhere; the release page opens only if the user clicks. The
 state is two settings in `NetSpeedTray_Config.json`: `first_run_tip_shown` and `last_seen_version`.
 
-**The one-time "rate / star / support" card (2.2.2):** about a month (30 days) after a user first runs
+**The one-time "star / support" card (2.2.2):** about a month (30 days) after a user first runs
 2.2.2 or newer - counted from that run, never from older history - the next time they open the Monitor,
-one inline card at the top of the Monitor says once: "A month with NetSpeedTray - It's free and always
-will be. If it's earned its spot on your taskbar, a star helps others find it." with **Star on
-GitHub**, a **Support the project** link (the app's Support dialog) and a close button. A Microsoft
-Store install also gets **Rate it in the Store** (the Store only accepts ratings from people who have
-the app in their Store library; Setup records a Store install when the Store runs it with `/STORE`, as
-`InstalledFrom` = `Store` under `HKLM\SOFTWARE\NetSpeedTray` - active once the Store submission passes
-that switch). It never appears at launch (not in the app's first 2 minutes, nor in the 2 minutes after
-sign-in), over a fullscreen app, with a modal dialog or Settings open, while another NetSpeedTray
-card or the running panel is showing (not a panel that is closing because its Monitor row was used),
-or in a session that showed - or still owes - the first-run tip, "what's new" or the temperature setup. Any action - or about 4.5 seconds on screen while the Monitor is the active window -
-ends it for good; nothing in the app changes whichever was chosen, nothing is recorded about the
-choice, and nothing is sent anywhere (a link opens only on a click). The state is `first_seen_at`
-(UTC) and `support_prompt_shown` in the config; Settings > Reset all keeps both. A PC clock set before
-November 2026 never starts or advances the wait. The same `DisableTips` policy below turns it off.
+one inline card at the top of the Monitor appears once with **Star on GitHub**, a **Support the project**
+link and a close button. The fork has no Microsoft Store listing and deliberately ignores the inherited
+Store-install marker, so it never offers a rating link to the upstream Store listing. It never appears at
+launch, over a fullscreen app or with a modal dialog. Any action - or about 4.5 seconds on screen while
+the Monitor is the active window - ends it for good; nothing about the choice is recorded or sent. The
+state is `first_seen_at` (UTC) and `support_prompt_shown` in the config. The same `DisableTips` policy
+below turns it off.
 
 **Two unprompted suggestions (2.2.2):** the Monitor offers the internet check beside a "Router" health
 line ("Also check your internet", a small confirm that says what leaves the PC; the Check connection
@@ -316,18 +308,15 @@ New-NetFirewallRule -DisplayName "Block LibreHardwareMonitor web server (inbound
 
 ## Signing
 
-Setup.exe, the portable build's `NetSpeedTray.exe` and the installed `NetSpeedTray.exe` are signed by the
-SignPath Foundation. `unins000.exe` (Inno Setup's uninstaller) and the bundled third-party files in
-`_internal\` are not signed by SignPath; the third-party files keep their own publishers' signatures where
-they have one. Since 2.2.1 the signed `NetSpeedTray.exe` carries a SHA-256 of every bundled file (an
-`RT_RCDATA` resource named `NST_MANIFEST`, covered by its signature), which the portable updater
-checks. Smart App Control: a clean install runs; upgrades are still being confirmed in
-[issue #333](https://github.com/erez-c137/NetSpeedTray/issues/333).
+This fork does not reuse the upstream project's signing account or credentials. The release workflow is
+prepared for a separate SignPath project named `netspeedtray-fork`, with its own portable and installer
+artifact configurations. The updater continues to fail closed: it checks Authenticode, the pinned
+SignPath Foundation publisher and the release's SHA-256 checksums. Do not publish production releases
+until the fork's own SignPath project and GitHub Actions secrets are configured and a signed build has
+passed verification. See [FORK_RELEASE_SETUP.md](FORK_RELEASE_SETUP.md) for the one-time setup.
 
-**Manifest format contract.** The manifest is format v1 (`{"v": 1, ...}`), and every shipped updater
-since 2.2.1 accepts only v1 and refuses an exe without it. Every future build must therefore keep
-embedding a v1-readable `NST_MANIFEST`; a new format goes in a second resource beside it (e.g.
-`NST_MANIFEST_V2`), never in place of it. A build-config test pins the embed step to v1.
+The portable executable embeds the bundle manifest; every file it installs is checked against the
+manifest signed into that executable. Keep the existing manifest format contract below unchanged.
 
 ## Rollback
 

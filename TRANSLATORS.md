@@ -1,5 +1,7 @@
 # Translators
 
+> Contributor and pull-request links in this file are historical credits from the upstream NetSpeedTray project and intentionally remain linked to that original repository. New contributions to this fork should be proposed against c747-source/NetSpeedTray.
+
 NetSpeedTray's UI is available in 17 languages - including Hebrew, its first right-to-left locale - thanks to the community contributors below. Each name represents real time and care invested in making the app feel native to its users - thank you.
 
 If you'd like to contribute a translation or improve an existing one, see the locale files in [`src/netspeedtray/constants/locales/`](src/netspeedtray/constants/locales/) and open a pull request. The `en_US.json` file is the source of truth - all other locales must keep key parity with it (enforced by [`test_locales_parity.py`](src/netspeedtray/tests/unit/test_locales_parity.py)).
