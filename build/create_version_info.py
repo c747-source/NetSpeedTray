@@ -157,7 +157,7 @@ VSVersionInfo(
             StringStruct('FileDescription', 'NetSpeedTray'),
             StringStruct('FileVersion', '{version_str}'),
             StringStruct('InternalName', 'NetSpeedTray'),
-            StringStruct('LegalCopyright', 'Copyright of original NetSpeedTray holders retained; fork modifications by c747-source'),
+            StringStruct('LegalCopyright', 'Copyright (c) - Original NetSpeedTray copyright holders; fork modifications by c747-source'),
             StringStruct('OriginalFilename', 'NetSpeedTray.exe'),
             StringStruct('ProductName', 'NetSpeedTray'),
             StringStruct('ProductVersion', '{version_str}'),

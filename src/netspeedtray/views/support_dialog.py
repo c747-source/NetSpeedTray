@@ -12,11 +12,12 @@ from PyQt6.QtCore import Qt, QSize
 from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QWidget
 
+from netspeedtray import constants
 from netspeedtray.utils import styles as su
 from netspeedtray.utils.dwm import apply_win11_chrome
 from netspeedtray.utils.helpers import open_external
 
-_STAR_URL = "https://github.com/c747-source/NetSpeedTray"
+_STAR_URL = f"https://github.com/{constants.app.GITHUB_OWNER}/{constants.app.GITHUB_REPO}"
 
 
 class SupportDialog(QDialog):
