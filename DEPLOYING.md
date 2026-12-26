@@ -12,7 +12,7 @@ For admins and power users installing NetSpeedTray on more than one PC. Everyday
 | WinGet `c747-source.NetSpeedTray` | Installs the Setup.exe above, so it asks for admin too. Available after the first fork manifest is accepted. |
 
 
-This fork is not distributed through the Microsoft Store. There is no per-user install, MSI or MSIX. Each signed release also has a `checksums.txt` with SHA-256 hashes.
+This fork is not distributed through the Microsoft Store. There is no per-user install, MSI or MSIX. Each signed production release will include a `checksums.txt` with SHA-256 hashes.
 
 **Per-machine binaries, per-user data.** The program files are shared; each Windows user gets their own
 settings, history and startup entry (see [Where things live](#where-things-live)), and runs their own

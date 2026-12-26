@@ -29,8 +29,15 @@ credentials. Before publishing a production release:
 5. Ensure the signing workflow is configured for this repository and its release builds, then run a
    signed test release and confirm that the updater accepts both the installer and portable package.
 
-The updater keeps its existing fail-closed Authenticode, publisher-pin, bundle-manifest and SHA-256
-checks. Do not remove or bypass those checks to make an unsigned package install. SignPath Foundation
+Before requesting a free SignPath Foundation certificate, prepare for its additional fork rules:
+
+- The fork must be visibly based on the upstream GitHub repository; upstream must publish signed builds, and the branch being signed must be based on an upstream branch that is normally signed.
+- The fork team must maintain all source files and build scripts it signs, actively maintain the project, and review changes to inherited upstream code.
+- The project must already have been released in the form intended for signing. The first public fork build may therefore need to be a clearly labeled unsigned preview; the current in-app updater will correctly refuse it.
+- Enable multi-factor authentication for both GitHub and SignPath, and define the Authors, Reviewers and Approvers roles. Every release signing request requires manual approval.
+- The project home/release pages must contain a **Code signing policy** with SignPath's required attribution, the team roles and members, and the applicable privacy policy.
+
+ Do not remove or bypass those checks to make an unsigned package install. SignPath Foundation
 has eligibility requirements for forks, including visible fork provenance, upstream signed releases
 and review/maintenance obligations; approval is not guaranteed. See the
 [SignPath Foundation OSS terms](https://github.com/SignPath/fdn-website/blob/main/docs/terms.md) and
