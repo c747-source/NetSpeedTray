@@ -52,9 +52,9 @@ def test_defaults_and_constants():
     assert 4000 <= constants.app.SUPPORT_PROMPT_SEEN_MS <= 5000
     assert constants.app.SUPPORT_PROMPT_COLLAPSE_MS == 150
     assert logic.clock_floor() == datetime(2026, 11, 1, tzinfo=timezone.utc)
-    assert logic.store_review_url() == "ms-windows-store://review/?ProductId=XP9MHWQZJPLQM8"
-    assert logic.store_web_url() == "https://apps.microsoft.com/detail/XP9MHWQZJPLQM8"
-    assert logic.github_repo_url() == "https://github.com/erez-c137/NetSpeedTray"
+    assert logic.store_review_url() == ""
+    assert logic.store_web_url() == ""
+    assert logic.github_repo_url() == "https://github.com/c747-source/NetSpeedTray"
 
 
 def test_29_days_nothing_30_days_due():
@@ -173,37 +173,21 @@ def fake_registry(monkeypatch):
     return install
 
 
-def test_installed_from_store_reads_setups_record(fake_registry):
-    fake_registry()
-    assert logic.installed_from_store() is False
+def test_fork_ignores_legacy_store_install_record(fake_registry):
     fake_registry(hklm={"InstalledFrom": ("Store", winreg.REG_SZ)})
-    assert logic.installed_from_store() is True
+    assert logic.installed_from_store() is False
     fake_registry(hkcu={"InstalledFrom": ("store", winreg.REG_SZ)})
-    assert logic.installed_from_store() is True
-    fake_registry(hklm={"InstalledFrom": ("Setup", winreg.REG_SZ)})
-    assert logic.installed_from_store() is False
-    fake_registry(hklm={"InstalledFrom": (1, winreg.REG_DWORD)})
     assert logic.installed_from_store() is False
 
 
-def test_setup_records_a_store_install_only_with_the_store_switch():
-    """setup.iss writes the same key / value the app reads, only under /STORE, and removes it on
-    uninstall. The Store payload's installerParameters are NOT changed here (owner, Partner Center)."""
+def test_fork_does_not_ship_store_submission_workflows():
     root = Path(__file__).resolve().parents[4]
-    iss = (root / "build" / "setup.iss").read_text(encoding="utf-8")
-    line = next(l for l in iss.splitlines() if "InstalledFrom" in l and l.startswith("Root:"))
-    assert 'Root: HKLM; Subkey: "Software\\{#MyAppName}"' in line
-    assert 'ValueName: "InstalledFrom"; ValueData: "Store"' in line
-    assert "Check: IsStoreInstall" in line and "uninsdeletevalue" in line
-    assert constants.app.INSTALL_SOURCE_REGISTRY_KEY.lower() == "software\\netspeedtray"
-    assert re.search(r"function IsStoreInstall\(\): Boolean;.*CompareText\(ParamStr\(I\), '/STORE'\) = 0",
-                     iss, re.S)
-    payload = (root / ".github" / "workflows" / "store-submit.yml").read_text(encoding="utf-8")
-    params = re.search(r'"installerParameters": "([^"]*)"', payload).group(1)
-    assert len(params) <= 40
-    # With /NORESTART traded for /STORE the payload would still fit the 40-character cap.
-    assert len("/VERYSILENT /SUPPRESSMSGBOXES /STORE") <= 40
-
+    workflows = root / ".github" / "workflows"
+    assert not (workflows / "store-submit.yml").exists()
+    assert not (workflows / "store-preflight.yml").exists()
+    release = (workflows / "release.yml").read_text(encoding="utf-8")
+    assert "submit-to-msstore" not in release
+    assert "erez-c137" not in release
 
 # --- the moment ------------------------------------------------------------------------------------
 
@@ -389,8 +373,8 @@ def test_any_action_marks_it_done_forever(qtbot, world, action, monkeypatch):
     else:
         qtbot.wait(50)
         assert world.dialogs == []
-    expected = {ui.ACTION_RATE: ["ms-windows-store://review/?ProductId=XP9MHWQZJPLQM8"],
-                ui.ACTION_STAR: ["https://github.com/erez-c137/NetSpeedTray"]}.get(action, [])
+    expected = {ui.ACTION_RATE: [],
+                ui.ACTION_STAR: ["https://github.com/c747-source/NetSpeedTray"]}.get(action, [])
     assert world.opened == expected
     assert all(set(s) <= {"support_prompt_shown", "first_seen_at"} for s in w.saved)   # never WHICH action
     assert world.net == []
@@ -408,15 +392,9 @@ def test_reduce_motion_removes_the_card_at_once(qtbot, world, monkeypatch):
     qtbot.waitUntil(lambda: lay.count() == 2, timeout=1000)
 
 
-def test_rate_falls_back_to_the_store_web_page(world):
-    for protocol, result in ((False, True), (True, False)):
-        world.opened.clear()
-        world.store_protocol, world.open_result = protocol, result
-        ui.open_store_review(world.opener)
-        if protocol:
-            assert world.opened == [logic.store_review_url(), logic.store_web_url()]
-        else:
-            assert world.opened == [logic.store_web_url()]
+def test_store_review_action_is_disabled_for_this_fork(world):
+    ui.open_store_review(world.opener)
+    assert world.opened == []
 
 
 def test_links_go_through_the_apps_url_opener(qtbot, world):

@@ -18,7 +18,7 @@ class AppConstants:
     # old copy and a new one of the same user never both run during the transition (monitor.py).
     LEGACY_MUTEX_NAME: Final[str] = "Global\\NetSpeedTray_SingleInstanceMutex"
     ICON_FILENAME: Final[str] = "NetSpeedTray.ico"
-    GITHUB_OWNER: Final[str] = "erez-c137"
+    GITHUB_OWNER: Final[str] = "c747-source"
     GITHUB_REPO: Final[str] = "NetSpeedTray"
     # Marker file the portable ZIP ships next to the EXE (added at package time in build.bat, just
     # before Compress-Archive). Its presence is how the app knows it's the portable build and should
@@ -135,7 +135,8 @@ class AppConstants:
     INSTALL_SOURCE_STORE: Final[str] = "Store"
     # The Store listing (a Win32 EXE listing; CLAUDE.md): the Store app's review page, and its web
     # page for Windows without the Store app (LTSC, Server, a removed Store).
-    STORE_PRODUCT_ID: Final[str] = "XP9MHWQZJPLQM8"
+    # This fork has no Microsoft Store listing. Empty disables inherited Store review links.
+    STORE_PRODUCT_ID: Final[str] = ""
     STORE_REVIEW_URL_TEMPLATE: Final[str] = "ms-windows-store://review/?ProductId={product_id}"
     STORE_WEB_URL_TEMPLATE: Final[str] = "https://apps.microsoft.com/detail/{product_id}"
     # The GitHub release page of one exact version ("What's new" in the one-time notice).

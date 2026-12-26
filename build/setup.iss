@@ -1,8 +1,8 @@
 ; NetSpeedTray Installer Script
 
 #define MyAppName "NetSpeedTray"
-#define MyAppPublisher "Erez C137"
-#define MyAppURL "https://github.com/erez-c137/NetSpeedTray"
+#define MyAppPublisher "c747-source"
+#define MyAppURL "https://github.com/c747-source/NetSpeedTray"
 #define MyAppExeName "NetSpeedTray.exe"
 ; constants.app.LEGACY_MUTEX_NAME - what every build before 2.2.0 holds. Since 2.2.0 the app's own
 ; mutex is per user (Global\NetSpeedTray_Instance_<SID>), which Setup cannot name, so it also looks

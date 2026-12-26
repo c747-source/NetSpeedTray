@@ -148,7 +148,7 @@ def test_version_helpers():
     assert logic.whats_new_key("v2.2.2-beta.3") == "WHATS_NEW_2_2_2"
     assert logic.whats_new_key("nonsense") is None
     assert logic.is_prerelease("2.2.2-rc.1") and not logic.is_prerelease("2.2.2")
-    assert logic.release_page_url("2.2.2") == "https://github.com/erez-c137/NetSpeedTray/releases/tag/v2.2.2"
+    assert logic.release_page_url("2.2.2") == "https://github.com/c747-source/NetSpeedTray/releases/tag/v2.2.2"
     assert logic.later_version("2.2.2-beta.1", "2.2.2") == "2.2.2"
     assert logic.later_version("2.2.3", "2.2.2") == "2.2.3"
     assert logic.later_version(None, "2.2.2") == "2.2.2"
@@ -364,7 +364,7 @@ def test_upgrade_shows_whats_new_once_and_links_this_release(qtbot, screen):
     assert w.config["last_seen_version"] == "2.2.2"
     with patch("netspeedtray.utils.helpers.open_external") as opened:
         card._action_btn.click()
-    opened.assert_called_once_with("https://github.com/erez-c137/NetSpeedTray/releases/tag/v2.2.2")
+    opened.assert_called_once_with("https://github.com/c747-source/NetSpeedTray/releases/tag/v2.2.2")
     assert n._live_card() is None
     assert ui.StartupNotices(w, version="2.2.2").start() is None
 

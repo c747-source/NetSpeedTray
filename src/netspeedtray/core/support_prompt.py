@@ -97,11 +97,15 @@ def shown_updates() -> Dict[str, Any]:
 
 
 def store_review_url() -> str:
-    return constants.app.STORE_REVIEW_URL_TEMPLATE.format(product_id=constants.app.STORE_PRODUCT_ID)
+    """This fork has no Microsoft Store listing; never return the upstream product's review URL."""
+    product_id = constants.app.STORE_PRODUCT_ID
+    return constants.app.STORE_REVIEW_URL_TEMPLATE.format(product_id=product_id) if product_id else ""
 
 
 def store_web_url() -> str:
-    return constants.app.STORE_WEB_URL_TEMPLATE.format(product_id=constants.app.STORE_PRODUCT_ID)
+    """No Store page is associated with this fork."""
+    product_id = constants.app.STORE_PRODUCT_ID
+    return constants.app.STORE_WEB_URL_TEMPLATE.format(product_id=product_id) if product_id else ""
 
 
 def github_repo_url() -> str:
@@ -127,23 +131,5 @@ def store_protocol_registered() -> bool:
 
 
 def installed_from_store() -> bool:
-    r"""This copy was installed by the Microsoft Store: Setup ran with ``/STORE`` and recorded
-    ``InstalledFrom = "Store"`` under ``HKLM\SOFTWARE\NetSpeedTray`` (HKCU is read too). Only such a
-    user can rate: the Store lets a user rate only apps "that you have downloaded and are in your
-    library", so a Setup.exe / winget / portable user is never sent to a page that refuses them.
-    Activates only once the Store payload's installerParameters carry /STORE. Read-only; any failure
-    reads as False (Star is still offered)."""
-    try:
-        import winreg
-    except ImportError:   # not Windows
-        return False
-    for hive in (winreg.HKEY_LOCAL_MACHINE, winreg.HKEY_CURRENT_USER):
-        try:
-            with winreg.OpenKey(hive, constants.app.INSTALL_SOURCE_REGISTRY_KEY, 0, winreg.KEY_READ) as key:
-                value, value_type = winreg.QueryValueEx(key, constants.app.INSTALL_SOURCE_VALUE)
-        except OSError:
-            continue
-        if value_type in (winreg.REG_SZ, winreg.REG_EXPAND_SZ) and \
-                str(value).strip().lower() == constants.app.INSTALL_SOURCE_STORE.lower():
-            return True
+    """This fork has no Microsoft Store listing; ignore any inherited Store-install registry marker."""
     return False

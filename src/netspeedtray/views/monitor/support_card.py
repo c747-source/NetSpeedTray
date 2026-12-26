@@ -190,13 +190,17 @@ def should_offer(main_widget: Any, now: Optional[datetime] = None) -> bool:
 
 
 def open_store_review(opener: Optional[Callable[[str], Any]] = None) -> None:
-    """The Store app's review page, or the Store's web page when there is no Store app or the
-    protocol launch fails."""
+    """No-op: this fork has no Microsoft Store listing and must not open the upstream Store page."""
+    review_url = logic.store_review_url()
+    web_url = logic.store_web_url()
+    if not review_url and not web_url:
+        return
     if opener is None:
         from netspeedtray.utils.helpers import open_external as opener
-    if logic.store_protocol_registered() and opener(logic.store_review_url()) is not False:
+    if review_url and logic.store_protocol_registered() and opener(review_url) is not False:
         return
-    opener(logic.store_web_url())
+    if web_url:
+        opener(web_url)
 
 
 class SupportCard(QFrame):
