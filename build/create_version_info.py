@@ -153,11 +153,11 @@ VSVersionInfo(
         StringTable(
           '040904B0',
           [
-            StringStruct('CompanyName', 'Erez C137'),
+            StringStruct('CompanyName', 'c747-source'),
             StringStruct('FileDescription', 'NetSpeedTray'),
             StringStruct('FileVersion', '{version_str}'),
             StringStruct('InternalName', 'NetSpeedTray'),
-            StringStruct('LegalCopyright', 'Copyright (c) Erez C137'),
+            StringStruct('LegalCopyright', 'Original NetSpeedTray copyright holders; fork modifications by c747-source'),
             StringStruct('OriginalFilename', 'NetSpeedTray.exe'),
             StringStruct('ProductName', 'NetSpeedTray'),
             StringStruct('ProductVersion', '{version_str}'),

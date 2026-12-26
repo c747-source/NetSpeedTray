@@ -2,8 +2,7 @@
 Support dialog - a calm, Windows 11-styled way to support the project.
 
 Replaces the old plain QMessageBox: a dark, rounded dialog (native Win11 chrome via DWM) with the
-app icon, a warm line, and one styled option row per support channel (each opens in the browser and
-leaves the dialog open, so a user can star *and* sponsor). All copy reuses existing i18n keys.
+app icon, a warm line, and one styled option row to star this fork's GitHub repository. All copy reuses existing i18n keys.
 """
 from __future__ import annotations
 

@@ -9,7 +9,7 @@
 **Live network speeds, CPU/GPU stats, temperatures, and power draw - right on your Windows taskbar.**
 The feature Windows forgot.
 
-> **Fork notice:** This is an independently maintained community fork of [the original NetSpeedTray project by Erez C137](https://github.com/erez-c137/NetSpeedTray). Upstream source history and contributor credits are retained; this fork's releases, update checks and package identity belong to `c747-source/NetSpeedTray`.
+> **Fork notice:** This is an independently maintained community fork of [the original NetSpeedTray project by Erez C137](https://github.com/erez-c137/NetSpeedTray), modified and maintained by `c747-source` since December 26, 2026. Upstream source history, copyright notices and contributor credits are retained; this fork's releases, update checks and package identity belong to `c747-source/NetSpeedTray`.
 
 GPLv3 · Community fork · No ads, no telemetry · 17 languages
 

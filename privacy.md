@@ -1,6 +1,6 @@
 # Privacy Policy for NetSpeedTray
 
-Last Updated: November 15, 2026
+Last Updated: December 26, 2026
 
 This privacy policy outlines how this community fork of NetSpeedTray handles information. The fork is based on the upstream project originally created by Erez C137 and is maintained independently in the c747-source/NetSpeedTray repository.
 

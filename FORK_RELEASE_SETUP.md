@@ -36,8 +36,11 @@ and review/maintenance obligations; approval is not guaranteed. See the
 [SignPath Foundation OSS terms](https://github.com/SignPath/fdn-website/blob/main/docs/terms.md) and
 [SignPath project setup guide](https://docs.signpath.io/projects).
 
-Until this fork's signing configuration is ready and verified, do not publish public installer or
-portable assets as production updates.
+SignPath Foundation requires the project to have already been released in the form that will be
+signed, so the first public fork build may need to be an explicitly labeled unsigned preview with
+manual download only. The existing in-app updater will correctly refuse that unsigned build. Do not
+announce it as a production release; only a later build with the fork's own approved signing setup
+and passing verification can become the normal update channel.
 
 ## WinGet
 

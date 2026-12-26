@@ -80,6 +80,13 @@ def test_no_relaunch_under_an_over_the_shoulder_administrator():
     assert "SessionInfoString(7)" in account and "SessionInfoString(5)" in account
 
 
+def test_windows_file_metadata_identifies_the_fork_and_keeps_upstream_credit():
+    script = _read("build", "create_version_info.py")
+    assert "StringStruct('CompanyName', 'c747-source')" in script
+    assert "Original NetSpeedTray copyright holders" in script
+    assert "fork modifications by c747-source" in script
+
+
 def test_release_pins_inno_setup():
     """setup.iss declares 32-bit pointers; an unpinned Inno could change Setup under a release."""
     yml = _read(".github", "workflows", "release.yml")
