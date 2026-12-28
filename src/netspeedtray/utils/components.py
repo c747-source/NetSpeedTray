@@ -1237,8 +1237,8 @@ class Win11Segmented(QWidget):
                 {ui_family_css()}
             }}
             QToolButton:hover {{ background-color: {c['subtle_fill']}; }}
-            QToolButton:checked {{ background-color: {accent}; color: {c['accent_text']}; border-color: {accent}; }}
-            QToolButton:focus {{ border: 2px solid {c['focus']}; }}
+            QToolButton:checked {{ background-color: {accent}; color: {c.get('accent_text', 'white')}; border-color: {accent}; }}
+            QToolButton:focus {{ border: 2px solid {c.get('focus', c['text_primary'])}; }}
             QToolButton#segFirst {{ border-top-left-radius: {r}px; border-bottom-left-radius: {r}px; }}
             QToolButton#segLast  {{ border-top-right-radius: {r}px; border-bottom-right-radius: {r}px; }}
             QToolButton#segOnly  {{ border-radius: {r}px; }}
