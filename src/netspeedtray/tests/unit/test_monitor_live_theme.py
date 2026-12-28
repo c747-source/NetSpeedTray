@@ -165,7 +165,7 @@ def test_live_high_contrast_switches_on_and_off(q_app, monkeypatch):
         normal = su.semantic_colors()
         assert not normal["high_contrast"]
         assert w.palette().color(QPalette.ColorRole.Window).name().lower() == normal["card_bg"].lower()
-        assert _graph_bg(w) == tokens.GRAPH_BG_DARK.lower() if hasattr(tokens, "GRAPH_BG_DARK") else _graph_bg(w) == _graph_bg(_window())
+        assert _graph_bg(w) == tokens.GRAPH_BG_DARK.lower()
         assert HC["background"] not in _css(w)
     finally:
         w.close()
