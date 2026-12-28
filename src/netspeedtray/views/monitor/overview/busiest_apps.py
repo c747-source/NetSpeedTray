@@ -34,7 +34,7 @@ class BusiestAppsCard(QFrame):
     def __init__(self, i18n, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self._i18n = i18n
-        c = su.semantic_colors()
+        c = su.monitor_colors()
         self.setObjectName("busiestCard")
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)   # keyboard-reachable (was mouse-only)
