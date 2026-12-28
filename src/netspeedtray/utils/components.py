@@ -461,6 +461,9 @@ class Win11Slider(QWidget):
         self._suffix: str = suffix
         self._special_value_text: str = ""
         self._auto_update_label: bool = auto_update_label
+        # Optional mouse-drag snapping. Programmatic setValue() remains exact, so editable
+        # values can still be entered one pixel at a time.
+        self._drag_snap_step: int = 1
 
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         # Explicitly set border and outline to none for the QWidget container
@@ -539,7 +542,42 @@ class Win11Slider(QWidget):
         self.setLayout(layout)
 
         self.slider.valueChanged.connect(self._on_internal_slider_value_changed)
+        self.slider.sliderMoved.connect(self._on_internal_slider_moved)
         self.slider.sliderReleased.connect(self._on_internal_slider_released)
+
+
+    @staticmethod
+    def _snap_value_to_step(value: int, minimum: int, maximum: int, step: int) -> int:
+        """Snap a user-dragged slider value to the nearest step, with half steps rounded up."""
+        lower, upper = int(minimum), int(maximum)
+        if upper < lower:
+            lower, upper = upper, lower
+        bounded = max(lower, min(upper, int(value)))
+        interval = int(step)
+        if interval <= 1:
+            return bounded
+        steps = (bounded - lower + interval // 2) // interval
+        return max(lower, min(upper, lower + steps * interval))
+
+
+    def setDragSnapStep(self, step: int) -> None:
+        """Set the optional mouse-drag snap interval; 1 disables snapping."""
+        try:
+            interval = int(step)
+        except (TypeError, ValueError):
+            interval = 1
+        self._drag_snap_step = max(1, interval)
+
+
+    def _on_internal_slider_moved(self, value: int) -> None:
+        """Snap mouse/keyboard slider movement without affecting exact typed values."""
+        if self._drag_snap_step <= 1:
+            return
+        snapped = self._snap_value_to_step(
+            value, self.slider.minimum(), self.slider.maximum(), self._drag_snap_step
+        )
+        if snapped != self.slider.value():
+            self.slider.setValue(snapped)
 
 
     def _update_input_style(self) -> None:

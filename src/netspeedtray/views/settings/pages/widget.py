@@ -19,7 +19,7 @@ from PyQt6.QtWidgets import QWidget, QComboBox, QLabel
 from netspeedtray import constants
 from netspeedtray.utils import styles as su
 from netspeedtray.utils.helpers import fixed_digits
-from netspeedtray.utils.components import Win11Toggle, SettingCard, Win11ComboBox
+from netspeedtray.utils.components import Win11Toggle, SettingCard, Win11ComboBox, Win11Slider
 from netspeedtray.views.settings.pages._fluent import section_header, page_layout
 from netspeedtray.views.settings.pages.mini_graph_section import MiniGraphSection
 from netspeedtray.views.settings.pages.general import strip_mnemonic
@@ -78,6 +78,40 @@ class WidgetPage(QWidget):
             combo.currentIndexChanged.connect(lambda _, idx=i: self._on_pos_changed(idx))
             layout.addWidget(SettingCard(getattr(self.i18n, f"ORDER_POSITION_{i+1}"), control=combo))
             self.pos_combos.append(combo)
+
+        # Where the upload/download readout is painted: over the graph or in its own side lane.
+        self.widget_speed_layout = Win11ComboBox()
+        self.widget_speed_layout.addItem(self.i18n.WIDGET_SPEED_LAYOUT_OVERLAY, userData="overlay")
+        self.widget_speed_layout.addItem(self.i18n.WIDGET_SPEED_LAYOUT_BESIDE, userData="beside")
+        self.widget_speed_layout.setMinimumWidth(260)
+        self.widget_speed_layout.currentIndexChanged.connect(self.on_change)
+        layout.addWidget(SettingCard(self.i18n.WIDGET_SPEED_LAYOUT_LABEL,
+                                     self.i18n.WIDGET_SPEED_LAYOUT_DESC,
+                                     control=self.widget_speed_layout))
+
+        # Where the upload/download readout sits over the network graph.
+        self.widget_speed_position = Win11ComboBox()
+        self.widget_speed_position.addItem(self.i18n.WIDGET_SPEED_POSITION_AUTO, userData="auto")
+        self.widget_speed_position.addItem(self.i18n.WIDGET_SPEED_POSITION_LEFT, userData="left")
+        self.widget_speed_position.addItem(self.i18n.WIDGET_SPEED_POSITION_RIGHT, userData="right")
+        self.widget_speed_position.setMinimumWidth(260)
+        self.widget_speed_position.currentIndexChanged.connect(self.on_change)
+        layout.addWidget(SettingCard(self.i18n.WIDGET_SPEED_POSITION_LABEL,
+                                     self.i18n.WIDGET_SPEED_POSITION_DESC,
+                                     control=self.widget_speed_position))
+
+        # Optional minimum width for horizontal taskbars and free-floating widgets.
+        # Zero keeps the existing content-based automatic sizing.
+        self.widget_min_width = Win11Slider(value=0, page_step=50, editable=True, suffix=" px")
+        self.widget_min_width.setRange(0, 600)
+        self.widget_min_width.setSingleStep(10)       # Arrow keys move in 10 px increments.
+        self.widget_min_width.setDragSnapStep(10)       # Mouse dragging snaps to 10 px increments.
+        self.widget_min_width.setSpecialValueText(self.i18n.WIDGET_MIN_WIDTH_AUTO)
+        self.widget_min_width.setMinimumWidth(260)
+        self.widget_min_width.valueChanged.connect(self.on_change)
+        layout.addWidget(SettingCard(self.i18n.WIDGET_MIN_WIDTH_LABEL,
+                                     self.i18n.WIDGET_MIN_WIDTH_DESC,
+                                     control=self.widget_min_width))
 
         # --- Placement and visibility (was "Behavior", 2.2.2 D7): which taskbar, dragging, floating, and
         # when the widget steps out of the way (full screen, the app buttons). ---
@@ -381,6 +415,18 @@ class WidgetPage(QWidget):
         idx = self.preferred_monitor_combo.findData(preferred_name)
         self.preferred_monitor_combo.setCurrentIndex(idx if idx >= 0 else 0)
 
+        speed_layout = config.get(
+            "widget_speed_layout", constants.config.defaults.DEFAULT_WIDGET_SPEED_LAYOUT)
+        speed_layout_index = self.widget_speed_layout.findData(speed_layout)
+        self.widget_speed_layout.setCurrentIndex(speed_layout_index if speed_layout_index >= 0 else 0)
+
+        speed_position = config.get(
+            "widget_speed_position", constants.config.defaults.DEFAULT_WIDGET_SPEED_POSITION)
+        speed_position_index = self.widget_speed_position.findData(speed_position)
+        self.widget_speed_position.setCurrentIndex(speed_position_index if speed_position_index >= 0 else 0)
+
+        self.widget_min_width.setValue(config.get(
+            "widget_min_width", constants.config.defaults.DEFAULT_WIDGET_MIN_WIDTH))
         self.show_on_all_taskbars.setChecked(
             config.get("show_on_all_taskbars", constants.config.defaults.DEFAULT_SHOW_ON_ALL_TASKBARS))
         self.free_move.setChecked(config.get("free_move", False))
@@ -404,6 +450,9 @@ class WidgetPage(QWidget):
             "stack_hardware_stats": (mode == "side_by_stack") if mode in ("side_by_side", "side_by_stack")
                                     else getattr(self, "_stack_loaded", False),
             "widget_display_order": order,
+            "widget_min_width": self.widget_min_width.value(),
+            "widget_speed_position": self.widget_speed_position.currentData(),
+            "widget_speed_layout": self.widget_speed_layout.currentData(),
             "preferred_monitor": self.preferred_monitor_combo.currentData(),
             "show_on_all_taskbars": self.show_on_all_taskbars.isChecked(),
             "free_move": self.free_move.isChecked(),

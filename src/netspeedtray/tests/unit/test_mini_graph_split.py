@@ -85,6 +85,22 @@ def _where(arr, rgb):
     mask = (arr[:, :, 0] == rgb[0]) & (arr[:, :, 1] == rgb[1]) & (arr[:, :, 2] == rgb[2]) & (arr[:, :, 3] == 255)
     return np.nonzero(mask)
 
+def _without_speed_readout(arr, renderer):
+    """Hide the foreground readout so direction-colour checks measure graph strokes only.
+
+    The download text intentionally uses the download graph colour in the new default palette;
+    without masking the text, this test would mistake the readout for a second graph series.
+    """
+    rect = getattr(renderer, "_last_text_rect", None)
+    if rect is None or rect.isNull():
+        return arr
+    out = arr.copy()
+    x0, x1 = max(0, rect.left()), min(out.shape[1], rect.right() + 1)
+    y0, y1 = max(0, rect.top()), min(out.shape[0], rect.bottom() + 1)
+    if x0 < x1 and y0 < y1:
+        out[y0:y1, x0:x1, :] = 0
+    return out
+
 
 # --- Scale per panel --------------------------------------------------------------------------------
 
@@ -203,10 +219,14 @@ def test_vertical_side_by_side_is_left_as_it_is(q_app):
 @pytest.mark.parametrize("layout_mode,w,h", [("horizontal", 90, 48), ("vertical", 140, 40)])
 def test_cycle_phases_show_one_direction_each(q_app, layout_mode, w, h):
     cfg = _config(widget_display_mode="cycle", monitor_cpu_enabled=True, graph_split_directions=True)
-    up_phase, _ = _render(cfg, w, h, layout_mode=layout_mode, cycle_mode="network_upload")
-    down_phase, _ = _render(cfg, w, h, layout_mode=layout_mode, cycle_mode="network_download")
-    assert _where(up_phase, UP_RGB)[0].size and not _where(up_phase, DOWN_RGB)[0].size
-    assert _where(down_phase, DOWN_RGB)[0].size and not _where(down_phase, UP_RGB)[0].size
+    up_phase, up_renderer = _render(cfg, w, h, layout_mode=layout_mode, cycle_mode="network_upload")
+    down_phase, down_renderer = _render(cfg, w, h, layout_mode=layout_mode, cycle_mode="network_download")
+    # The default download value itself is now turquoise, matching the download graph. Exclude the
+    # readout's text rectangle so these assertions only inspect the mini-graph series.
+    up_graph = _without_speed_readout(up_phase, up_renderer)
+    down_graph = _without_speed_readout(down_phase, down_renderer)
+    assert _where(up_graph, UP_RGB)[0].size and not _where(up_graph, DOWN_RGB)[0].size
+    assert _where(down_graph, DOWN_RGB)[0].size and not _where(down_graph, UP_RGB)[0].size
 
 
 def test_a_phase_from_before_the_toggle_maps_onto_the_current_set():

@@ -15,7 +15,7 @@ clipped to "0.1 M". Now:
 
 Text metrics: the suite's offscreen platform has only Qt's fallback font, so in-process tests assert
 "what is painted stays inside the widget" for whatever tier the measured font gets. The tiers the
-owner sees (Segoe UI 9 pt: T2 at 48, T3 at 32) are checked with real fonts in a subprocess on Qt's
+owner sees (Segoe UI 9 pt: T2 at 48, T3 (whole numbers with the original arrow glyphs) at 32) are checked with real fonts in a subprocess on Qt's
 native platform (QImages only - no window is shown).
 """
 import json
@@ -38,7 +38,7 @@ from netspeedtray.utils import taskbar_utils
 from netspeedtray.utils.helpers import compact_speed_reference_strings, format_speed_compact
 from netspeedtray.utils.taskbar_utils import TaskbarInfo, dock_signature, vertical_taskbar_strip
 from netspeedtray.utils.widget_paint import (
-    TIER_CLASSIC, TIER_CLIP, TIER_UNIT_ROW, TIER_WHOLE, WidgetMetrics, font_from_config, render_widget,
+    TIER_CLASSIC, TIER_CLIP, TIER_NO_ARROWS, TIER_UNIT_ROW, TIER_WHOLE, WidgetMetrics, font_from_config, render_widget,
     side_bar_fit, side_bar_height,
 )
 from netspeedtray.utils.widget_renderer import RenderConfig, WidgetRenderer
@@ -529,8 +529,10 @@ def test_native_side_bars_with_real_fonts(tmp_path):
         where = (name, th, lang, w, h, tier)
         assert w == th and outside == 0, where
         assert not classic, where                              # today's ~83 px readout never fits
-        # Segoe UI 9 pt: arrow + "99.9" per row with the unit below on Default, whole numbers on Small.
-        assert tier == (TIER_UNIT_ROW if th == 48 else TIER_WHOLE), where
+        # Segoe UI 9 pt: with the original thin arrow glyphs, Small fits arrows + whole numbers.
+        # Default fits arrows + decimal values with a unit row.
+        expected_tier = TIER_UNIT_ROW if th == 48 else TIER_WHOLE
+        assert tier == expected_tier, where
         assert hides_hw == (name in ("side_by_side", "cycle")), where
 
 

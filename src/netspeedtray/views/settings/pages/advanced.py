@@ -14,7 +14,7 @@ from typing import Dict, Any, Callable, Optional
 
 from PyQt6.QtCore import QObject, QStandardPaths, QTimer, pyqtSignal
 from PyQt6.QtWidgets import (QWidget, QLabel, QPushButton, QGraphicsOpacityEffect, QSpinBox, QLineEdit,
-                             QApplication, QFileDialog, QHBoxLayout, QMessageBox, QProgressBar)
+                             QApplication, QFileDialog, QHBoxLayout, QMessageBox, QProgressBar, QInputDialog)
 
 from netspeedtray import constants
 from netspeedtray.utils.components import Win11Toggle, SettingCard, Win11ComboBox, ReflowRow
@@ -37,7 +37,10 @@ class AdvancedPage(QWidget):
                  reset_all_callback: Optional[Callable[[], None]] = None,
                  delete_history_callback: Optional[Callable[[], None]] = None,
                  history_path_callback: Optional[Callable[[], Optional[Path]]] = None,
-                 notify_callback: Optional[Callable[[str, str, Optional[str]], None]] = None):
+                 notify_callback: Optional[Callable[[str, str, Optional[str]], None]] = None,
+                 export_settings_callback: Optional[Callable[[], None]] = None,
+                 import_settings_callback: Optional[Callable[[], None]] = None,
+                 security_password_callback: Optional[Callable[[str], None]] = None):
         """``history_path_callback``: the live history file (``WidgetState.history_db_path``), or None
         when there is none - read by "Back up history" (#334), which never writes to it.
         ``notify_callback(title, body, path_or_None)``: reports a backup that finishes while Settings is
@@ -50,6 +53,9 @@ class AdvancedPage(QWidget):
         self._delete_history_cb = delete_history_callback
         self._history_path_cb = history_path_callback
         self._notify_cb = notify_callback
+        self._export_settings_cb = export_settings_callback
+        self._import_settings_cb = import_settings_callback
+        self._security_password_cb = security_password_callback
         self._backup_thread = None      # the running backup's threading.Thread
         self._backup_signals = _BackupSignals(self)
         self._backup_signals.progress.connect(self._on_backup_progress)
@@ -62,6 +68,40 @@ class AdvancedPage(QWidget):
         # 2.0 IA: Win11 Settings cards under light section captions (was QGroupBox frames). Control
         # objects + load/get wiring are unchanged.
         layout = page_layout(self)
+
+        # --- Portable settings backup ---
+        layout.addWidget(section_header(self.i18n.SETTINGS_BACKUP_GROUP))
+        backup_note = QLabel(self.i18n.SETTINGS_BACKUP_DESCRIPTION)
+        backup_note.setWordWrap(True)
+        backup_note.setStyleSheet(
+            f"color: {style_utils.semantic_colors()['text_secondary']}; background: transparent; padding: 0 2px;")
+        layout.addWidget(backup_note)
+        self.export_settings_btn = QPushButton(self.i18n.SETTINGS_BACKUP_EXPORT)
+        self.import_settings_btn = QPushButton(self.i18n.SETTINGS_BACKUP_IMPORT)
+        self.export_settings_btn.setStyleSheet(style_utils.button_style())
+        self.import_settings_btn.setStyleSheet(style_utils.button_style())
+        self.export_settings_btn.setEnabled(self._export_settings_cb is not None)
+        self.import_settings_btn.setEnabled(self._import_settings_cb is not None)
+        if self._export_settings_cb is not None:
+            self.export_settings_btn.clicked.connect(self._export_settings_cb)
+        if self._import_settings_cb is not None:
+            self.import_settings_btn.clicked.connect(self._import_settings_cb)
+        layout.addWidget(ReflowRow([self.export_settings_btn, self.import_settings_btn]))
+
+        # --- Local app lock ---
+        layout.addWidget(section_header("Sicherheit"))
+        self.security_status = QLabel()
+        self.security_status.setWordWrap(True)
+        self.security_password_btn = QPushButton("Passwortschutz einrichten / ändern")
+        self.security_disable_btn = QPushButton("Passwortschutz deaktivieren")
+        self.security_password_btn.setStyleSheet(style_utils.button_style())
+        self.security_disable_btn.setStyleSheet(style_utils.button_style())
+        self.security_password_btn.setEnabled(self._security_password_cb is not None)
+        self.security_disable_btn.setEnabled(self._security_password_cb is not None)
+        self.security_password_btn.clicked.connect(self._configure_security_password)
+        self.security_disable_btn.clicked.connect(self._disable_security_password)
+        layout.addWidget(self.security_status)
+        layout.addWidget(ReflowRow([self.security_password_btn, self.security_disable_btn]))
 
         # --- Data ---
         layout.addWidget(section_header(self.i18n.ADVANCED_DATA_GROUP))
@@ -374,6 +414,38 @@ class AdvancedPage(QWidget):
         """The control(s) a Settings deep link for ``key`` lands on (SettingsDialog.open_page, D4)."""
         return {"record_hardware_history": [self.record_hardware]}.get(key, [])
 
+    def _configure_security_password(self) -> None:
+        if self._security_password_cb is None:
+            return
+        from netspeedtray.views.widget.security_dialogs import password_prompt
+        password, ok = password_prompt(
+            self, "Passwortschutz", "Neues Passwort eingeben (mindestens 8 Zeichen):"
+        )
+        if not ok:
+            return
+        if len(password) < 8:
+            QMessageBox.warning(self, "Passwortschutz", "Das Passwort muss mindestens 8 Zeichen lang sein.")
+            return
+        confirm, ok = password_prompt(
+            self, "Passwortschutz", "Neues Passwort wiederholen:"
+        )
+        if not ok:
+            return
+        if password != confirm:
+            QMessageBox.warning(self, "Passwortschutz", "Die Passwörter stimmen nicht überein.")
+            return
+        self._security_password_cb(password)
+        self.security_status.setText("Passwortschutz ist aktiv. Einstellungen und Beenden benötigen das Passwort.")
+        QMessageBox.information(self, "Passwortschutz", "Der Passwortschutz wurde aktiviert.")
+
+    def _disable_security_password(self) -> None:
+        if self._security_password_cb is None:
+            return
+        from netspeedtray.views.widget.security_dialogs import confirm_dialog
+        if confirm_dialog(self, "Passwortschutz", "Passwortschutz wirklich deaktivieren?"):
+            self._security_password_cb("")
+            self.security_status.setText("Passwortschutz ist deaktiviert.")
+
     def load_settings(self, config: Dict[str, Any]) -> None:
         days = int(config.get("keep_data", constants.config.defaults.DEFAULT_KEEP_DATA_DAYS))
         idx = self.keep_data.findData(days)
@@ -401,6 +473,12 @@ class AdvancedPage(QWidget):
         self.metrics_port.blockSignals(False)
         self.metrics_enabled.setChecked(bool(config.get("metrics_endpoint_enabled", False)))
         self._refresh_metrics_rows()
+        locked = bool(config.get("security_password_enabled", False))
+        self.security_status.setText(
+            "Passwortschutz ist aktiv." if locked else
+            "Passwortschutz ist deaktiviert. Ohne eingerichtetes Passwort bleiben Einstellungen und Beenden ungeschützt."
+        )
+        self.security_disable_btn.setEnabled(self._security_password_cb is not None and locked)
 
     def get_settings(self) -> Dict[str, Any]:
         return {
