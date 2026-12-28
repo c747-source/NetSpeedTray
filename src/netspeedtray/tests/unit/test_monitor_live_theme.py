@@ -162,7 +162,7 @@ def test_live_high_contrast_switches_on_and_off(q_app, monkeypatch):
         _theme(monkeypatch, True)
         _flip(w)
         _build_all(w)
-        normal = su.semantic_colors()
+        normal = su.monitor_colors()
         assert not normal["high_contrast"]
         assert w.palette().color(QPalette.ColorRole.Window).name().lower() == normal["card_bg"].lower()
         assert _graph_bg(w) == tokens.GRAPH_BG_DARK.lower()
@@ -204,7 +204,7 @@ def test_a_live_dark_light_switch_rethemes_every_tab(q_app, monkeypatch, start_d
         assert w.palette().color(QPalette.ColorRole.Window).name().lower() == target.lower()
         assert _graph_bg(w) == want_bg
         assert _hover_css(w) == want_hover
-        assert w._tab_bar.styleSheet().lower().count(su.semantic_colors()["text_secondary"].lower())
+        assert w._tab_bar.styleSheet().lower().count(su.monitor_colors()["text_secondary"].lower())
     finally:
         w.close()
 
