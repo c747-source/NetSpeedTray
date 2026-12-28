@@ -9,7 +9,7 @@
 **Live network speeds, CPU/GPU stats, temperatures, and power draw - right on your Windows taskbar.**
 The feature Windows forgot.
 
-> **Fork notice:** This is an independently maintained community fork of [the original NetSpeedTray project by Erez C137](https://github.com/erez-c137/NetSpeedTray), modified and maintained by `c747-source` since December 26, 2026. Upstream source history, copyright notices and contributor credits are retained; this fork's releases, update checks and package identity belong to `c747-source/NetSpeedTray`.
+> **Community fork & attribution:** NetSpeedTray was originally created by [Erez C137](https://github.com/erez-c137/NetSpeedTray). This community fork is independently developed and maintained by [c747-source](https://github.com/c747-source), building on Erez's original work with separately maintained changes and additions. Original authorship, copyright notices and upstream contributor credits remain with their respective authors. This fork has its own releases, update channel and package identity; it is not an official upstream release and does not imply endorsement or involvement by Erez C137.
 
 GPLv3 · Community fork · No ads, no telemetry · 17 languages
 
@@ -49,9 +49,9 @@ The in-app updater is configured to check this fork only. Independent signing an
 
 ---
 
-## Why NetSpeedTray?
+## About this community fork
 
-This fork builds on **NetSpeedTray**, originally created by Erez C137. The upstream project brought live network speeds, CPU and GPU utilization, temperatures, and power draw to the Windows taskbar. This repository preserves that foundation and continues development independently, with its own releases, update channel and package identity.
+**NetSpeedTray was originally created by [Erez C137](https://github.com/erez-c137/NetSpeedTray).** His project is the foundation this repository builds on, and his original authorship is acknowledged and retained. The `c747-source` fork is a separate community-maintained development line: fork-specific fixes, improvements and features are developed here, with their own review, testing and release process. The intention is to extend the original project respectfully, not to claim that the original application was created by the fork maintainer. This fork is independently maintained and is not an official upstream build or an indication that Erez C137 is involved in or endorses it.
 
 ## What You Get
 
@@ -400,7 +400,7 @@ See the [Privacy Policy](privacy.md).
 <a id="support"></a>
 ## About this fork
 
-NetSpeedTray was originally created by [Erez C137](https://github.com/erez-c137/NetSpeedTray). This repository is a separate community fork maintained under [c747-source/NetSpeedTray](https://github.com/c747-source/NetSpeedTray). Original copyright notices, GPLv3 terms and historical contributor references are retained.
+NetSpeedTray was originally created by [Erez C137](https://github.com/erez-c137/NetSpeedTray). This community fork is maintained independently at [c747-source/NetSpeedTray](https://github.com/c747-source/NetSpeedTray). Please preserve upstream copyright notices, the GPLv3 license terms and historical contributor references. When contributing fork-specific work, use accurate commit authorship and describe the change as part of this fork; do not imply that upstream authors created, reviewed or endorsed fork-only changes.
 
 ## Contributing
 
