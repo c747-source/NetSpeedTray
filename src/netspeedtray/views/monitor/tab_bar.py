@@ -78,7 +78,7 @@ class FlatTabBar(QWidget):
         if not self._icons:
             return
         c = su.semantic_colors()
-        accent = su.get_accent_color().name()
+        accent = c["accent"]
         for tab_id, btn in self._buttons.items():
             cp = self._icons.get(tab_id)
             if cp is None:
@@ -87,7 +87,7 @@ class FlatTabBar(QWidget):
 
     def _apply_style(self) -> None:
         c = su.semantic_colors()
-        accent = su.get_accent_color().name()
+        accent = c["accent"]
         self.setStyleSheet(f"""
             QToolButton {{
                 background: transparent;
