@@ -529,5 +529,7 @@ class Flyout(QWidget):
 
 
 def _card_colors() -> dict:
-    """Return the shared theme tokens, including the active Windows High Contrast palette."""
-    return su.semantic_colors()
+    """The card's theme tokens, including Windows High Contrast colors when active."""
+    c = su.monitor_colors()
+    c["focus"] = c["accent"] if c["high_contrast"] else c["text_primary"]
+    return c
