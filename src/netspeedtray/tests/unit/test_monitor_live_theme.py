@@ -135,6 +135,42 @@ def _hover_css(w) -> str:
     return w._graph_host._hover._label.styleSheet()
 
 
+def test_live_high_contrast_switches_on_and_off(q_app, monkeypatch):
+    """The open Monitor follows the Windows contrast palette and returns to its app theme cleanly."""
+    _theme(monkeypatch, True)
+    w = _window()
+    try:
+        _build_all(w)
+        _theme(monkeypatch, True, HC)
+        _flip(w)
+        _build_all(w)
+
+        css = _css(w)
+        assert HC["background"].lower() in css
+        assert HC["text"].lower() in css
+        assert HC["highlight"].lower() in css
+        assert HC["highlight_text"].lower() in css
+        assert w.palette().color(QPalette.ColorRole.Window).name().lower() == HC["background"]
+        assert w.palette().color(QPalette.ColorRole.Text).name().lower() == HC["text"]
+        assert w.palette().color(QPalette.ColorRole.Highlight).name().lower() == HC["highlight"]
+        assert w.palette().color(QPalette.ColorRole.HighlightedText).name().lower() == HC["highlight_text"]
+        assert _graph_bg(w) == HC["background"]
+        hover = _hover_css(w).lower()
+        assert HC["background"] in hover and HC["text"] in hover
+
+        # Turning High Contrast off while the window stays open restores the app's dark palette.
+        _theme(monkeypatch, True)
+        _flip(w)
+        _build_all(w)
+        normal = su.semantic_colors()
+        assert not normal["high_contrast"]
+        assert w.palette().color(QPalette.ColorRole.Window).name().lower() == normal["card_bg"].lower()
+        assert _graph_bg(w) == tokens.GRAPH_BG_DARK.lower() if hasattr(tokens, "GRAPH_BG_DARK") else _graph_bg(w) == _graph_bg(_window())
+        assert HC["background"] not in _css(w)
+    finally:
+        w.close()
+
+
 @pytest.mark.parametrize("start_dark", [True, False], ids=["dark_to_light", "light_to_dark"])
 def test_a_live_dark_light_switch_rethemes_every_tab(q_app, monkeypatch, start_dark):
     # The reference: a Monitor opened fresh in the target theme (what closing + reopening gave).
