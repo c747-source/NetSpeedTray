@@ -1221,8 +1221,8 @@ class Win11Segmented(QWidget):
         else:
             layout.addStretch(0)
 
-        accent = get_accent_color().name()
         c = semantic_colors()
+        accent = c["accent"]
         r = tokens.RADIUS_CONTROL
         self.setStyleSheet(f"""
             QToolButton {{
@@ -1234,7 +1234,8 @@ class Win11Segmented(QWidget):
                 {ui_family_css()}
             }}
             QToolButton:hover {{ background-color: {c['subtle_fill']}; }}
-            QToolButton:checked {{ background-color: {accent}; color: white; border-color: {accent}; }}
+            QToolButton:checked {{ background-color: {accent}; color: {c['accent_text']}; border-color: {accent}; }}
+            QToolButton:focus {{ border: 2px solid {c['focus']}; }}
             QToolButton#segFirst {{ border-top-left-radius: {r}px; border-bottom-left-radius: {r}px; }}
             QToolButton#segLast  {{ border-top-right-radius: {r}px; border-bottom-right-radius: {r}px; }}
             QToolButton#segOnly  {{ border-radius: {r}px; }}
