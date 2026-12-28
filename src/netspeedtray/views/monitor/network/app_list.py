@@ -56,7 +56,7 @@ class _ActivityBar(QWidget):
         self.update()
 
     def paintEvent(self, event) -> None:  # noqa: N802
-        c = su.semantic_colors()
+        c = su.monitor_colors()
         h = min(self.height(), 8)
         y = (self.height() - h) / 2.0
         r = h / 2.0
@@ -93,7 +93,7 @@ class AppRow(QFrame):
         self.setObjectName("appRow")
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)   # keyboard-reachable, not mouse-only
-        c = su.semantic_colors()
+        c = su.monitor_colors()
         lay = QHBoxLayout(self)
         lay.setContentsMargins(8, 5, 8, 5)
         lay.setSpacing(12)
@@ -139,7 +139,7 @@ class AppRow(QFrame):
     def _apply_row_style(self) -> None:
         # Selected row gets a subtle fill + a left accent stripe; hover gives a lighter fill so the
         # whole list reads as clickable. Re-resolved on each call so a theme switch is picked up.
-        c = su.semantic_colors()
+        c = su.monitor_colors()
         if self._selected:
             self.setStyleSheet(
                 f"#appRow {{ background: {c['subtle_fill']}; border-radius: {tokens.RADIUS_CONTROL}px;"
@@ -166,7 +166,7 @@ class AppRow(QFrame):
 
         # Dim idle apps so the eye lands on what's actually talking. Re-resolve colors each tick so
         # a mid-session light/dark switch is picked up (the bar already re-reads per paint).
-        c = su.semantic_colors()
+        c = su.monitor_colors()
         name_color = c["text_primary"] if active else c["text_secondary"]
         self._name.setStyleSheet(f"color: {name_color}; background: transparent;")
         # After the sheet: a process name the UI face lacks (微信.exe) gets its own face, measured in it.
@@ -203,7 +203,7 @@ class AppBarList(QWidget):
         self._row_data: Dict[str, Dict[str, Any]] = {}   # latest payload row per identity_key
         self._selected_key: Optional[str] = None
         self._scroll_pending = False   # one-shot: bring a freshly-selected row into view after relayout
-        c = su.semantic_colors()
+        c = su.monitor_colors()
 
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
