@@ -126,7 +126,7 @@ class NetworkHeader(QWidget):
                  graph_host=None) -> None:
         super().__init__(parent)
         self._i18n = i18n
-        c = su.semantic_colors()
+        c = su.monitor_colors()
 
         # One calm, full-width band: the Download/Upload totals as the headline (left), and the two
         # controls - interface filter + the SAME timeline dropdown the Overview uses - given proper room
