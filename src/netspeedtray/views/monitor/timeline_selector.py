@@ -32,7 +32,7 @@ class TimelineSelector(QWidget):
         super().__init__(parent)
         self._i18n = i18n
         self._index = int(current_index)
-        c = su.semantic_colors()
+        c = su.monitor_colors()
 
         lay = QHBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
