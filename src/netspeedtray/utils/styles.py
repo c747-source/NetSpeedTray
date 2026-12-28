@@ -873,20 +873,44 @@ def apply_script_font_fallbacks(language: Optional[str]) -> list:
 
 def semantic_colors() -> dict:
     """
-    Theme-resolved semantic surface tokens for the *current* OS theme. One source of
-    truth for the design-system primitives (SettingCard/SettingExpander/etc.) so they
-    never hardcode hexes. Values are CSS-ready strings.
+    Theme-resolved semantic surface tokens for the current Windows theme. When a
+    Windows contrast theme is active, use its system palette instead of app colours.
+    This keeps shared UI primitives and the Monitor readable in High Contrast.
+    Values are CSS-ready strings.
     """
     dark = is_dark_mode()
     sc = style_constants
-    return {
+    colors = {
         "card_bg": sc.CARD_BG_DARK if dark else sc.CARD_BG_LIGHT,
         "card_stroke": sc.CARD_STROKE_DARK if dark else sc.CARD_STROKE_LIGHT,
         "subtle_fill": sc.SUBTLE_FILL_DARK if dark else sc.SUBTLE_FILL_LIGHT,
         "text_primary": sc.DARK_MODE_TEXT_COLOR if dark else sc.LIGHT_MODE_TEXT_COLOR,
         "text_secondary": sc.SUBTLE_TEXT_COLOR_DARK if dark else sc.SUBTLE_TEXT_COLOR_LIGHT,
         "accent": get_accent_color().name(),
+        "accent_text": "white",
+        "focus": sc.DARK_MODE_TEXT_COLOR if dark else sc.LIGHT_MODE_TEXT_COLOR,
+        "high_contrast": False,
     }
+    try:
+        from netspeedtray.utils.taskbar_appearance import read_high_contrast_ui_colors
+        hc = read_high_contrast_ui_colors()
+    except Exception:
+        hc = None
+    if hc:
+        # Windows expects apps to use COLOR_WINDOW / COLOR_WINDOWTEXT and
+        # COLOR_HIGHLIGHT / COLOR_HIGHLIGHTTEXT while a contrast theme is active.
+        colors.update({
+            "card_bg": hc["background"],
+            "card_stroke": hc["text"],
+            "subtle_fill": hc["background"],
+            "text_primary": hc["text"],
+            "text_secondary": hc["text"],
+            "accent": hc["highlight"],
+            "accent_text": hc["highlight_text"],
+            "focus": hc["highlight"],
+            "high_contrast": True,
+        })
+    return colors
 
 
 # The app's own "Reduce motion" setting (config `reduce_motion`), pushed in by set_app_reduce_motion()
