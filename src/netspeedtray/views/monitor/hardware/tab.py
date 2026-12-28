@@ -67,7 +67,7 @@ class HardwareTab(QWidget):
         self._cpu_gpu = Win11Segmented([
             (str(getattr(i18n, "ORDER_TYPE_CPU", "CPU")), "cpu"),
             (str(getattr(i18n, "ORDER_TYPE_GPU", "GPU")), "gpu"),
-        ])
+        ], theme_colors=c)
         self._cpu_gpu.setValue(self._toggle_role)
         self._cpu_gpu.valueChanged.connect(self._on_cpu_gpu_toggle)
         self._cpu_gpu.setVisible(False)
