@@ -22,3 +22,12 @@ Notes:
   Summary page carries a warning. Apply the notes by hand right after:
   `gh release edit vX.Y.Z --notes-file <path>`. That still works at any time, with or without a file
   here, and overrides what CI published.
+
+
+## Attribution in release notes
+
+Release notes should make it clear which project users are downloading. For fork releases, use a short attribution statement such as:
+
+> This is a community fork of NetSpeedTray, originally created by Erez C137. It is independently maintained by c747-source and contains fork-specific changes. It is not an official upstream release and does not imply endorsement by the original developer.
+
+Describe fork-specific features and fixes as changes made in this fork. When a release includes work inherited from upstream, preserve the relevant original credit rather than presenting it as new fork work. Do not imply that Erez C137 reviewed, contributed to or endorsed a fork release unless that has been explicitly confirmed.
