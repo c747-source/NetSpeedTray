@@ -1174,10 +1174,10 @@ class Win11Segmented(QWidget):
     """
     valueChanged = pyqtSignal(object)
 
-    def __init__(self, options, parent: Optional[QWidget] = None, wrap: bool = False) -> None:
-        """options: an iterable of (label, value) pairs. ``wrap=True`` lets a long row (e.g. the
-        seven arrow styles) break onto two rows when its parent is too narrow for one, instead of
-        forcing a sideways scroll - QToolButton segments hard-clip, so they can't shrink."""
+    def __init__(self, options, parent: Optional[QWidget] = None, wrap: bool = False,
+                 theme_colors: Optional[dict] = None) -> None:
+        """options: (label, value) pairs; ``wrap`` lets long rows break instead of clipping.
+        ``theme_colors`` lets a host such as Monitor provide its own semantic palette."""
         super().__init__(parent)
         self._value = None
         self._items = []  # (value, button) in order; matched by equality, not repr()
@@ -1221,9 +1221,12 @@ class Win11Segmented(QWidget):
         else:
             layout.addStretch(0)
 
-        c = semantic_colors()
+        c = dict(theme_colors) if theme_colors is not None else semantic_colors()
         accent = c["accent"]
         r = tokens.RADIUS_CONTROL
+        hc_states = (f" QToolButton:hover, QToolButton:focus, QToolButton:checked {{"
+                     f" background: {accent}; color: {c.get('accent_text', 'white')};"
+                     f" border: 2px solid {accent}; }}") if c.get("high_contrast") else ""
         self.setStyleSheet(f"""
             QToolButton {{
                 background-color: {c['card_bg']};
@@ -1239,7 +1242,7 @@ class Win11Segmented(QWidget):
             QToolButton#segFirst {{ border-top-left-radius: {r}px; border-bottom-left-radius: {r}px; }}
             QToolButton#segLast  {{ border-top-right-radius: {r}px; border-bottom-right-radius: {r}px; }}
             QToolButton#segOnly  {{ border-radius: {r}px; }}
-        """)
+        """ + hc_states)
 
     @staticmethod
     def _segment_name(i: int, n: int) -> str:
