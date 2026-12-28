@@ -894,13 +894,14 @@ def monitor_colors() -> dict:
     """Semantic colors for Monitor surfaces, including Windows High Contrast system colors."""
     c = semantic_colors()
     c["accent_text"] = "white"
+    c["focus"] = c["text_primary"]
     c["high_contrast"] = False
     from netspeedtray.utils.taskbar_appearance import read_high_contrast_ui_colors
     hc = read_high_contrast_ui_colors()
     if hc:
         c.update(card_bg=hc["background"], subtle_fill=hc["background"], card_stroke=hc["text"],
                  text_primary=hc["text"], text_secondary=hc["text"], accent=hc["highlight"],
-                 accent_text=hc["highlight_text"], high_contrast=True)
+                 accent_text=hc["highlight_text"], focus=hc["highlight"], high_contrast=True)
     return c
 
 
