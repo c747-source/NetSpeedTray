@@ -801,6 +801,46 @@ class OverviewTab(QWidget):
             pass
         return False
 
+    # --- view state carried across a live theme change -------------------------
+    def view_state(self) -> Dict[str, Any]:
+        return {"scroll": self._scroll.verticalScrollBar().value()}
+
+    def restore_view_state(self, state: Dict[str, Any]) -> None:
+        """Restore the scroll position once the rebuilt page has enough content."""
+        value = int(state.get("scroll") or 0)
+        if value <= 0:
+            return
+        self._pending_scroll = value
+        scrollbar = self._scroll.verticalScrollBar()
+        scrollbar.rangeChanged.connect(self._apply_pending_scroll)
+        self._pending_scroll_timer = QTimer(self)
+        self._pending_scroll_timer.setSingleShot(True)
+        self._pending_scroll_timer.setInterval(2000)
+        self._pending_scroll_timer.timeout.connect(self._drop_pending_scroll)
+        self._pending_scroll_timer.start()
+        self._apply_pending_scroll()
+
+    def _apply_pending_scroll(self, *_args) -> None:
+        value = getattr(self, "_pending_scroll", None)
+        if value is None:
+            return
+        scrollbar = self._scroll.verticalScrollBar()
+        if scrollbar.maximum() >= value:
+            scrollbar.setValue(value)
+            self._drop_pending_scroll()
+
+    def _drop_pending_scroll(self) -> None:
+        if getattr(self, "_pending_scroll", None) is None:
+            return
+        self._pending_scroll = None
+        try:
+            self._scroll.verticalScrollBar().rangeChanged.disconnect(self._apply_pending_scroll)
+        except (TypeError, RuntimeError):
+            pass
+        timer = getattr(self, "_pending_scroll_timer", None)
+        if timer is not None:
+            timer.stop()
+
     def hideEvent(self, event) -> None:  # noqa: N802 (Qt override)
         self._timer.stop()
         self._hist_timer.stop()
@@ -815,7 +855,8 @@ class OverviewTab(QWidget):
         super().hideEvent(event)
 
     def teardown(self) -> None:
-        """Called by MonitorWindow on close."""
+        """Called by MonitorWindow on close or before rebuilding after a theme change."""
+        self._drop_pending_scroll()
         for t in (self._timer, self._hist_timer, self._link_timer):
             try:
                 t.stop()
