@@ -90,7 +90,7 @@ class MonitorWindow(QWidget):
             default_h = min(default_h, max(420, avail.height() - 60))
         self.resize(default_w, default_h)
         self.setObjectName("monitorWindow")
-        c = su.semantic_colors()
+        c = su.monitor_colors()
         # Palette too, not only QSS: the first native frame is filled from the palette before any
         # stylesheet paint, so a light system palette flashed a white window on open.
         pal = self.palette()
@@ -206,15 +206,15 @@ class MonitorWindow(QWidget):
         # here forces the native handle to be realized early (it does NOT show the window). The showEvent
         # re-assert stays as an idempotent safety net (also covers an OS theme change between opens).
         try:
-            apply_win11_chrome(int(self.winId()), dark=su.is_dark_mode() and not su.semantic_colors()["high_contrast"])
+            apply_win11_chrome(int(self.winId()), dark=su.is_dark_mode() and not su.monitor_colors()["high_contrast"])
         except Exception:
             pass
 
     # ----------------------------------------------------------------- theme
 
     def _apply_window_theme(self) -> None:
-        """Apply the Monitor shell colors from the fork's semantic theme tokens."""
-        c = su.semantic_colors()
+        """Apply the Monitor shell colors, including the active Windows High Contrast palette."""
+        c = su.monitor_colors()
         pal = self.palette()
         pal.setColor(QPalette.ColorRole.Window, QColor(c["card_bg"]))
         pal.setColor(QPalette.ColorRole.Base, QColor(c["card_bg"]))
@@ -242,7 +242,7 @@ class MonitorWindow(QWidget):
             f" QScrollBar::add-page, QScrollBar::sub-page {{ background: transparent; }}")
 
     def _style_gear(self) -> None:
-        c = su.semantic_colors()
+        c = su.monitor_colors()
         self._gear.setStyleSheet(
             f"QToolButton {{ background: transparent; color: {c['text_primary']};"
             f" font-family: '{su.icon_font_family()}'; font-size: 15px;"
@@ -251,9 +251,9 @@ class MonitorWindow(QWidget):
 
     @staticmethod
     def _theme_signature() -> tuple:
-        """The resolved semantic tokens cover apps mode and the accent used by Monitor surfaces."""
+        """The resolved Monitor tokens cover apps mode, accent and the High Contrast system palette."""
         try:
-            return tuple(sorted(su.semantic_colors().items()))
+            return (su.is_dark_mode(), tuple(sorted(su.monitor_colors().items())))
         except Exception:
             return (su.is_dark_mode(),)
 
@@ -345,7 +345,7 @@ class MonitorWindow(QWidget):
                 self.logger.error("Monitor support card re-theme failed: %s", e, exc_info=True)
         self._rebuild_pages()
         try:
-            apply_win11_chrome(int(self.winId()), dark=su.is_dark_mode() and not su.semantic_colors()["high_contrast"])
+            apply_win11_chrome(int(self.winId()), dark=su.is_dark_mode() and not su.monitor_colors()["high_contrast"])
         except Exception:
             pass
 
@@ -577,7 +577,7 @@ class MonitorWindow(QWidget):
         super().showEvent(event)
         self._set_force_hardware(True)
         try:
-            apply_win11_chrome(int(self.winId()), dark=su.is_dark_mode() and not su.semantic_colors()["high_contrast"])
+            apply_win11_chrome(int(self.winId()), dark=su.is_dark_mode() and not su.monitor_colors()["high_contrast"])
         except Exception:
             pass
         # Always-on-top (#213) - same native flip the Settings dialog uses.
