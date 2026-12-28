@@ -41,7 +41,7 @@ class HardwareRow(QFrame):
     def __init__(self, i18n, parent: Optional[QWidget] = None) -> None:
         super().__init__(parent)
         self._i18n = i18n
-        c = su.semantic_colors()
+        c = su.monitor_colors()
         lay = QHBoxLayout(self)
         lay.setContentsMargins(8, 5, 8, 5)
         lay.setSpacing(10)
@@ -77,7 +77,7 @@ class HardwareRow(QFrame):
         gpu = float(row.get("gpu_pct", 0.0))
         busy = _is_busy(row)
 
-        c = su.semantic_colors()
+        c = su.monitor_colors()
         text = c["text_primary"] if busy else c["text_secondary"]
         # Emphasise/recede the WHOLE row together (name + numbers), not just the name, so a busy row
         # doesn't read as half-disabled. Re-resolved each tick -> picks up a theme switch.
@@ -108,7 +108,7 @@ class HardwareBarList(QWidget):
         super().__init__(parent)
         self._i18n = i18n
         self._rows: Dict[str, HardwareRow] = {}
-        c = su.semantic_colors()
+        c = su.monitor_colors()
 
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
