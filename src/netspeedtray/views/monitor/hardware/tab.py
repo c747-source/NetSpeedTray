@@ -56,7 +56,7 @@ class HardwareTab(QWidget):
         # tabs' controls - the visible inconsistency the owner flagged.
         self._period_key = constants.data.history_period.PERIOD_MAP.get(
             int(config.get("history_period_slider_value", 2)), "TIMELINE_24_HOURS")
-        c = su.semantic_colors()
+        c = su.monitor_colors()
         band = QWidget()
         band.setFixedHeight(constants.layout.MONITOR_HEADER_BAND_HEIGHT)
         top = QHBoxLayout(band)
@@ -67,7 +67,7 @@ class HardwareTab(QWidget):
         self._cpu_gpu = Win11Segmented([
             (str(getattr(i18n, "ORDER_TYPE_CPU", "CPU")), "cpu"),
             (str(getattr(i18n, "ORDER_TYPE_GPU", "GPU")), "gpu"),
-        ])
+        ], theme_colors=c)
         self._cpu_gpu.setValue(self._toggle_role)
         self._cpu_gpu.valueChanged.connect(self._on_cpu_gpu_toggle)
         self._cpu_gpu.setVisible(False)
@@ -101,6 +101,7 @@ class HardwareTab(QWidget):
 
         splitter = QSplitter(Qt.Orientation.Vertical)
         splitter.setChildrenCollapsible(False)
+        self._splitter = splitter
         self._plot_slot = QWidget()           # the shared canvas mounts here on show
         QVBoxLayout(self._plot_slot).setContentsMargins(0, 0, 0, 0)
         splitter.addWidget(self._plot_slot)
@@ -145,6 +146,19 @@ class HardwareTab(QWidget):
                 self._host.update_graph(show_loading=False)
         except Exception:
             pass
+
+    def view_state(self) -> Dict[str, Any]:
+        return {"toggle_role": self._toggle_role, "split": self._splitter.sizes()}
+
+    def restore_view_state(self, state: Dict[str, Any]) -> None:
+        role = state.get("toggle_role")
+        if role in ("cpu", "gpu"):
+            self._toggle_role = role
+            self._cpu_gpu.blockSignals(True)
+            self._cpu_gpu.setValue(role)
+            self._cpu_gpu.blockSignals(False)
+        if state.get("split"):
+            self._splitter.setSizes(list(state["split"]))
 
     def _on_cpu_gpu_toggle(self, role) -> None:
         self._toggle_role = str(role)

@@ -42,6 +42,13 @@ class LiveToggle(QPushButton):
             pass
         self._render(bool(getattr(host, "is_live", True)))
 
+    def release(self) -> None:
+        """Stop following the shared graph host when this tab is retired."""
+        try:
+            self._host.live_changed.disconnect(self._render)
+        except (TypeError, RuntimeError, AttributeError):
+            pass
+
     def _toggle(self) -> None:
         try:
             self._host.set_live(not self._host.is_live)
@@ -49,7 +56,7 @@ class LiveToggle(QPushButton):
             pass
 
     def _render(self, live: bool) -> None:
-        c = su.semantic_colors()
+        c = su.monitor_colors()
         if live:
             green = _LIVE_GREEN_DARK if su.is_dark_mode() else _LIVE_GREEN_LIGHT
             self.setText("● " + self._tr("MONITOR_LIVE", "Live"))     # ● filled dot = broadcasting

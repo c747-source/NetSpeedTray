@@ -1174,10 +1174,10 @@ class Win11Segmented(QWidget):
     """
     valueChanged = pyqtSignal(object)
 
-    def __init__(self, options, parent: Optional[QWidget] = None, wrap: bool = False) -> None:
-        """options: an iterable of (label, value) pairs. ``wrap=True`` lets a long row (e.g. the
-        seven arrow styles) break onto two rows when its parent is too narrow for one, instead of
-        forcing a sideways scroll - QToolButton segments hard-clip, so they can't shrink."""
+    def __init__(self, options, parent: Optional[QWidget] = None, wrap: bool = False,
+                 theme_colors: Optional[dict] = None) -> None:
+        """options: (label, value) pairs; ``wrap`` lets long rows break instead of clipping.
+        ``theme_colors`` lets a host such as Monitor provide its own semantic palette."""
         super().__init__(parent)
         self._value = None
         self._items = []  # (value, button) in order; matched by equality, not repr()
@@ -1221,20 +1221,31 @@ class Win11Segmented(QWidget):
         else:
             layout.addStretch(0)
 
-        accent = get_accent_color().name()
-        c = semantic_colors()
+        c = dict(theme_colors) if theme_colors is not None else semantic_colors()
+        accent = c["accent"]
         r = tokens.RADIUS_CONTROL
+        # A contrast theme uses its own system colors: never the Fluent accent or theme grays.
+        from netspeedtray.utils.taskbar_appearance import read_high_contrast_ui_colors
+        hc = read_high_contrast_ui_colors()
+        if hc:
+            back, text, stroke = hc["background"], hc["text"], hc["text"]
+            hover, hover_text = hc["highlight"], hc["highlight_text"]
+            selected, selected_text = hc["highlight"], hc["highlight_text"]
+        else:
+            back, text, stroke, hover = c["card_bg"], c["text_primary"], c["card_stroke"], c["subtle_fill"]
+            hover_text, selected, selected_text = text, accent, "white"
         self.setStyleSheet(f"""
             QToolButton {{
-                background-color: {c['card_bg']};
-                color: {c['text_primary']};
-                border: 1px solid {c['card_stroke']};
+                background-color: {back};
+                color: {text};
+                border: 1px solid {stroke};
                 border-radius: 0px;
                 padding: 7px 12px;
                 {ui_family_css()}
             }}
-            QToolButton:hover {{ background-color: {c['subtle_fill']}; }}
-            QToolButton:checked {{ background-color: {accent}; color: white; border-color: {accent}; }}
+            QToolButton:hover {{ background-color: {hover}; color: {hover_text}; }}
+            QToolButton:checked {{ background-color: {selected}; color: {selected_text}; border-color: {selected}; }}
+            QToolButton:focus {{ border: 2px solid {c.get("focus", text)}; }}
             QToolButton#segFirst {{ border-top-left-radius: {r}px; border-bottom-left-radius: {r}px; }}
             QToolButton#segLast  {{ border-top-right-radius: {r}px; border-bottom-right-radius: {r}px; }}
             QToolButton#segOnly  {{ border-radius: {r}px; }}

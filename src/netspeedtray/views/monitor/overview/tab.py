@@ -463,7 +463,7 @@ class OverviewTab(QWidget):
 
         def accent(key: str) -> str:
             pair = _ACCENTS.get(key)
-            return (pair[0] if dark else pair[1]) if pair else su.semantic_colors()["accent"]
+            return (pair[0] if dark else pair[1]) if pair else su.monitor_colors()["accent"]
 
         # The global timeline scopes every card to real DB history; default to the saved period (24h
         # if unset), so the control center opens on history, not "since the page opened".
@@ -524,7 +524,7 @@ class OverviewTab(QWidget):
         content = QWidget()
         content.setStyleSheet("background: transparent;")
 
-        c = su.semantic_colors()
+        c = su.monitor_colors()
         _m = constants.layout.MONITOR_BODY_MARGIN
 
         # --- Header band: a discoverable Export action (left) + the timeline dropdown (right). It lives
@@ -801,6 +801,46 @@ class OverviewTab(QWidget):
             pass
         return False
 
+    # --- view state carried across a live theme change -------------------------
+    def view_state(self) -> Dict[str, Any]:
+        return {"scroll": self._scroll.verticalScrollBar().value()}
+
+    def restore_view_state(self, state: Dict[str, Any]) -> None:
+        """Restore the scroll position once the rebuilt page has enough content."""
+        value = int(state.get("scroll") or 0)
+        if value <= 0:
+            return
+        self._pending_scroll = value
+        scrollbar = self._scroll.verticalScrollBar()
+        scrollbar.rangeChanged.connect(self._apply_pending_scroll)
+        self._pending_scroll_timer = QTimer(self)
+        self._pending_scroll_timer.setSingleShot(True)
+        self._pending_scroll_timer.setInterval(2000)
+        self._pending_scroll_timer.timeout.connect(self._drop_pending_scroll)
+        self._pending_scroll_timer.start()
+        self._apply_pending_scroll()
+
+    def _apply_pending_scroll(self, *_args) -> None:
+        value = getattr(self, "_pending_scroll", None)
+        if value is None:
+            return
+        scrollbar = self._scroll.verticalScrollBar()
+        if scrollbar.maximum() >= value:
+            scrollbar.setValue(value)
+            self._drop_pending_scroll()
+
+    def _drop_pending_scroll(self) -> None:
+        if getattr(self, "_pending_scroll", None) is None:
+            return
+        self._pending_scroll = None
+        try:
+            self._scroll.verticalScrollBar().rangeChanged.disconnect(self._apply_pending_scroll)
+        except (TypeError, RuntimeError):
+            pass
+        timer = getattr(self, "_pending_scroll_timer", None)
+        if timer is not None:
+            timer.stop()
+
     def hideEvent(self, event) -> None:  # noqa: N802 (Qt override)
         self._timer.stop()
         self._hist_timer.stop()
@@ -815,7 +855,8 @@ class OverviewTab(QWidget):
         super().hideEvent(event)
 
     def teardown(self) -> None:
-        """Called by MonitorWindow on close."""
+        """Called by MonitorWindow on close or before rebuilding after a theme change."""
+        self._drop_pending_scroll()
         for t in (self._timer, self._hist_timer, self._link_timer):
             try:
                 t.stop()
@@ -1236,7 +1277,7 @@ class OverviewTab(QWidget):
         gw = getattr(mw, "latency_gw", None)
         anchor = getattr(mw, "latency_anchor", None)
         label = self._latency_label(hop)
-        c = su.semantic_colors()
+        c = su.monitor_colors()
         colors = constants.network.latency.VERDICT_COLORS
         name = f"<span style='color:{c['text_primary']};'>{label}:</span> "
         if count == 0:
@@ -1265,7 +1306,7 @@ class OverviewTab(QWidget):
         return out, hop
 
     def _checking_html(self, hop) -> str:
-        sub = su.semantic_colors()["text_secondary"]
+        sub = su.monitor_colors()["text_secondary"]
         return (f"<span style='color:{sub};'>{self._latency_label(hop)}: "
                 f"{self._tr('CONN_HEALTH_CHECKING', 'checking…')}</span>")
 
@@ -1458,7 +1499,7 @@ class OverviewTab(QWidget):
         verdict = latency_verdict(ms, loss)
         word = self._tr(_VERDICT_KEYS[verdict][0], _VERDICT_KEYS[verdict][1])
         color = constants.network.latency.VERDICT_COLORS[verdict]
-        sub = su.semantic_colors()["text_secondary"]
+        sub = su.monitor_colors()["text_secondary"]
         out = f"<span style='color:{color};'>{label}: {word}</span>"
         detail = []
         if ms is not None:

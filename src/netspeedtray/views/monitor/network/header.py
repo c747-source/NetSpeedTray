@@ -126,7 +126,7 @@ class NetworkHeader(QWidget):
                  graph_host=None) -> None:
         super().__init__(parent)
         self._i18n = i18n
-        c = su.semantic_colors()
+        c = su.monitor_colors()
 
         # One calm, full-width band: the Download/Upload totals as the headline (left), and the two
         # controls - interface filter + the SAME timeline dropdown the Overview uses - given proper room
@@ -369,9 +369,11 @@ class NetworkHeader(QWidget):
     def set_period_key(self, period_key: str) -> None:
         self._timeline.set_period_index(_period_value(period_key), emit=False)
 
-    def set_interfaces(self, names) -> None:
-        """Rebuild the NIC menu ('All Interfaces' + each name), preserving the current selection."""
+    def set_interfaces(self, names, selected: Optional[str] = None) -> None:
+        """Rebuild the NIC menu, preserving the current selection or selecting an existing filter."""
         names = sorted(names or [])
+        if selected is not None:
+            self._iface_value = str(selected)
         if self._iface_value != "all" and self._iface_value not in names:
             self._iface_value = "all"   # the selected NIC disappeared -> fall back to all
         self._iface_menu.clear()

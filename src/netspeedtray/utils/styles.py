@@ -873,9 +873,10 @@ def apply_script_font_fallbacks(language: Optional[str]) -> list:
 
 def semantic_colors() -> dict:
     """
-    Theme-resolved semantic surface tokens for the *current* OS theme. One source of
-    truth for the design-system primitives (SettingCard/SettingExpander/etc.) so they
-    never hardcode hexes. Values are CSS-ready strings.
+    Theme-resolved semantic surface tokens for the current OS theme.
+    Shared design-system primitives use these Light/Dark values; the Monitor
+    has a separate monitor_colors() layer for Windows High Contrast.
+    Values are CSS-ready strings.
     """
     dark = is_dark_mode()
     sc = style_constants
@@ -887,6 +888,44 @@ def semantic_colors() -> dict:
         "text_secondary": sc.SUBTLE_TEXT_COLOR_DARK if dark else sc.SUBTLE_TEXT_COLOR_LIGHT,
         "accent": get_accent_color().name(),
     }
+
+
+def monitor_colors() -> dict:
+    """Semantic colors for Monitor surfaces, including Windows High Contrast system colors."""
+    c = semantic_colors()
+    c["accent_text"] = "white"
+    c["focus"] = c["text_primary"]
+    c["high_contrast"] = False
+    from netspeedtray.utils.taskbar_appearance import read_high_contrast_ui_colors
+    hc = read_high_contrast_ui_colors()
+    if hc:
+        c.update(card_bg=hc["background"], subtle_fill=hc["background"], card_stroke=hc["text"],
+                 text_primary=hc["text"], text_secondary=hc["text"], accent=hc["highlight"],
+                 accent_text=hc["highlight_text"], focus=hc["highlight"], high_contrast=True)
+    return c
+
+
+def monitor_dialog_style() -> str:
+    """Dialog styling for Monitor sheets, following Windows High Contrast when enabled."""
+    from netspeedtray.utils.taskbar_appearance import read_high_contrast_ui_colors
+    hc = read_high_contrast_ui_colors()
+    if not hc:
+        return dialog_style()
+    return dialog_style() + (f" QDialog {{ background: {hc['background']}; color: {hc['text']}; }}"
+                             f" QLabel {{ color: {hc['text']}; }}")
+
+
+def monitor_button_style(accent: bool = False) -> str:
+    """Button styling for Monitor sheets, following Windows High Contrast when enabled."""
+    from netspeedtray.utils.taskbar_appearance import read_high_contrast_ui_colors
+    hc = read_high_contrast_ui_colors()
+    if not hc:
+        return button_style(accent=accent)
+    return (f"QPushButton {{ background: {hc['background']}; color: {hc['text']};"
+            f" border: 2px solid {hc['text']}; border-radius: 4px; padding: 5px 18px; }}"
+            f" QPushButton:hover, QPushButton:focus {{ background: {hc['highlight']};"
+            f" color: {hc['highlight_text']}; border-color: {hc['highlight']}; }}"
+            f" QPushButton:disabled {{ color: {hc['text']}; border-style: dashed; }}")
 
 
 # The app's own "Reduce motion" setting (config `reduce_motion`), pushed in by set_app_reduce_motion()

@@ -216,6 +216,15 @@ class HistoryOffNotice(QObject):
         from PyQt6 import sip
         return obj is not None and not sip.isdeleted(obj)
 
+    def reset(self) -> None:
+        """Drop the note widget created in the previous theme; the next sync creates it afresh."""
+        if self._alive(self._widget):
+            self._widget.hide()
+            self._widget.deleteLater()
+        self._widget = None
+        self._kind = None
+        self._detach()
+
     def _detach(self) -> None:
         if self._alive(self._canvas):
             self._canvas.removeEventFilter(self)
@@ -316,6 +325,9 @@ class HistoryOffNotice(QObject):
 def _graph_surface() -> str:
     """The chart background the history-off notice sits on (contrast is measured against it)."""
     from netspeedtray.constants.styles import styles as tokens
+    c = su.monitor_colors()
+    if c["high_contrast"]:
+        return c["card_bg"]
     return tokens.GRAPH_BG_DARK if su.is_dark_mode() else tokens.GRAPH_BG_LIGHT
 
 
@@ -446,6 +458,27 @@ class GraphHost(QObject):
 
     def _on_worker_error(self, msg: str) -> None:
         self.logger.debug("graph worker error: %s", msg)
+
+    # ------------------------------------------------------------------ theme
+
+    def retheme(self) -> None:
+        """Refresh graph colors and attached labels without replacing the graph engine."""
+        if not self._loaded or self.renderer is None or self._is_closing:
+            return
+        self.renderer.apply_theme(su.is_dark_mode())
+        if self._history_notice is not None:
+            self._history_notice.reset()
+        if self._hover is not None:
+            self._hover.restyle()
+        canvas = getattr(self.renderer, "canvas", None)
+        if canvas is not None and canvas.parentWidget() is not self._canvas_container:
+            self.update_graph(show_loading=False)
+
+    def park_canvas(self) -> None:
+        """Move the shared canvas out of a tab before that page is retired."""
+        canvas = getattr(self.renderer, "canvas", None) if self.renderer is not None else None
+        if canvas is not None and self._canvas_container is not None:
+            canvas.setParent(self._canvas_container)
 
     # ------------------------------------------------------------------ canvas hosting
 

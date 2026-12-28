@@ -238,7 +238,7 @@ def confirm_colors() -> dict:
         return {"bg": hc["background"], "stroke": hc["text"], "text": hc["text"], "sub": hc["text"],
                 "fill": hc["background"], "accent": hc["focus"], "accent_text": hc["background"],
                 "focus": hc["focus"], "hc": True}
-    c = su.semantic_colors()
+    c = su.monitor_colors()
     return {"bg": c["card_bg"], "stroke": c["card_stroke"], "text": c["text_primary"],
             "sub": c["text_secondary"], "fill": c["subtle_fill"], "accent": None, "accent_text": None,
             "focus": c["text_primary"], "hc": False}
@@ -408,7 +408,7 @@ class InternetCheckConfirm(QFrame):
             # One accent (Turn on) and the Fluent standard button the first-run tip uses too (subtle
             # fill, 1 px card stroke - combined review U7); the 2 px ring takes its extra pixel from the
             # padding, never the text.
-            on_btn = su.button_style(accent=True).replace("QPushButton", "QPushButton#internetConfirmOn")
+            on_btn = su.monitor_button_style(accent=True).replace("QPushButton", "QPushButton#internetConfirmOn")
             off_btn = (f"QPushButton#internetConfirmNotNow {{ background: {c['fill']}; color: {c['text']};"
                        f" border: 1px solid {c['stroke']}; border-radius: {r}px;"
                        f" padding: 1px {tokens.SPACE_M + 1}px;"

@@ -44,7 +44,7 @@ from datetime import datetime
 from typing import Any, Callable, Optional
 
 from PyQt6.QtCore import QEvent, QObject, QPropertyAnimation, QSize, Qt, QTimer, pyqtSignal
-from PyQt6.QtWidgets import QBoxLayout, QFrame, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
+from PyQt6.QtWidgets import QApplication, QBoxLayout, QFrame, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from netspeedtray import constants
 from netspeedtray.constants.styles import styles as tokens
@@ -431,6 +431,7 @@ class SupportPrompt:
         self.card: Optional[SupportCard] = None
         self.host: Optional[QWidget] = None
         self._anim: Optional[QPropertyAnimation] = None
+        self._tab_after: Optional[QWidget] = None
 
     def attach(self, host_layout, index: int, *, now: Optional[datetime] = None,
                tab_after: Optional[QWidget] = None) -> Optional[SupportCard]:
@@ -440,9 +441,7 @@ class SupportPrompt:
         try:
             if not should_offer(self._w, now):
                 return None
-            card = SupportCard(self._i18n, self._window, show_rate=logic.installed_from_store())
-            card.answered.connect(self._on_answered)
-            card.seen.connect(self._mark_done)
+            card = self._make_card(logic.installed_from_store())
             wrap = QWidget(self._window)
             wrap.setObjectName("supportCardHost")
             lay = QVBoxLayout(wrap)
@@ -451,7 +450,7 @@ class SupportPrompt:
             lay.addWidget(card)
             host_layout.insertWidget(index, wrap)
             self._order_before_page(host_layout, index, wrap, card, tab_after)
-            self.card, self.host = card, wrap
+            self.card, self.host, self._tab_after = card, wrap, tab_after
             from netspeedtray.views.widget.startup_notices import MOMENT_SUPPORT, take_moment
             take_moment(self._w, MOMENT_SUPPORT)
             logger.info("Support card shown in the Monitor (once, ever).")
@@ -459,6 +458,35 @@ class SupportPrompt:
         except Exception as e:
             logger.error("Could not show the support card: %s", e, exc_info=True)
             return None
+
+    def _make_card(self, show_rate: bool) -> SupportCard:
+        card = SupportCard(self._i18n, self._window, show_rate=show_rate)
+        card.answered.connect(self._on_answered)
+        card.seen.connect(self._mark_done)
+        return card
+
+    def retheme(self) -> None:
+        """Replace the card with one constructed from the current theme without re-counting it."""
+        old, host = self.card, self.host
+        if old is None or host is None:
+            return
+        focus = QApplication.focusWidget()
+        had_focus = focus is not None and old.isAncestorOf(focus)
+        card = self._make_card(old.show_rate)
+        card._seen_done = old._seen_done
+        host.layout().replaceWidget(old, card)
+        old.hide()
+        old.deleteLater()
+        self.card = card
+        if self._tab_after is not None:
+            chain = [self._tab_after] + list(card.buttons.values()) + [
+                card.support_link.button(), card.close_button
+            ]
+            for first, second in zip(chain, chain[1:]):
+                QWidget.setTabOrder(first, second)
+        if had_focus:
+            first = next(iter(card.buttons.values()), card.close_button)
+            first.setFocus(Qt.FocusReason.OtherFocusReason)
 
     @staticmethod
     def _order_before_page(host_layout, index: int, wrap: QWidget, card: SupportCard,

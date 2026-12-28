@@ -23,6 +23,11 @@ from typing import Any, Dict, List, Optional, Tuple
 import psutil
 from PyQt6.QtCore import QObject, pyqtSignal, pyqtSlot
 
+from netspeedtray import constants
+
+# PID 0 only carries orphaned sockets (mostly TIME_WAIT); it is not an app.
+_SKIP_PIDS = constants.hardware.processes.CONNECTION_SKIP_PIDS
+
 
 class AppActivityWorker(QObject):
     """Collects live network connections grouped by application identity. No byte estimates."""
@@ -44,6 +49,8 @@ class AppActivityWorker(QObject):
             # Aggregate connections by application identity (roll up all PIDs of one program).
             agg: Dict[str, Dict[str, Any]] = defaultdict(self._new_agg)
             for pid, conns in pid_conns.items():
+                if pid in _SKIP_PIDS:
+                    continue
                 name = self._process_name(pid)
                 key = name.casefold()
                 a = agg[key]

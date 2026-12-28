@@ -69,20 +69,26 @@ class FlatTabBar(QWidget):
         self._group.buttonToggled.connect(lambda *_: self._update_icons())
         self._update_icons()
 
+    def retheme(self) -> None:
+        """Refresh the tab strip's stylesheet and glyphs after a live theme change."""
+        self._apply_style()
+        self._update_icons()
+
     def _update_icons(self) -> None:
         if not self._icons:
             return
-        c = su.semantic_colors()
-        accent = su.get_accent_color().name()
+        c = su.monitor_colors()
+        accent = c["accent"]
+        icon_on = c["accent_text"] if c["high_contrast"] else accent
         for tab_id, btn in self._buttons.items():
             cp = self._icons.get(tab_id)
             if cp is None:
                 continue
-            btn.setIcon(su.fluent_icon(cp, 16, accent if btn.isChecked() else c["text_secondary"]))
+            btn.setIcon(su.fluent_icon(cp, 16, icon_on if btn.isChecked() else c["text_secondary"]))
 
     def _apply_style(self) -> None:
-        c = su.semantic_colors()
-        accent = su.get_accent_color().name()
+        c = su.monitor_colors()
+        accent = c["accent"]
         self.setStyleSheet(f"""
             QToolButton {{
                 background: transparent;
@@ -104,7 +110,16 @@ class FlatTabBar(QWidget):
                 border-bottom: 2px solid {accent};
                 font-weight: 600;
             }}
-        """)
+        """ + self._hc_states(c))
+
+    @staticmethod
+    def _hc_states(c: dict) -> str:
+        """Selected, hovered and keyboard-focused tabs use Highlight + HighlightText in High Contrast."""
+        if not c["high_contrast"]:
+            return ""
+        return (f" QToolButton:hover, QToolButton:focus, QToolButton:checked {{"
+                f" background: {c['accent']}; color: {c['accent_text']};"
+                f" border-bottom: 2px solid {c['accent_text']}; }}")
 
     def setCurrentIndex(self, index: int) -> None:
         """Programmatically select a tab (also fires ``tab_selected`` so the window activates it)."""

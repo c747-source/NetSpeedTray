@@ -39,7 +39,7 @@ class MonitorSettingsFlyout(QFrame):
         # _hw_styles use, which is now su.is_dark_mode() (the OS apps theme) - or the "Auto" swatch would
         # advertise one shade while the graph draws its sibling.
         self._dark = su.is_dark_mode()
-        c = su.semantic_colors()
+        c = su.monitor_colors()
 
         self.setObjectName("monSettings")
         self.setStyleSheet(
@@ -63,7 +63,7 @@ class MonitorSettingsFlyout(QFrame):
             (self._tr("MONITOR_LAYOUT_COMBINED", "Combined"), "combined"),
             (self._tr("MONITOR_LAYOUT_SEPARATE", "Separate"), "separate"),
             (self._tr("MONITOR_LAYOUT_TOGGLE", "Toggle"), "toggle"),
-        ])
+        ], theme_colors=c)
         self._mode.setValue(str(config.get("monitor_hw_graph_mode", "combined")))
         self._mode.valueChanged.connect(lambda v: self._set("monitor_hw_graph_mode", str(v)))
         root.addWidget(self._mode)
@@ -107,7 +107,7 @@ class MonitorSettingsFlyout(QFrame):
         self._axis = Win11Segmented([
             (self._tr("MONITOR_YAXIS_FIXED", "0-100%"), True),
             (self._tr("MONITOR_YAXIS_AUTO", "Auto"), False),
-        ])
+        ], theme_colors=c)
         self._axis.setValue(bool(config.get("monitor_graph_fixed_axis", True)))
         self._axis.valueChanged.connect(lambda v: self._set("monitor_graph_fixed_axis", bool(v)))
         yrow.addWidget(self._axis)

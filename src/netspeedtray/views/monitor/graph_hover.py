@@ -63,18 +63,24 @@ class GraphHoverTooltip(QObject):
         canvas = getattr(self._host.renderer, "canvas", None)
         if canvas is None:
             return
-        c = su.semantic_colors()
         self._label = QLabel(canvas)
         self._label.setObjectName("graphHover")
         self._label.setVisible(False)
         self._label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
-        self._label.setStyleSheet(
-            f"#graphHover {{ background: {c['card_bg']}; color: {c['text_primary']};"
-            f" border: 1px solid {c['card_stroke']}; border-radius: 6px; padding: 4px 8px; }}")
+        self.restyle()
         self._label.setFont(su.font(tokens.TYPE_CAPTION))
         self._cid_move = canvas.mpl_connect("motion_notify_event", self._on_move)
         self._cid_leave = canvas.mpl_connect("axes_leave_event", lambda _e: self._hide())
         self._attached = True
+
+    def restyle(self) -> None:
+        """Re-read the semantic theme colors after a live Windows theme change."""
+        if self._label is None:
+            return
+        c = su.monitor_colors()
+        self._label.setStyleSheet(
+            f"#graphHover {{ background: {c['card_bg']}; color: {c['text_primary']};"
+            f" border: 1px solid {c['card_stroke']}; border-radius: 6px; padding: 4px 8px; }}")
 
     def detach(self) -> None:
         canvas = getattr(self._host.renderer, "canvas", None)
@@ -190,7 +196,7 @@ class GraphHoverTooltip(QObject):
         is_net = self._host._current_stat == "network"
         # Qt text: series names in the UI language even when the graph itself draws English (bn_BD).
         to_ui = getattr(getattr(self._host, "renderer", None), "ui_series_label", None)
-        parts = [f"<span style='color:{su.semantic_colors()['text_secondary']};'>{when}</span>"]
+        parts = [f"<span style='color:{su.monitor_colors()['text_secondary']};'>{when}</span>"]
         for lbl, y, color in rows:
             # The network axes are plotted in Mbps (the renderer converts bytes/sec before plotting)
             # but format_speed() takes bytes/sec - convert back, or every readout is off by 125,000x.

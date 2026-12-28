@@ -10,7 +10,7 @@ the graph engine enters only when GraphHost.attach_to() runs on showEvent.
 """
 from __future__ import annotations
 
-from typing import Any, Dict
+from typing import Any, Dict, List, Optional
 
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import QWidget, QVBoxLayout, QSplitter
@@ -50,9 +50,16 @@ class NetworkTab(QWidget):
         self._header.interface_changed.connect(self._host.set_interface_filter)
         self._header.check_connection_requested.connect(self._open_connection_check)
         self._host.network_totals_ready.connect(self._on_totals)
-        # Populate the NIC dropdown from the unified (live + historical) interface list.
+        # The host owns the interface filter; keep the header in sync if this tab is rebuilt.
+        current = getattr(self._host, "interface_filter", None)
         try:
-            self._header.set_interfaces(self._main_widget.get_unified_interface_list())
+            names = list(self._main_widget.get_unified_interface_list())
+        except Exception:
+            names = [current] if current else []
+        try:
+            self._header.set_interfaces(names, selected=current or "all")
+            if self._header._iface_value == "all" and current:
+                self._host.set_interface_filter("all")
         except Exception:
             pass
         root.addWidget(self._header)
@@ -64,6 +71,9 @@ class NetworkTab(QWidget):
         # Graph (top) + per-app list (bottom), user-resizable.
         splitter = QSplitter(Qt.Orientation.Vertical)
         splitter.setChildrenCollapsible(False)
+        self._splitter = splitter
+        self._pending_select: Optional[str] = None
+        self._pending_bottom: Optional[List[int]] = None
         self._plot_slot = QWidget()           # the shared canvas mounts here on show
         QVBoxLayout(self._plot_slot).setContentsMargins(0, 0, 0, 0)
         splitter.addWidget(self._plot_slot)
@@ -97,6 +107,13 @@ class NetworkTab(QWidget):
         # Feed the list, then keep the open detail panel live: re-read the selected app from the fresh
         # payload (its connections change every tick) or, if it dropped off, show it as inactive.
         self._app_list.set_payload(payload)
+        if self._pending_select is not None:
+            key, bottom = self._pending_select, self._pending_bottom
+            self._pending_select = self._pending_bottom = None
+            if self._app_list.get_row(key) is not None:
+                self._app_list.select(key)
+                if bottom:
+                    self._bottom.setSizes(bottom)
         key = self._app_list.selected_key()
         # isHidden() (not isVisible()) tracks the panel's own open/closed state independent of whether
         # the Monitor window happens to be shown - so the live refresh is correct + unit-testable.
@@ -104,7 +121,22 @@ class NetworkTab(QWidget):
             row = self._app_list.get_row(key)
             self._detail.set_row(row) if row else self._detail.mark_inactive()
 
+    def view_state(self) -> Dict[str, Any]:
+        detail_open = not self._detail.isHidden()
+        return {
+            "split": self._splitter.sizes(),
+            "bottom": self._bottom.sizes() if detail_open else None,
+            "selected": self._app_list.selected_key() if detail_open else None,
+        }
+
+    def restore_view_state(self, state: Dict[str, Any]) -> None:
+        if state.get("split"):
+            self._splitter.setSizes(list(state["split"]))
+        self._pending_select = state.get("selected")
+        self._pending_bottom = list(state["bottom"]) if state.get("bottom") else None
+
     def _on_row_selected(self, key: str) -> None:
+        self._pending_select = self._pending_bottom = None
         row = self._app_list.get_row(key)
         if row is None:
             return
@@ -114,6 +146,7 @@ class NetworkTab(QWidget):
             self._bottom.setSizes([320, 300])   # reveal the detail beside the list (~half each)
 
     def _on_detail_closed(self) -> None:
+        self._pending_select = self._pending_bottom = None
         self._detail.hide()
         self._app_list.clear_selection()
 
