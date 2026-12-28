@@ -4,6 +4,18 @@ This repository is a separate community fork of the upstream NetSpeedTray projec
 checker, release links and installer metadata use `c747-source/NetSpeedTray`. The Microsoft Store
 integration is intentionally not part of this fork.
 
+## Project identity and attribution
+
+- **Original project:** NetSpeedTray was created by [Erez C137](https://github.com/erez-c137/NetSpeedTray). The upstream project and its original authorship must continue to be credited.
+- **This fork:** `c747-source/NetSpeedTray` is independently developed and maintained by `c747-source`, with its own review process, changes, releases, update channel and package identity.
+- **Credit fork-specific work accurately:** Commits, pull requests and release notes should identify changes made in this fork without suggesting that Erez C137 authored or endorsed them.
+- **Preserve inherited attribution:** Do not remove upstream copyright notices, license terms, historical contributor references or attribution required by the GPLv3 license.
+- **No implied affiliation:** Do not describe this fork as an official upstream edition or imply that Erez C137 participates in, approves or supports its development unless that is explicitly confirmed.
+
+Suggested wording for project pages and release descriptions:
+
+> NetSpeedTray was originally created by Erez C137. This is an independently maintained community fork by c747-source, with its own changes and releases. It is not an official upstream release and does not imply endorsement by the original developer.
+
 ## GitHub Releases and in-app updates
 
 - Create releases only from tags that exactly match `src/netspeedtray/__init__.py` (`__version__`).
