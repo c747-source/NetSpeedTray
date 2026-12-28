@@ -193,14 +193,25 @@ class GraphRenderer(QObject):
         self.ax_upload.spines['top'].set_color(self._current_grid_color) # Ensure separator is visible
 
     def apply_theme(self, is_dark_mode: bool):
-        """Applies colors based on theme."""
+        """Apply the app theme, or the active Windows system palette in High Contrast."""
         self._is_dark_mode = is_dark_mode # Save state
-        graph_bg = style_constants.GRAPH_BG_DARK if is_dark_mode else style_constants.GRAPH_BG_LIGHT
-        
-        # PERSIST COLORS
-        self._current_text_color = style_constants.DARK_MODE_TEXT_COLOR if is_dark_mode else style_constants.LIGHT_MODE_TEXT_COLOR
-        self._current_grid_color = style_constants.GRID_COLOR_DARK if is_dark_mode else style_constants.GRID_COLOR_LIGHT
-        
+        try:
+            from netspeedtray.utils.taskbar_appearance import read_high_contrast_ui_colors
+            hc = read_high_contrast_ui_colors()
+        except Exception:
+            hc = None
+
+        if hc:
+            # Matplotlib has no native Windows High Contrast mode. Use the same Window /
+            # WindowText colours as the Qt surfaces so the plot does not remain light/dark.
+            graph_bg = hc["background"]
+            self._current_text_color = hc["text"]
+            self._current_grid_color = hc["text"]
+        else:
+            graph_bg = style_constants.GRAPH_BG_DARK if is_dark_mode else style_constants.GRAPH_BG_LIGHT
+            self._current_text_color = style_constants.DARK_MODE_TEXT_COLOR if is_dark_mode else style_constants.LIGHT_MODE_TEXT_COLOR
+            self._current_grid_color = style_constants.GRID_COLOR_DARK if is_dark_mode else style_constants.GRID_COLOR_LIGHT
+
         self.figure.patch.set_facecolor(graph_bg)
         # The rendered buffer can fall a pixel short of the widget at fractional DPI scaling; fill the
         # widget itself with the graph color so that sliver isn't left white.
@@ -211,25 +222,26 @@ class GraphRenderer(QObject):
 
         for ax in self.axes:
             ax.set_facecolor(graph_bg)
-            
+
             # Explicitly set label colors
             ax.xaxis.label.set_color(self._current_text_color)
             ax.yaxis.label.set_color(self._current_text_color)
-            
+
             # Update tick labels
             ax.tick_params(axis='x', colors=self._current_text_color)
             ax.tick_params(axis='y', colors=self._current_text_color)
-            
-            # Update spines
-            ax.grid(True, linestyle=constants.graph.GRID_LINESTYLE, alpha=constants.graph.GRID_ALPHA, color=self._current_grid_color)
+
+            # Update spines and grid
+            ax.grid(True, linestyle=constants.graph.GRID_LINESTYLE,
+                    alpha=constants.graph.GRID_ALPHA, color=self._current_grid_color)
             for spine in ax.spines.values():
                 spine.set_color(self._current_grid_color)
-            
+
             # Force update of existing labels if they persist
             ylabel = ax.get_ylabel()
             if ylabel:
                 ax.set_ylabel(ylabel, color=self._current_text_color)
-            
+
             # Legend
             leg = ax.get_legend()
             if leg:
@@ -237,9 +249,9 @@ class GraphRenderer(QObject):
                     text_obj.set_color(self._current_text_color)
                 leg.get_frame().set_facecolor(graph_bg)
                 leg.get_frame().set_edgecolor(self._current_grid_color)
-        
+
         self.canvas.draw_idle()
-        
+
         # Invalidate gradient artists when theme changes (they need recapture)
         self._gradient_im_download = None
         self._gradient_im_upload = None
