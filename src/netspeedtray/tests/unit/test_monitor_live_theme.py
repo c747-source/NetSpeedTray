@@ -157,6 +157,7 @@ def test_live_high_contrast_switches_on_and_off(q_app, monkeypatch):
         assert _graph_bg(w) == HC["background"]
         hover = _hover_css(w).lower()
         assert HC["background"] in hover and HC["text"] in hover
+        assert w._graph_host.renderer._current_graph_bg.lower() == HC["background"]
         assert f"background: {HC['highlight']}" in w._tab_bar.styleSheet().lower()
         hardware = w._descriptors[2].page
         assert HC["highlight"] in hardware._cpu_gpu.styleSheet().lower()
@@ -166,6 +167,7 @@ def test_live_high_contrast_switches_on_and_off(q_app, monkeypatch):
         assert su.semantic_colors()["card_bg"].lower() != HC["background"]
 
         # The Monitor's settings flyout uses the same palette as its tabs and pages.
+        w.select_tab("hardware")
         w._open_settings_flyout()
         flyout = w._settings_flyout
         assert flyout is not None
