@@ -69,7 +69,7 @@ Fork-specific installer, update and signing instructions will be published with 
 
 🎨 **Make it yours.** Layout modes, fonts, decimals, arrow styles, color thresholds, a mini graph (Trend or Detailed, your colors, or split upload/download), one color scheme that switches with Windows' light/dark mode, and a live preview in Settings that shows the exact effect before you commit.
 
-🔒 **Trustworthy by design.** Open source under GPLv3, no ads or telemetry, and logs scrubbed of paths, IPs, MACs, hostnames and adapter names. The original project has its own update and signing history; this fork is preparing an independent update and release pipeline and will not reuse upstream release links or signing credentials. No production installer or portable package will be published until this fork's own signing and verification process is configured and tested. **What the application connects to:** your own router for the latency check, a public host only if you enable that option, and LibreHardwareMonitor on `127.0.0.1` if you run it - see [DEPLOYING.md](DEPLOYING.md#network-activity).
+🔒 **Trustworthy by design.** Open source under GPLv3, no ads or telemetry, and logs scrubbed of paths, IPs, MACs, hostnames and adapter names. The original project has its own update and signing history; this fork is preparing an independent update and release pipeline and will not reuse upstream release links or signing credentials. No production installer or portable package will be published until this fork's own signing and verification process is configured and tested. **Update-channel note:** the inherited baseline currently checks the original project's GitHub releases; the fork-specific updater change is being prepared and must use only `c747-source/NetSpeedTray` before a fork release is published. **What the application connects to:** your own router for the latency check, a public host only if you enable that option, and LibreHardwareMonitor on `127.0.0.1` if you run it - see [DEPLOYING.md](DEPLOYING.md#network-activity).
 
 <details>
   <summary>&nbsp;&nbsp;<b>➕ Choose what it shows</b> - just speeds, a mini graph, CPU/GPU/RAM, temps &amp; power</summary>
@@ -337,7 +337,7 @@ This fork has not published an official signed Windows package yet. Local CI exe
 - **Private logs** - logs scrub paths, IPs (incl. IPv6), MACs, hostnames, and adapter IDs - and network-adapter names are replaced with **stable pseudonyms**, so repeated log lines still correlate for debugging without carrying the labels you gave your adapters
 - **Latency boundary** - pings only your own router by default; a public host only after you turn it on (1.1.1.1 unless you pick another)
 - **Local metrics endpoint** - off by default; when on, it answers this PC only and sends nothing
-- **Verified updates** - the in-app updater checks every download's Windows signature, its publisher, and the release's published checksums before running it. The **portable build updates itself in place** and checks every file it installs against a manifest signed into the new exe. It checks about once a day while the app runs and shows a small notice when an update is out; the updater never offers a prerelease - trying a beta is always a deliberate download
+- **Update-channel and verification status.** The inherited baseline includes signature, publisher and checksum checks. The fork's own update channel and signing configuration are being separated from upstream and must be fully tested before the first production release; no official fork package is available yet.
 - **Support Bundle** - one-click sanitized zip of logs + config + system info for bug reports
 - **IT-friendly** - silent install, and update checks and the app's unprompted tips can be turned off machine-wide by policy ([DEPLOYING.md](DEPLOYING.md))
 
@@ -414,7 +414,7 @@ Even small things - a typo, a clearer error message, a translation polish - are 
 
 ## Translators
 
-NetSpeedTray's UI lives in 17 languages thanks to the people below. Each translation is real time and care - if you use NetSpeedTray in your language, please give them a star and a thank-you.
+The original upstream project's UI is available in 17 languages thanks to the translators credited below. Their historical contributions are retained and acknowledged in this fork.
 
 | Language | Locale | Translator |
 |---|---|---|
