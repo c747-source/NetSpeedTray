@@ -157,6 +157,20 @@ def test_live_high_contrast_switches_on_and_off(q_app, monkeypatch):
         assert _graph_bg(w) == HC["background"]
         hover = _hover_css(w).lower()
         assert HC["background"] in hover and HC["text"] in hover
+        assert f"background: {HC['highlight']}" in w._tab_bar.styleSheet().lower()
+        hardware = w._descriptors[2].page
+        assert f"background: {HC['highlight']}" in hardware._cpu_gpu.styleSheet().lower()
+        assert HC["background"] in su.monitor_dialog_style().lower()
+        assert HC["highlight_text"] in su.monitor_button_style().lower()
+        # Shared app components remain on their normal theme; the Monitor palette is isolated.
+        assert su.semantic_colors()["card_bg"].lower() != HC["background"]
+
+        # The Monitor's settings flyout uses the same palette as its tabs and pages.
+        w._open_settings_flyout()
+        flyout = w._settings_flyout
+        assert flyout is not None
+        assert f"background: {HC['highlight']}" in flyout._mode.styleSheet().lower()
+        flyout.hide()
 
         # Turning High Contrast off while the window stays open restores the app's dark palette.
         _theme(monkeypatch, True)
