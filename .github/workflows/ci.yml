@@ -8,7 +8,7 @@ name: CI
 on:
   workflow_dispatch:
   push:
-    branches: [main, feature/widget-minimum-width, feature/fork-release-and-updater, fix/upstream-regression-patches]
+    branches: [main, feature/widget-minimum-width, feature/fork-release-and-updater, fix/upstream-regression-patches, fix/monitor-live-theme]
   pull_request:
     branches: [main]
 
