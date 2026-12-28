@@ -31,7 +31,7 @@ from netspeedtray.views.monitor.tab_bar import FlatTabBar
 from netspeedtray.views.monitor.lazy import LazyTabDescriptor
 
 _POS_KEY = "monitor_window_pos"
-_THEME_EVENTS = frozenset((210, QEvent.Type.ApplicationPaletteChange.value))
+_THEME_EVENTS = frozenset((210, QEvent.Type.PaletteChange.value, QEvent.Type.ApplicationPaletteChange.value))
 _RETHEME_DEBOUNCE_MS = 50
 _RETHEME_RETRY_MS = 500
 
@@ -96,6 +96,14 @@ class MonitorWindow(QWidget):
         pal = self.palette()
         pal.setColor(QPalette.ColorRole.Window, QColor(c['card_bg']))
         pal.setColor(QPalette.ColorRole.Base, QColor(c['card_bg']))
+        pal.setColor(QPalette.ColorRole.WindowText, QColor(c["text_primary"]))
+        pal.setColor(QPalette.ColorRole.Text, QColor(c["text_primary"]))
+        pal.setColor(QPalette.ColorRole.Button, QColor(c["card_bg"]))
+        pal.setColor(QPalette.ColorRole.ButtonText, QColor(c["text_primary"]))
+        pal.setColor(QPalette.ColorRole.Highlight, QColor(c["accent"]))
+        pal.setColor(QPalette.ColorRole.HighlightedText, QColor(c["accent_text"]))
+        pal.setColor(QPalette.ColorRole.ToolTipBase, QColor(c["card_bg"]))
+        pal.setColor(QPalette.ColorRole.ToolTipText, QColor(c["text_primary"]))
         self.setPalette(pal)
         self.setAutoFillBackground(True)
         # Splitter handles and scroll bars cascade from here so no tab shows the light native ones.
@@ -198,7 +206,7 @@ class MonitorWindow(QWidget):
         # here forces the native handle to be realized early (it does NOT show the window). The showEvent
         # re-assert stays as an idempotent safety net (also covers an OS theme change between opens).
         try:
-            apply_win11_chrome(int(self.winId()), dark=su.is_dark_mode())
+            apply_win11_chrome(int(self.winId()), dark=su.is_dark_mode() and not su.semantic_colors()["high_contrast"])
         except Exception:
             pass
 
@@ -210,6 +218,14 @@ class MonitorWindow(QWidget):
         pal = self.palette()
         pal.setColor(QPalette.ColorRole.Window, QColor(c["card_bg"]))
         pal.setColor(QPalette.ColorRole.Base, QColor(c["card_bg"]))
+        pal.setColor(QPalette.ColorRole.WindowText, QColor(c["text_primary"]))
+        pal.setColor(QPalette.ColorRole.Text, QColor(c["text_primary"]))
+        pal.setColor(QPalette.ColorRole.Button, QColor(c["card_bg"]))
+        pal.setColor(QPalette.ColorRole.ButtonText, QColor(c["text_primary"]))
+        pal.setColor(QPalette.ColorRole.Highlight, QColor(c["accent"]))
+        pal.setColor(QPalette.ColorRole.HighlightedText, QColor(c["accent_text"]))
+        pal.setColor(QPalette.ColorRole.ToolTipBase, QColor(c["card_bg"]))
+        pal.setColor(QPalette.ColorRole.ToolTipText, QColor(c["text_primary"]))
         self.setPalette(pal)
         self.setAutoFillBackground(True)
         self.setStyleSheet(
@@ -329,7 +345,7 @@ class MonitorWindow(QWidget):
                 self.logger.error("Monitor support card re-theme failed: %s", e, exc_info=True)
         self._rebuild_pages()
         try:
-            apply_win11_chrome(int(self.winId()), dark=su.is_dark_mode())
+            apply_win11_chrome(int(self.winId()), dark=su.is_dark_mode() and not su.semantic_colors()["high_contrast"])
         except Exception:
             pass
 
@@ -561,7 +577,7 @@ class MonitorWindow(QWidget):
         super().showEvent(event)
         self._set_force_hardware(True)
         try:
-            apply_win11_chrome(int(self.winId()), dark=su.is_dark_mode())
+            apply_win11_chrome(int(self.winId()), dark=su.is_dark_mode() and not su.semantic_colors()["high_contrast"])
         except Exception:
             pass
         # Always-on-top (#213) - same native flip the Settings dialog uses.
