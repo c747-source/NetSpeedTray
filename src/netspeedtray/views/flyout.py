@@ -529,18 +529,5 @@ class Flyout(QWidget):
 
 
 def _card_colors() -> dict:
-    """The card's colours: the app's theme tokens - or, under a Windows contrast theme, the theme's
-    own system colours (window, window text, highlight), as Windows expects an app to draw then. The
-    keyboard focus ring is the text colour (black on light, white on dark), Highlight in HC."""
-    from netspeedtray.utils.taskbar_appearance import read_high_contrast_ui_colors
-    hc = read_high_contrast_ui_colors()
-    if hc:
-        return {"card_bg": hc["background"], "card_stroke": hc["text"], "subtle_fill": hc["background"],
-                "text_primary": hc["text"], "text_secondary": hc["text"],
-                "accent": hc["highlight"], "accent_text": hc["highlight_text"], "focus": hc["highlight"],
-                "high_contrast": True}
-    c = dict(su.semantic_colors())
-    c["accent"] = su.get_accent_color().name()
-    c["accent_text"] = "white"
-    c["focus"] = c["text_primary"]
-    return c
+    """Return the shared theme tokens, including the active Windows High Contrast palette."""
+    return su.semantic_colors()
