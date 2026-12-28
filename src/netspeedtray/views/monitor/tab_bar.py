@@ -69,6 +69,11 @@ class FlatTabBar(QWidget):
         self._group.buttonToggled.connect(lambda *_: self._update_icons())
         self._update_icons()
 
+    def retheme(self) -> None:
+        """Refresh the tab strip's stylesheet and glyphs after a live theme change."""
+        self._apply_style()
+        self._update_icons()
+
     def _update_icons(self) -> None:
         if not self._icons:
             return
